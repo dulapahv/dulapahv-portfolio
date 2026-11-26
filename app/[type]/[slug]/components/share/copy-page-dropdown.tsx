@@ -37,9 +37,8 @@ const OPEN_IN_ITEMS: OpenInItem[] = [
     ),
   },
   {
-    label: "Open in NLWeb Chat",
-    buildUrl: ({ aiPrompt }) =>
-      `https://chat.dulapahv.dev/?hints=search&q=${aiPrompt}`,
+    label: "Open in AI Chat",
+    buildUrl: ({ aiPrompt }) => `/chat?q=${aiPrompt}`,
     icon: <SparkleIcon aria-hidden="true" className="size-5" />,
   },
   {

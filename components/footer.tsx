@@ -31,16 +31,17 @@ export function Footer() {
           .
         </p>
         <p>
-          NLWeb Chat:{" "}
-          <Link
+          AI Chat:{" "}
+          {/* Plain anchor: /chat is a static file, not a Next.js route. */}
+          <a
             className={cn(
               "text-mirai-red underline underline-offset-2",
               "hover:decoration-2"
             )}
-            href="https://chat.dulapahv.dev"
+            href="/chat"
           >
-            chat.dulapahv.dev
-          </Link>
+            dulapahv.dev/chat
+          </a>
           .
         </p>
       </div>

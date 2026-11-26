@@ -460,7 +460,7 @@ describe("ShareButtons", () => {
       expect(mockOpen).toHaveBeenCalledWith("/test.mdx", "_blank");
     });
 
-    it('should open NLWeb Chat when "Open in NLWeb Chat" is clicked', async () => {
+    it('should open AI Chat when "Open in AI Chat" is clicked', async () => {
       const mockOpen = vi.fn();
       window.open = mockOpen;
 
@@ -475,12 +475,12 @@ describe("ShareButtons", () => {
       const dropdownButton = screen.getByTitle("More options");
       await userEvent.click(dropdownButton);
 
-      // Click Open in NLWeb Chat
-      const nlwebButton = screen.getByText("Open in NLWeb Chat");
-      await userEvent.click(nlwebButton);
+      // Click Open in AI Chat
+      const aiChatButton = screen.getByText("Open in AI Chat");
+      await userEvent.click(aiChatButton);
 
       expect(mockOpen).toHaveBeenCalledWith(
-        "https://chat.dulapahv.dev/?hints=search&q=Read+https%3A%2F%2Fexample.com%2Ftest.mdx%2C+I+want+to+ask+questions+about+it.",
+        "/chat?q=Read+https%3A%2F%2Fexample.com%2Ftest.mdx%2C+I+want+to+ask+questions+about+it.",
         "_blank"
       );
     });

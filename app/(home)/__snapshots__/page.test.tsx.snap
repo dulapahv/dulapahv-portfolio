@@ -1551,15 +1551,13 @@ exports[`Home Page > should match snapshot 1`] = `
         .
       </p>
       <p>
-        NLWeb Chat:
+        AI Chat:
          
         <a
           class="text-mirai-red underline underline-offset-2 hover:decoration-2"
-          href="https://chat.dulapahv.dev"
-          rel="noopener"
-          target="_blank"
+          href="/chat"
         >
-          chat.dulapahv.dev
+          dulapahv.dev/chat
         </a>
         .
       </p>

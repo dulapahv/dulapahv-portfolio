@@ -10,6 +10,9 @@
 /project/*
   Cache-Control: public,max-age=2592000,stale-while-revalidate=86400
 
+/fonts/*
+  Cache-Control: public,max-age=2592000,stale-while-revalidate=86400
+
 /:file.avif
   Cache-Control: public,max-age=2592000,stale-while-revalidate=86400
 

@@ -1,0 +1,439 @@
+<!doctype html>
+<html data-theme="dark" lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta
+      content="width=device-width, initial-scale=1, interactive-widget=resizes-content"
+      name="viewport"
+    >
+    <title>AI Chat | DulapahV Portfolio</title>
+    <meta
+      content="Ask questions about Dulapah Vibulsanti's projects, blog posts and experience"
+      name="description"
+    >
+    <meta content="noindex" name="robots">
+    <meta name="darkreader-lock">
+    <meta content="#000000" name="theme-color">
+    <meta content="Dulapah Vibulsanti" name="author">
+
+    <meta content="AI Chat | DulapahV Portfolio" property="og:title">
+    <meta
+      content="Ask questions about Dulapah Vibulsanti's projects, blog posts and experience"
+      property="og:description"
+    >
+    <meta content="https://dulapahv.dev/chat" property="og:url">
+    <meta content="DulapahV Portfolio" property="og:site_name">
+    <meta content="en_US" property="og:locale">
+    <meta content="website" property="og:type">
+    <meta
+      content="https://dulapahv.dev/og?title=AI+Chat&amp;description=Ask+questions+about+Dulapah+Vibulsanti%27s+projects%2C+blog+posts+and+experience"
+      property="og:image"
+    >
+    <meta content="1200" property="og:image:width">
+    <meta content="630" property="og:image:height">
+    <meta content="summary_large_image" name="twitter:card">
+    <meta content="@dulapahv" name="twitter:creator">
+    <meta content="AI Chat | DulapahV Portfolio" name="twitter:title">
+    <meta
+      content="Ask questions about Dulapah Vibulsanti's projects, blog posts and experience"
+      name="twitter:description"
+    >
+    <meta
+      content="https://dulapahv.dev/og?title=AI+Chat&amp;description=Ask+questions+about+Dulapah+Vibulsanti%27s+projects%2C+blog+posts+and+experience"
+      name="twitter:image"
+    >
+
+    <link href="/icon.svg" rel="icon" type="image/svg+xml">
+    <link href="/apple-icon.png" rel="apple-touch-icon">
+    <link
+      as="font"
+      crossorigin
+      href="/fonts/ibm-plex-sans-latin.woff2"
+      rel="preload"
+      type="font/woff2"
+    >
+    <link href="https://chat.dulapahv.dev" rel="preconnect">
+
+    <script>
+    "use strict";
+    (() => {
+      const media = window.matchMedia("(prefers-color-scheme: dark)");
+      const resolveTheme = () => {
+        let stored = null;
+        try {
+          stored = localStorage.getItem("theme");
+        } catch {
+          stored = null;
+        }
+        if (stored === "light" || stored === "dark") {
+          return stored;
+        }
+        return media.matches ? "dark" : "light";
+      };
+      const apply = () => {
+        const theme = resolveTheme();
+        document.documentElement.dataset.theme = theme;
+        document
+          .querySelector('meta[name="theme-color"]')
+          ?.setAttribute("content", theme === "dark" ? "#000000" : "#ffffff");
+        document
+          .querySelector("chat-page-snippet")
+          ?.setAttribute("theme", theme);
+      };
+      apply();
+      media.addEventListener("change", apply);
+      window.addEventListener("storage", (event) => {
+        if (event.key === "theme") {
+          apply();
+        }
+      });
+      document.addEventListener("DOMContentLoaded", apply);
+    })();
+    </script>
+
+    <style>
+    @font-face {
+      font-display: swap;
+      font-family: "IBM Plex Sans";
+      font-stretch: 100%;
+      font-style: normal;
+      font-weight: 100 700;
+      src: url("/fonts/ibm-plex-sans-latin.woff2") format("woff2");
+      unicode-range:
+        U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+        U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+        U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
+    :root {
+      --background: oklch(100% 0 0);
+      --background-elevated: oklch(98% 0 0);
+      --background-muted: oklch(96% 0 0);
+      --foreground: oklch(15% 0 0);
+      --foreground-muted: oklch(45% 0 0);
+      --border: oklch(94% 0 0);
+      --error: oklch(62.56% 0.2524 23.03);
+      --error-subtle: oklch(96.5% 0.0223 13.09);
+      --success: oklch(64.58% 0.1746 147.27);
+      --success-subtle: oklch(97.59% 0.0289 145.42);
+      --warning: oklch(80.25% 0.1953 73.59);
+      --warning-subtle: oklch(97.48% 0.0331 85.79);
+      --mirai-red: oklch(68.8% 0.203 4.94);
+      --mirai-red-hover: oklch(63% 0.21 4.94);
+      --focus-ring: oklch(68.8% 0.203 4.94 / 40%);
+
+      color-scheme: light;
+    }
+
+    :root[data-theme="dark"] {
+      --background: oklch(0% 0 0);
+      --background-elevated: oklch(10% 0 0);
+      --background-muted: oklch(20% 0 0);
+      --foreground: oklch(98% 0 0);
+      --foreground-muted: oklch(75% 0 0);
+      --border: oklch(20% 0 0);
+      --error: oklch(62.56% 0.2277 23.03);
+      --error-subtle: oklch(22.1% 0.0657 15.11);
+      --success: oklch(58.11% 0.1815 146.55);
+      --success-subtle: oklch(23.09% 0.0716 149.68);
+      --warning: oklch(75.04% 0.1737 74.49);
+      --warning-subtle: oklch(22.46% 0.0538 76.04);
+
+      color-scheme: dark;
+    }
+
+    html,
+    body {
+      background: var(--background);
+      color: var(--foreground);
+      height: 100%;
+      margin: 0;
+    }
+
+    .sr-only {
+      border: 0;
+      clip: rect(0, 0, 0, 0);
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      padding: 0;
+      position: absolute;
+      white-space: nowrap;
+      width: 1px;
+    }
+
+    chat-page-snippet {
+      height: 100dvh;
+      color-scheme: inherit;
+
+      --search-snippet-primary-color: var(--mirai-red);
+      --search-snippet-primary-hover: var(--mirai-red-hover);
+      --search-snippet-focus-ring: var(--focus-ring);
+      --search-snippet-background: var(--background);
+      --search-snippet-surface: var(--background-elevated);
+      --search-snippet-hover-background: var(--background-muted);
+      --search-snippet-border-color: var(--border);
+      --search-snippet-text-color: var(--foreground);
+      --search-snippet-text-secondary: var(--foreground-muted);
+      --search-snippet-text-description: var(--foreground-muted);
+      --search-snippet-error-color: var(--error);
+      --search-snippet-error-background: var(--error-subtle);
+      --search-snippet-success-color: var(--success);
+      --search-snippet-success-background: var(--success-subtle);
+      --search-snippet-warning-color: var(--warning);
+      --search-snippet-warning-background: var(--warning-subtle);
+
+      --search-snippet-user-message-bg: var(--background-muted);
+      --search-snippet-user-message-text: var(--foreground);
+      --search-snippet-assistant-message-bg: var(--background);
+      --search-snippet-assistant-message-text: var(--foreground);
+      --search-snippet-system-message-bg: var(--warning-subtle);
+      --search-snippet-system-message-text: var(--foreground);
+
+      --search-snippet-font-family:
+        "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+        Roboto, "Helvetica Neue", Arial, sans-serif;
+      --search-snippet-font-family-mono:
+        ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono",
+        monospace;
+      --search-snippet-font-size-sm: 13px;
+      --search-snippet-font-size-base: 15px;
+      --search-snippet-font-size-lg: 17px;
+      --search-snippet-font-size-xl: 19px;
+      --search-snippet-line-height: 1.6;
+
+      --search-snippet-border-radius: 12px;
+      --search-snippet-border-radius-sm: 6px;
+    }
+
+    noscript p {
+      font-family: "IBM Plex Sans", system-ui, sans-serif;
+      margin: 0;
+      padding: 24px;
+    }
+    </style>
+
+    <script
+      crossorigin="anonymous"
+      integrity="sha384-1AVIdms7wkfUV7wxmSPbexSM6OZuPGsxqkJgrX8qW+k1NjA/rko27tJAZQKJxT62"
+      src="https://chat.dulapahv.dev/assets/v0.0.43/search-snippet.es.js"
+      type="module"
+    ></script>
+  </head>
+  <body>
+    <noscript>
+      <p>This chat needs JavaScript to run.</p>
+    </noscript>
+
+    <main>
+      <h1 class="sr-only">AI Chat</h1>
+      <chat-page-snippet
+        api-url="https://chat.dulapahv.dev"
+        chat-query-rewrite='{"enabled":true}'
+        hide-branding="true"
+        placeholder="Ask a question"
+        translations='{"chatTitle":"AI Chat","chatEmptyTitle":"Ask about Dulapah’s work","chatEmptyDescription":"Answers come from the projects, blog posts and pages on dulapahv.dev.","loadingMessages":["Searching dulapahv.dev...","Reading the relevant pages...","Putting an answer together..."]}'
+      ></chat-page-snippet>
+    </main>
+
+    <script type="module">
+    const SUGGESTIONS = [
+      "What projects has Dulapah built?",
+      "What is Dulapah's work experience?",
+      "Which technologies does Dulapah use?",
+      "What does Dulapah write about on the blog?",
+    ];
+
+    const HOME_ICON =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>';
+
+    const SHADOW_CSS = `
+        .chat-page-container {
+          position: relative;
+        }
+
+        .dv-home {
+          padding: 0;
+          text-decoration: none;
+          width: var(--search-snippet-button-height);
+        }
+
+        .dv-home:focus-visible,
+        .dv-suggestion:focus-visible {
+          box-shadow: 0 0 0 3px var(--search-snippet-focus-ring);
+        }
+
+        .dv-suggestions {
+          display: flex;
+          flex-wrap: wrap;
+          gap: var(--search-snippet-spacing-sm);
+          justify-content: center;
+          margin-top: var(--search-snippet-spacing-lg);
+          max-width: 560px;
+        }
+
+        .dv-suggestion {
+          background: var(--search-snippet-surface);
+          border: var(--search-snippet-border-width) solid var(--search-snippet-border-color);
+          border-radius: 9999px;
+          color: var(--search-snippet-text-color);
+          cursor: pointer;
+          font-family: inherit;
+          font-size: var(--search-snippet-font-size-sm);
+          line-height: 1.4;
+          outline: none;
+          padding: 8px 14px;
+          transition: var(--search-snippet-transition-fast);
+        }
+
+        .dv-suggestion:hover {
+          border-color: var(--search-snippet-primary-color);
+          color: var(--search-snippet-primary-color);
+        }
+
+        @media (max-width: 767px) {
+          .chat-sidebar {
+            bottom: 0;
+            box-shadow: var(--search-snippet-shadow-lg);
+            left: 0;
+            position: absolute;
+            top: 0;
+            z-index: 20;
+          }
+
+          .chat-sidebar.collapsed {
+            box-shadow: none;
+          }
+
+          .chat-page-header {
+            padding: var(--search-snippet-spacing-sm) var(--search-snippet-spacing-md);
+          }
+        }
+      `;
+
+    const narrow = window.matchMedia("(max-width: 767px)");
+
+    await customElements.whenDefined("chat-page-snippet");
+    const chat = document.querySelector("chat-page-snippet");
+    const root = chat?.shadowRoot;
+
+    if (chat && root) {
+      const sheet = new CSSStyleSheet();
+      sheet.replaceSync(SHADOW_CSS);
+      root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
+
+      if (typeof chat.chatView?.setProps === "function") {
+        chat.chatView.setProps({
+          ...chat.getProps(),
+          translations: JSON.parse(chat.getAttribute("translations")),
+        });
+      }
+
+      const ask = (question) => {
+        if (narrow.matches) {
+          setSidebarOpen(false);
+        }
+        chat.sendMessage(question);
+      };
+
+      const addHomeLink = () => {
+        const actions = root.querySelector(".chat-page-header-actions");
+        if (!actions || actions.querySelector(".dv-home")) {
+          return;
+        }
+        const link = document.createElement("a");
+        link.className = "header-button dv-home";
+        link.href = "/";
+        link.title = "Back to dulapahv.dev";
+        link.setAttribute("aria-label", "Back to dulapahv.dev");
+        link.innerHTML = HOME_ICON;
+        actions.prepend(link);
+      };
+
+      const addSuggestions = () => {
+        const empty = root.querySelector(".chat-empty");
+        if (!empty || empty.querySelector(".dv-suggestions")) {
+          return;
+        }
+        const list = document.createElement("div");
+        list.className = "dv-suggestions";
+        list.setAttribute("role", "group");
+        list.setAttribute("aria-label", "Suggested questions");
+        for (const question of SUGGESTIONS) {
+          const button = document.createElement("button");
+          button.className = "dv-suggestion";
+          button.type = "button";
+          button.textContent = question;
+          button.addEventListener("click", () => ask(question));
+          list.append(button);
+        }
+        empty.append(list);
+      };
+
+      const isSidebarOpen = () =>
+        !root.querySelector(".chat-sidebar")?.classList.contains("collapsed");
+
+      const setSidebarOpen = (open) => {
+        if (isSidebarOpen() !== open) {
+          root.querySelector(".toggle-sidebar-button")?.click();
+        }
+      };
+
+      const enhance = () => {
+        addHomeLink();
+        addSuggestions();
+      };
+
+      new MutationObserver(enhance).observe(root, {
+        childList: true,
+        subtree: true,
+      });
+      enhance();
+
+      if (narrow.matches) {
+        setSidebarOpen(false);
+      }
+      narrow.addEventListener("change", (event) => {
+        setSidebarOpen(!event.matches);
+      });
+
+      root.addEventListener("click", (event) => {
+        if (!(narrow.matches && isSidebarOpen())) {
+          return;
+        }
+        const target = event.target;
+        if (!(target instanceof Element)) {
+          return;
+        }
+        if (target.closest(".chat-list-item-delete, .toggle-sidebar-button")) {
+          return;
+        }
+        if (target.closest(".new-chat-button, .chat-list-item, .chat-main")) {
+          setSidebarOpen(false);
+        }
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      const question = params.get("q")?.trim();
+
+      if (question) {
+        params.delete("q");
+        const query = params.toString();
+        window.history.replaceState(
+          null,
+          "",
+          `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`
+        );
+
+        if (
+          (chat.getCurrentSession()?.messages.length ?? 0) > 0 &&
+          typeof chat.createNewChat === "function"
+        ) {
+          chat.createNewChat();
+        }
+        ask(question);
+      }
+    }
+    </script>
+  </body>
+</html>

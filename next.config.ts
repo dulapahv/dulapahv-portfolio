@@ -56,6 +56,11 @@ const nextConfig: NextConfig = {
       { source: "/:type(blog|project)/:slug+", headers: agentDiscoveryHeaders },
     ]);
   },
+  // /chat is the static public/chat.html. In production Workers static assets
+  // serve it before the worker runs, so this only matters under `next dev`.
+  rewrites() {
+    return Promise.resolve([{ source: "/chat", destination: "/chat.html" }]);
+  },
   // OpenNext lets the Link header above replace the one React emits for font
   // preloads on dynamic pages, dropping them. A zero budget makes React keep
   // those preloads as <link> tags in the HTML instead.
