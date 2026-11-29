@@ -23,6 +23,11 @@ vi.mock("content-collections", () => ({
   allBlogs: [],
 }));
 
+vi.mock("next/navigation", async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  usePathname: () => "/",
+}));
+
 // Mock async server components
 vi.mock(
   "./components/github-contributions-card/github-contributions-card",

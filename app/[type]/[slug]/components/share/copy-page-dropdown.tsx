@@ -10,6 +10,7 @@ import { useEffect, useRef, useState } from "react";
 import { ThemeAwareImage } from "@/components/theme-aware-image";
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard/use-copy-to-clipboard";
 import { GITHUB_URL } from "@/lib/constants";
+import { getMarkdownPath } from "@/lib/markdown-path";
 import { cn } from "@/lib/utils";
 
 const COPIED_RESET_MS = 800;
@@ -159,7 +160,7 @@ export function CopyPageDropdown() {
     setIsCopying(true);
     try {
       const response = await fetch(
-        `${window.location.origin}${window.location.pathname}.mdx`
+        `${window.location.origin}${getMarkdownPath(window.location.pathname)}`
       );
       if (!response.ok) {
         throw new Error("Failed to fetch markdown");
@@ -182,7 +183,7 @@ export function CopyPageDropdown() {
   };
 
   const viewAsMarkdown = () => {
-    window.open(`${window.location.pathname}.mdx`, "_blank");
+    window.open(getMarkdownPath(window.location.pathname), "_blank");
   };
 
   const handleOpenIn = (url: string) => {
@@ -218,7 +219,7 @@ export function CopyPageDropdown() {
   const buildOpenInUrls = () => {
     const pathname = window.location.pathname;
     const encodedMdUrl = encodeURIComponent(
-      `${window.location.origin}${pathname}.mdx`
+      `${window.location.origin}${getMarkdownPath(pathname)}`
     );
     const aiPrompt = `Read+${encodedMdUrl}%2C+I+want+to+ask+questions+about+it.`;
     return OPEN_IN_ITEMS.map((item) => ({

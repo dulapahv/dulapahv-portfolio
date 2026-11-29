@@ -40,17 +40,22 @@ const rewrite = async (...args: Parameters<typeof request>) =>
 
 describe("Markdown URLs", () => {
   it.each([
+    ["/.md", "index"],
+    ["/.mdx", "index"],
     ["/index.md", "index"],
     ["/index.mdx", "index"],
     ["/contact.md", "contact"],
     ["/contact.mdx", "contact"],
     ["/contact/index.md", "contact"],
+    ["/contact/.md", "contact"],
     ["/security.mdx", "security"],
     ["/blog.md", "blog"],
     ["/project/index.mdx", "project"],
     ["/project/codex.md", "project/codex"],
     ["/project/codex.mdx", "project/codex"],
     ["/project/codex/index.md", "project/codex"],
+    ["/project/codex/.md", "project/codex"],
+    ["/project/codex/.mdx", "project/codex"],
   ])("should serve %s in the requested format", async (url, page) => {
     expect(await rewrite(url)).toBe(`/page-source/plain/${page}`);
     expect(await rewrite(url, CHROME)).toBe(`/page-source/plain/${page}`);
@@ -121,7 +126,8 @@ describe("other requests", () => {
     "/_next/static/chunks/a.js",
     "/unknown",
     "/contact.mdx5",
-    "/.md",
+    "/.mdx5",
+    "/.md/x",
   ])("should not rewrite %s", async (url) => {
     expect(await rewrite(url)).toBeNull();
     expect(await rewrite(url, MARKDOWN)).toBeNull();

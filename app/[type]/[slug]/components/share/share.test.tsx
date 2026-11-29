@@ -357,7 +357,7 @@ describe("ShareButtons", () => {
 
       await waitFor(() => {
         expect(global.fetch).toHaveBeenCalledWith(
-          "https://example.com/test.mdx"
+          "https://example.com/test/.md"
         );
         expect(mockClipboard.writeText).toHaveBeenCalledWith("# Test Markdown");
       });
@@ -457,7 +457,7 @@ describe("ShareButtons", () => {
       const viewMarkdownButton = screen.getByText("View as Markdown");
       await userEvent.click(viewMarkdownButton);
 
-      expect(mockOpen).toHaveBeenCalledWith("/test.mdx", "_blank");
+      expect(mockOpen).toHaveBeenCalledWith("/test/.md", "_blank");
     });
 
     it('should open AI Chat when "Open in AI Chat" is clicked', async () => {
@@ -480,7 +480,7 @@ describe("ShareButtons", () => {
       await userEvent.click(aiChatButton);
 
       expect(mockOpen).toHaveBeenCalledWith(
-        "/chat?q=Read+https%3A%2F%2Fexample.com%2Ftest.mdx%2C+I+want+to+ask+questions+about+it.",
+        "/chat?q=Read+https%3A%2F%2Fexample.com%2Ftest%2F.md%2C+I+want+to+ask+questions+about+it.",
         "_blank"
       );
     });

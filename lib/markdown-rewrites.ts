@@ -24,11 +24,13 @@ const NEGOTIATED_PAGES = [
   { source: "/:type(blog|project)/:slug([^/.]+)", page: ":type/:slug" },
 ];
 
-// Use in afterFiles, which skips static routes such as /auth.md. Cloudflare
-// rewrites /page/.md to /page/index.md because the WAF blocks "/.".
+// Use in afterFiles, which skips static routes such as /auth.md. In production,
+// Cloudflare rewrites /page/.md to /page/index.md because the WAF blocks "/.".
 const MARKDOWN_URLS = [
-  "/:path+/index.:extension(md|mdx)",
-  "/:path+.:extension(md|mdx)",
+  { source: "/.:extension(md|mdx)", page: "index" },
+  { source: "/:path+/.:extension(md|mdx)", page: ":path+" },
+  { source: "/:path+/index.:extension(md|mdx)", page: ":path+" },
+  { source: "/:path+.:extension(md|mdx)", page: ":path+" },
 ];
 
 export const MARKDOWN_NEGOTIATION_REWRITES: RewriteRules = NEGOTIATED_PAGES.map(
@@ -40,14 +42,14 @@ export const MARKDOWN_NEGOTIATION_REWRITES: RewriteRules = NEGOTIATED_PAGES.map(
 );
 
 export const MARKDOWN_SUFFIX_REWRITES: RewriteRules = [
-  ...MARKDOWN_URLS.map((source) => ({
+  ...MARKDOWN_URLS.map(({ source, page }) => ({
     source,
     has: PREFERS_MARKDOWN,
-    destination: "/page-source/markdown/:path+",
+    destination: `/page-source/markdown/${page}`,
   })),
-  ...MARKDOWN_URLS.map((source) => ({
+  ...MARKDOWN_URLS.map(({ source, page }) => ({
     source,
-    destination: "/page-source/plain/:path+",
+    destination: `/page-source/plain/${page}`,
   })),
 ];
 

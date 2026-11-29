@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { type ReactNode, Suspense } from "react";
 
 import { Link } from "@/components/link";
 import { GITHUB_URL } from "@/lib/constants";
@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 import { CurrentYear } from "./current-year/current-year";
 
-export function Footer() {
+export function Footer({ children }: { children?: ReactNode }) {
   return (
     <footer className={cn("mt-16 w-fit font-archivo")} data-destructible>
       <div className="flex flex-col gap-y-1 text-foreground-muted text-sm">
@@ -44,6 +44,7 @@ export function Footer() {
           </a>
           .
         </p>
+        {children}
       </div>
     </footer>
   );

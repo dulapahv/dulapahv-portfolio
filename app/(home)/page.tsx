@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Suspense } from "react";
 import { Footer } from "@/components/footer";
 import { JsonLd } from "@/components/json-ld";
+import { ViewAsAgent } from "@/components/view-as-agent";
 import { DESCRIPTION } from "@/lib/constants";
 import { allProjects } from "@/lib/content-utils/content-utils";
 import { profilePageSchema } from "@/lib/json-ld/json-ld";
@@ -168,7 +169,9 @@ export default function Home() {
         </GridCell>
       </main>
 
-      <Footer />
+      <Footer>
+        <ViewAsAgent />
+      </Footer>
     </>
   );
 }

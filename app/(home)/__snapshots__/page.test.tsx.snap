@@ -1561,6 +1561,18 @@ exports[`Home Page > should match snapshot 1`] = `
         </a>
         .
       </p>
+      <p>
+        View as Agent:
+         
+        <a
+          class="break-all text-mirai-red underline underline-offset-2 hover:decoration-2"
+          href="/.md"
+        >
+          dulapahv.dev
+          /.md
+        </a>
+        .
+      </p>
     </div>
   </footer>
 </div>

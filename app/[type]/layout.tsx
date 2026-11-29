@@ -1,11 +1,14 @@
 import { Footer } from "@/components/footer";
+import { ViewAsAgent } from "@/components/view-as-agent";
 
 export default function Layout({ children }: LayoutProps<"/[type]">) {
   return (
     <>
       {children}
       <div className="mx-auto max-w-3xl">
-        <Footer />
+        <Footer>
+          <ViewAsAgent />
+        </Footer>
       </div>
     </>
   );
