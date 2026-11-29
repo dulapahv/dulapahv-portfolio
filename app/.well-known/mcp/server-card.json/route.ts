@@ -11,11 +11,17 @@ const serverCard = {
   version: "1.0.0",
   websiteUrl: BASE_URL,
   protocolVersion: "2025-06-18",
+  // Mirrors the initialize response of the AI Search MCP server.
   serverInfo: {
-    name: "Search Agent",
+    name: "Cloudflare AI Search",
     version: "1.0.0",
   },
+  url: MCP_ENDPOINT,
   endpoint: MCP_ENDPOINT,
+  transport: {
+    type: "streamable-http",
+    endpoint: MCP_ENDPOINT,
+  },
   remotes: [
     {
       type: "streamable-http",
@@ -27,8 +33,16 @@ const serverCard = {
   },
   tools: [
     {
-      name: "ask",
-      description: "Search and retrieve information based on a query.",
+      name: "search",
+      description:
+        "Search the portfolio's pages and return the matching chunks with their page URLs.",
+      inputSchema: {
+        type: "object",
+        properties: {
+          query: { type: "string", description: "The input query." },
+        },
+        required: ["query"],
+      },
     },
   ],
   resources: [],
