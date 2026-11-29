@@ -3,6 +3,11 @@ import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 import type { NextConfig } from "next";
 
 import { AGENT_LINK_HEADER } from "./lib/agent-discovery";
+import {
+  MARKDOWN_NEGOTIATION_REWRITES,
+  MARKDOWN_SUFFIX_REWRITES,
+  MARKDOWN_VARY_HEADERS,
+} from "./lib/markdown-rewrites";
 
 const SPOTIFY_IMAGE_HOST = "i.scdn.co";
 
@@ -58,12 +63,21 @@ const nextConfig: NextConfig = {
       { source: "/security", headers: agentDiscoveryHeaders },
       { source: "/:type(blog|project)", headers: agentDiscoveryHeaders },
       { source: "/:type(blog|project)/:slug+", headers: agentDiscoveryHeaders },
+      ...MARKDOWN_VARY_HEADERS,
     ]);
   },
-  // /chat is the static public/chat.html. In production Workers static assets
-  // serve it before the worker runs, so this only matters under `next dev`.
   rewrites() {
-    return Promise.resolve([{ source: "/chat", destination: "/chat.html" }]);
+    return Promise.resolve({
+      beforeFiles: MARKDOWN_NEGOTIATION_REWRITES,
+      afterFiles: [
+        // /chat is the static public/chat.html. In production Workers static
+        // assets serve it before the worker runs, so this only matters under
+        // `next dev`.
+        { source: "/chat", destination: "/chat.html" },
+        ...MARKDOWN_SUFFIX_REWRITES,
+      ],
+      fallback: [],
+    });
   },
   // OpenNext lets the Link header above replace the one React emits for font
   // preloads on dynamic pages, dropping them. A zero budget makes React keep
