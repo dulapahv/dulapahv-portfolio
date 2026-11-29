@@ -2,7 +2,7 @@ import { withContentCollections } from "@content-collections/next";
 import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 import type { NextConfig } from "next";
 
-import { AGENT_LINK_HEADER } from "./lib/agent-discovery";
+import { AGENT_LINK_HEADER, ARD_PATH } from "./lib/agent-discovery";
 import {
   MARKDOWN_NEGOTIATION_REWRITES,
   MARKDOWN_SUFFIX_REWRITES,
@@ -74,6 +74,8 @@ const nextConfig: NextConfig = {
         // assets serve it before the worker runs, so this only matters under
         // `next dev`.
         { source: "/chat", destination: "/chat.html" },
+        // ARD's old path, which isitagentready.com still checks.
+        { source: "/.well-known/ai-catalog.json", destination: ARD_PATH },
         ...MARKDOWN_SUFFIX_REWRITES,
       ],
       fallback: [],

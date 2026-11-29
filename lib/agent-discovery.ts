@@ -1,3 +1,5 @@
+export const SITE_DOMAIN = "dulapahv.dev";
+
 export const CHAT_API_ORIGIN = "https://chat.dulapahv.dev";
 export const MCP_ENDPOINT = `${CHAT_API_ORIGIN}/mcp`;
 export const SEARCH_ENDPOINT = `${CHAT_API_ORIGIN}/search`;
@@ -5,6 +7,8 @@ export const CHAT_COMPLETIONS_ENDPOINT = `${CHAT_API_ORIGIN}/chat/completions`;
 
 export const MCP_SERVER_CARD_PATH = "/.well-known/mcp/server-card.json";
 export const API_CATALOG_PATH = "/.well-known/api-catalog";
+export const ARD_PATH = "/.well-known/ard.json";
+export const POPPY_1_0_PATH = "/.well-known/poppy/1.0.json";
 export const AGENT_SKILL_NAME = "dulapahv-portfolio";
 export const AGENT_SKILL_PATH = `/.well-known/agent-skills/${AGENT_SKILL_NAME}/SKILL.md`;
 
