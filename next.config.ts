@@ -26,15 +26,19 @@ const nextConfig: NextConfig = {
   allowedDevOrigins,
   experimental: {
     typedEnv: true,
-    cssChunking: "graph",
+    // weightDistribution only moves the split between the two shared CSS files.
+    // Rule order stays the same and every page downloads ~0.5 KB less.
+    cssChunking: { type: "graph", weightDistribution: 0 },
     optimizePackageImports: ["@phosphor-icons/react", "motion"],
     turbopackRustReactCompiler: true,
-    turbopackFileSystemCacheForBuild: true,
     turbopackServerSideNestedAsyncChunking: true,
-    turbopackSharedRuntime: true,
     turbopackCjsTreeShaking: true,
+    turbopackCrossModuleConstants: true,
     turbopackChunking: {
       generateComponentChunks: true,
+      // 70-80k saves two requests per page. From 90k up, duplicated code makes
+      // visits that start on a post or project download more.
+      minChunkSize: 75_000,
     },
     staleTimes: {
       dynamic: 30,
