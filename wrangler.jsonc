@@ -2,7 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "main": ".open-next/worker.js",
   "name": "dulapahv-portfolio",
-  "compatibility_date": "2026-10-01",
+  "compatibility_date": "2026-12-04",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "keep_names": false,
   "minify": true,
@@ -48,6 +48,9 @@
   ],
   "observability": {
     "enabled": true,
+    "issues": {
+      "enabled": true
+    },
     "logs": {
       "enabled": true,
       "invocation_logs": true
