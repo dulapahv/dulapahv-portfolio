@@ -6,7 +6,7 @@ export function HeaderText() {
       <div className="relative mb-4 max-w-3xl" data-destructible>
         <span
           aria-hidden="true"
-          className="pointer-events-auto absolute inset-0 select-text text-6xl text-foreground opacity-0"
+          className="pointer-events-auto absolute inset-0 text-6xl text-foreground opacity-0 select-text"
         >
           Software engineer crafting
         </span>
@@ -152,7 +152,7 @@ export function HeaderText() {
       <div className="relative mb-4 max-w-3xl" data-destructible>
         <span
           aria-hidden="true"
-          className="pointer-events-auto absolute inset-0 select-text text-6xl text-foreground opacity-0"
+          className="pointer-events-auto absolute inset-0 text-6xl text-foreground opacity-0 select-text"
         >
           accessible and delightful
         </span>
@@ -293,7 +293,7 @@ export function HeaderText() {
       <div className="relative mb-4 max-w-3xl" data-destructible>
         <span
           aria-hidden="true"
-          className="pointer-events-auto absolute inset-0 select-text text-6xl text-foreground opacity-0"
+          className="pointer-events-auto absolute inset-0 text-6xl text-foreground opacity-0 select-text"
         >
           digital experiences
         </span>

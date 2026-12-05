@@ -1,4 +1,19 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
-  "extends": ["ultracite/core", "ultracite/next"]
+  "extends": ["ultracite/biome/core", "ultracite/biome/next"],
+  "files": {
+    // Image assets: loaded through <img alt> or as icons, never inlined.
+    "includes": ["!**/*.svg"]
+  },
+  "linter": {
+    "rules": {
+      "performance": {
+        // React Compiler (reactCompiler in next.config.ts) memoizes these.
+        "noJsxPropsBind": "off"
+      }
+    }
+  },
+  "tailwind": {
+    "stylesheet": "./app/globals.css"
+  }
 }

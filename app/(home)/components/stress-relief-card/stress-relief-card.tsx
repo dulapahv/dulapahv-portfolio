@@ -31,7 +31,7 @@ function StressReliefToolbar({
     >
       <button
         aria-label="Reset stress relief"
-        className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-error-subtle px-3 py-1.5 text-error text-sm hover:bg-error hover:text-foreground"
+        className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-error-subtle px-3 py-1.5 text-sm text-error hover:bg-error hover:text-foreground"
         onClick={onReset}
         title="Reset stress relief"
         type="button"
@@ -51,7 +51,7 @@ function StressReliefToolbar({
       </button>
       <button
         aria-label="Shake all elements"
-        className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-accent-subtle px-3 py-1.5 text-accent text-sm hover:bg-accent hover:text-foreground"
+        className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-accent-subtle px-3 py-1.5 text-sm text-accent hover:bg-accent hover:text-foreground"
         onClick={onShake}
         title="Shake all elements"
         type="button"
@@ -81,7 +81,7 @@ export function StressReliefCard() {
     <>
       <Card className="flex flex-col p-5" containerClassName="h-fit">
         <CardHeader title="Stress Relief" />
-        <p className="text-foreground-muted text-sm">
+        <p className="text-sm text-foreground-muted">
           {isActive
             ? "Go wild! Drag elements or use the toolbar."
             : "Feeling stressed? Toss things around."}

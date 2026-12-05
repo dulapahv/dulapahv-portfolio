@@ -65,7 +65,7 @@ export async function GitHubContributionsCard({
           title="GitHub Activity"
         />
 
-        <div className="mb-4 text-foreground text-sm">
+        <div className="mb-4 text-sm text-foreground">
           <span className="font-semibold">
             {totalContributions.toLocaleString()}
           </span>
@@ -85,7 +85,7 @@ export async function GitHubContributionsCard({
                     key={`month-label-${week.days[0]?.date || weekIndex}`}
                   >
                     {label ? (
-                      <span className="text-foreground-muted text-xs">
+                      <span className="text-xs text-foreground-muted">
                         {label}
                       </span>
                     ) : null}
@@ -97,11 +97,11 @@ export async function GitHubContributionsCard({
             <div className="flex gap-0.75">
               <div className="flex flex-col gap-px">
                 <div className="h-2" />
-                <span className="text-foreground-muted text-xs">Mon</span>
+                <span className="text-xs text-foreground-muted">Mon</span>
                 <div className="h-2" />
-                <span className="text-foreground-muted text-xs">Wed</span>
+                <span className="text-xs text-foreground-muted">Wed</span>
                 <div className="h-2" />
-                <span className="text-foreground-muted text-xs">Fri</span>
+                <span className="text-xs text-foreground-muted">Fri</span>
                 <div className="h-2" />
               </div>
 
@@ -137,7 +137,7 @@ export async function GitHubContributionsCard({
             </div>
 
             <div className="mt-2 flex items-center gap-2">
-              <span className="text-foreground-muted text-xs">Less</span>
+              <span className="text-xs text-foreground-muted">Less</span>
               <div className="flex gap-1">
                 {([0, 1, 2, 3, 4] as const).map((level) => (
                   <div
@@ -149,7 +149,7 @@ export async function GitHubContributionsCard({
                   />
                 ))}
               </div>
-              <span className="text-foreground-muted text-xs">More</span>
+              <span className="text-xs text-foreground-muted">More</span>
             </div>
           </div>
         </div>

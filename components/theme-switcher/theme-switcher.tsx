@@ -1,7 +1,6 @@
 "use client";
 
 import { MonitorIcon, MoonIcon, SunIcon } from "@phosphor-icons/react/dist/ssr";
-// biome-ignore lint/performance/noNamespaceImport: motion/react-m is meant to be namespace-imported so LazyMotion can tree-shake unused animation features
 import * as m from "motion/react-m";
 import { useTheme } from "next-themes";
 import { useCallback, useEffect, useRef, useState } from "react";

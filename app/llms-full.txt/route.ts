@@ -5,10 +5,8 @@ import {
   LINKEDIN_URL,
   NAME,
 } from "@/lib/constants";
-import {
-  type ContentType,
-  contentConfig,
-} from "@/lib/content-utils/content-utils";
+import type { ContentType } from "@/lib/content-utils/content-utils";
+import { contentConfig } from "@/lib/content-utils/content-utils";
 import {
   contributionsData,
   getContributionStats,
@@ -111,7 +109,7 @@ export function GET() {
 
   for (const type of types) {
     const config = contentConfig[type];
-    const collection = config.collection;
+    const { collection } = config;
 
     content += `${"=".repeat(80)}\n`;
     content += `SECTION: ${config.title}\n`;
@@ -121,8 +119,7 @@ export function GET() {
 
     for (const item of collection) {
       const url = `${BASE_URL}/${type}/${item._meta.path}`;
-      const title = item.title;
-      const description = item.description;
+      const { title, description } = item;
 
       content += `${"-".repeat(80)}\n`;
       content += `title: "${title}"\n`;

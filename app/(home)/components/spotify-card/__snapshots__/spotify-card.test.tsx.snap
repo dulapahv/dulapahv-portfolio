@@ -6,7 +6,7 @@ exports[`SpotifyCard > should match snapshot 1`] = `
     class="relative h-full rounded-xl bg-border p-px"
   >
     <div
-      class="relative-mouse mask-[radial-gradient(50%_50%_at_var(--mouse-x,9999px)_var(--mouse-y,9999px),rgba(0,0,0,0.5)_40%,transparent)] pointer-events-none absolute inset-0 rounded-xl bg-linear-to-br from-mirai-red via-mirai-blue to-mirai-yellow transition-opacity duration-500"
+      class="relative-mouse pointer-events-none absolute inset-0 rounded-xl bg-linear-to-br from-mirai-red via-mirai-blue to-mirai-yellow mask-[radial-gradient(50%_50%_at_var(--mouse-x,9999px)_var(--mouse-y,9999px),rgba(0,0,0,0.5)_40%,transparent)] transition-opacity duration-500"
     />
     <div
       class="card relative z-1 rounded-xl bg-background-elevated flex h-full flex-col p-5"
@@ -15,7 +15,7 @@ exports[`SpotifyCard > should match snapshot 1`] = `
         class="mb-4 flex items-start justify-between"
       >
         <h2
-          class="font-semibold text-foreground-muted text-xs uppercase tracking-widest"
+          class="text-xs font-semibold tracking-widest text-foreground-muted uppercase"
         >
           Spotify
         </h2>
@@ -45,7 +45,7 @@ exports[`SpotifyCard > should match snapshot 1`] = `
       >
         <div>
           <div
-            class="mb-3 flex items-center gap-2 font-medium text-foreground text-sm"
+            class="mb-3 flex items-center gap-2 text-sm font-medium text-foreground"
           >
             <svg
               class="size-4"
@@ -73,7 +73,7 @@ exports[`SpotifyCard > should match snapshot 1`] = `
               target="_blank"
             >
               <span
-                class="font-medium text-foreground-muted text-sm"
+                class="text-sm font-medium text-foreground-muted"
               >
                 1
               </span>
@@ -88,7 +88,7 @@ exports[`SpotifyCard > should match snapshot 1`] = `
                 class="min-w-0 flex-1"
               >
                 <div
-                  class="@container overflow-hidden font-medium text-foreground text-sm"
+                  class="@container overflow-hidden text-sm font-medium text-foreground"
                 >
                   <div
                     class="inline-block min-w-full whitespace-nowrap motion-safe:animate-[marquee-scroll_12s_linear_infinite_alternate] motion-reduce:animate-none"
@@ -105,7 +105,7 @@ exports[`SpotifyCard > should match snapshot 1`] = `
               target="_blank"
             >
               <span
-                class="font-medium text-foreground-muted text-sm"
+                class="text-sm font-medium text-foreground-muted"
               >
                 2
               </span>
@@ -120,7 +120,7 @@ exports[`SpotifyCard > should match snapshot 1`] = `
                 class="min-w-0 flex-1"
               >
                 <div
-                  class="@container overflow-hidden font-medium text-foreground text-sm"
+                  class="@container overflow-hidden text-sm font-medium text-foreground"
                 >
                   <div
                     class="inline-block min-w-full whitespace-nowrap motion-safe:animate-[marquee-scroll_12s_linear_infinite_alternate] motion-reduce:animate-none"
@@ -134,7 +134,7 @@ exports[`SpotifyCard > should match snapshot 1`] = `
         </div>
         <div>
           <div
-            class="mb-3 flex items-center gap-2 font-medium text-foreground text-sm"
+            class="mb-3 flex items-center gap-2 text-sm font-medium text-foreground"
           >
             <svg
               class="size-4"
@@ -159,7 +159,7 @@ exports[`SpotifyCard > should match snapshot 1`] = `
               class="flex items-center gap-3 rounded-lg p-2 hover:bg-background-muted"
             >
               <span
-                class="font-medium text-foreground-muted text-sm"
+                class="text-sm font-medium text-foreground-muted"
               >
                 1
               </span>
@@ -187,7 +187,7 @@ exports[`SpotifyCard > should match snapshot 1`] = `
                     class="inline-block min-w-full whitespace-nowrap motion-safe:animate-[marquee-scroll_12s_linear_infinite_alternate] motion-reduce:animate-none"
                   >
                     <a
-                      class="font-medium text-foreground text-sm hover:underline"
+                      class="text-sm font-medium text-foreground hover:underline"
                       href="https://open.spotify.com/track/1"
                       rel="noopener"
                       target="_blank"
@@ -197,7 +197,7 @@ exports[`SpotifyCard > should match snapshot 1`] = `
                   </div>
                 </div>
                 <div
-                  class="@container overflow-hidden text-foreground-muted text-xs"
+                  class="@container overflow-hidden text-xs text-foreground-muted"
                 >
                   <div
                     class="inline-block min-w-full whitespace-nowrap motion-safe:animate-[marquee-scroll_12s_linear_infinite_alternate] motion-reduce:animate-none"
@@ -220,7 +220,7 @@ exports[`SpotifyCard > should match snapshot 1`] = `
               class="flex items-center gap-3 rounded-lg p-2 hover:bg-background-muted"
             >
               <span
-                class="font-medium text-foreground-muted text-sm"
+                class="text-sm font-medium text-foreground-muted"
               >
                 2
               </span>
@@ -248,7 +248,7 @@ exports[`SpotifyCard > should match snapshot 1`] = `
                     class="inline-block min-w-full whitespace-nowrap motion-safe:animate-[marquee-scroll_12s_linear_infinite_alternate] motion-reduce:animate-none"
                   >
                     <a
-                      class="font-medium text-foreground text-sm hover:underline"
+                      class="text-sm font-medium text-foreground hover:underline"
                       href="https://open.spotify.com/track/2"
                       rel="noopener"
                       target="_blank"
@@ -258,7 +258,7 @@ exports[`SpotifyCard > should match snapshot 1`] = `
                   </div>
                 </div>
                 <div
-                  class="@container overflow-hidden text-foreground-muted text-xs"
+                  class="@container overflow-hidden text-xs text-foreground-muted"
                 >
                   <div
                     class="inline-block min-w-full whitespace-nowrap motion-safe:animate-[marquee-scroll_12s_linear_infinite_alternate] motion-reduce:animate-none"

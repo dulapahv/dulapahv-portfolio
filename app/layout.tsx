@@ -50,7 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <meta name="darkreader-lock" />
       </head>
-      <body className="min-h-dvh text-pretty text-foreground leading-[1.6] antialiased">
+      <body className="min-h-dvh leading-[1.6] text-pretty text-foreground antialiased">
         <ThemeProvider
           attribute="class"
           disableTransitionOnChange

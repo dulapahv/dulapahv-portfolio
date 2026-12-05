@@ -1,4 +1,4 @@
-import type { COBEOptions } from "cobe";
+import type { Marker } from "cobe";
 
 export const IS_DEV_ENV =
   process.env.NEXT_PUBLIC_ENV === "development" ||
@@ -20,29 +20,29 @@ export const DESCRIPTION =
 
 export const RELATIVE_MOUSE_CLASSNAME = "relative-mouse";
 
-export const EDUCATION_LOCATION: COBEOptions["markers"] = [
+export const EDUCATION_LOCATION: Marker[] = [
   // KMITL, Thailand
-  { location: [13.729_888_9, 100.775_652], size: 0.1 },
+  { location: [13.729_888_9, 100.775_652], size: 0.05 },
   // UofG, United Kingdom
-  { location: [55.871_694_6, -4.291_365_5], size: 0.1 },
+  { location: [55.871_694_6, -4.291_365_5], size: 0.05 },
 ];
 
-export const WORK_LOCATION: COBEOptions["markers"] = [
+export const WORK_LOCATION: Marker[] = [
   // NatWest Group, London, United Kingdom
-  { location: [51.5205, -0.0805], size: 0.1 },
+  { location: [51.5205, -0.0805], size: 0.05 },
   // NatWest Group, Edinburgh, United Kingdom
-  { location: [55.944_425, -3.188_396], size: 0.1 },
+  { location: [55.944_425, -3.188_396], size: 0.05 },
   // GISTDA, Bangkok, Thailand
-  { location: [13.864_167, 100.5725], size: 0.1 },
+  { location: [13.864_167, 100.5725], size: 0.05 },
 ];
 
-export const TRAVEL_LOCATIONS: COBEOptions["markers"] = [
+export const TRAVEL_LOCATIONS: Marker[] = [
   // Tokyo, Japan
-  { location: [35.6762, 139.6503], size: 0.1 },
+  { location: [35.6762, 139.6503], size: 0.05 },
   // Chiang Mai, Thailand
-  { location: [18.706_064, 98.981_716], size: 0.1 },
+  { location: [18.706_064, 98.981_716], size: 0.05 },
   // Phuket, Thailand
-  { location: [7.880_447, 98.392_281], size: 0.1 },
+  { location: [7.880_447, 98.392_281], size: 0.05 },
   // Nakhon Si Thammarat, Thailand
-  { location: [8.432_778, 99.963_611], size: 0.1 },
+  { location: [8.432_778, 99.963_611], size: 0.05 },
 ];

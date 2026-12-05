@@ -5,9 +5,9 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ContactActions } from "./contact-actions";
 
 // Regex patterns for testing
-const COPY_EMAIL_REGEX = /copy email/i;
-const GITHUB_REGEX = /github/i;
-const LINKEDIN_REGEX = /linkedin/i;
+const COPY_EMAIL_REGEX = /copy email/iu;
+const GITHUB_REGEX = /github/iu;
+const LINKEDIN_REGEX = /linkedin/iu;
 
 describe("ContactActions", () => {
   beforeEach(() => {

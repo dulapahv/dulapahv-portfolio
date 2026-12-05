@@ -3,9 +3,9 @@ import { describe, expect, it } from "vitest";
 
 import NotFound from "./not-found";
 
-const RETURN_HOME_REGEX = /return home/i;
+const RETURN_HOME_REGEX = /return home/iu;
 const ERROR_MESSAGE_REGEX =
-  /sorry, the page you are looking for does not exist/i;
+  /sorry, the page you are looking for does not exist/iu;
 
 describe("Not Found Page", () => {
   it("should render page not found heading", () => {

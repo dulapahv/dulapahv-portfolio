@@ -1,6 +1,5 @@
 import { ArrowCircleUpIcon } from "@phosphor-icons/react/dist/ssr";
 import { AnimatePresence } from "motion/react";
-// biome-ignore lint/performance/noNamespaceImport: motion/react-m is meant to be namespace-imported so LazyMotion can tree-shake unused animation features
 import * as m from "motion/react-m";
 import type { KeyboardEvent, MouseEvent, RefObject } from "react";
 import { useLayoutEffect, useRef, useState } from "react";
@@ -9,15 +8,13 @@ import type { TocItem } from "@/lib/content-utils/content-utils";
 import { cn } from "@/lib/utils";
 
 interface Indicator {
-  y: number;
   height: number;
   visible: boolean;
+  y: number;
 }
 
 interface DesktopTocProps {
-  tocItems: TocItem[];
   activeId: string;
-  showScrollTop: boolean;
   linksRef: RefObject<(HTMLAnchorElement | null)[]>;
   onLinkClick: (e: MouseEvent<HTMLAnchorElement>, id: string) => void;
   onLinkKeyDown: (
@@ -26,6 +23,8 @@ interface DesktopTocProps {
     index: number
   ) => void;
   onScrollToTop: () => void;
+  showScrollTop: boolean;
+  tocItems: TocItem[];
 }
 
 export function DesktopToc({
@@ -98,7 +97,7 @@ export function DesktopToc({
       aria-label="Table of contents"
       className="fixed top-18 left-[calc(100vw/2+424px)] z-40 hidden w-56 xl:block"
     >
-      <h2 className="px-3 font-medium text-foreground text-sm">On this page</h2>
+      <h2 className="px-3 text-sm font-medium text-foreground">On this page</h2>
 
       <fieldset
         aria-label="Page sections - use arrow keys to navigate"
@@ -167,7 +166,7 @@ export function DesktopToc({
             <button
               aria-label="Scroll to top of page"
               className={cn(
-                "flex w-full cursor-pointer items-center gap-x-1.5 rounded-md text-foreground-muted text-sm",
+                "flex w-full cursor-pointer items-center gap-x-1.5 rounded-md text-sm text-foreground-muted",
                 "hover:text-foreground"
               )}
               onClick={onScrollToTop}

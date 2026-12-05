@@ -6,16 +6,10 @@ import {
   ShapesIcon,
   UserIcon,
 } from "@phosphor-icons/react/dist/ssr";
-// biome-ignore lint/performance/noNamespaceImport: motion/react-m is meant to be namespace-imported so LazyMotion can tree-shake unused animation features
 import * as m from "motion/react-m";
 import { usePathname } from "next/navigation";
-import {
-  type KeyboardEvent,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import type { KeyboardEvent } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import { Link } from "@/components/link";
 import { cn } from "@/lib/utils";
@@ -185,7 +179,7 @@ export function Navbar() {
               }}
             >
               <span aria-hidden="true">{item.icon}</span>
-              <span className="hidden font-medium text-sm sm:block">
+              <span className="hidden text-sm font-medium sm:block">
                 {item.name}
               </span>
 

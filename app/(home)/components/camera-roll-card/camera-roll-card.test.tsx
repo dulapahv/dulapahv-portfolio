@@ -4,10 +4,10 @@ import type { ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { CameraRollCard } from "./camera-roll-card";
 
-const CAMERA_ROLL_IMAGE_REGEX = /camera roll image/i;
-const NEXT_IMAGE_REGEX = /next image/i;
-const PREVIOUS_IMAGE_REGEX = /previous image/i;
-const GO_TO_IMAGE_REGEX = /go to image/i;
+const CAMERA_ROLL_IMAGE_REGEX = /camera roll image/iu;
+const NEXT_IMAGE_REGEX = /next image/iu;
+const PREVIOUS_IMAGE_REGEX = /previous image/iu;
+const GO_TO_IMAGE_REGEX = /go to image/iu;
 
 vi.mock("next/image", () => ({
   default: ({

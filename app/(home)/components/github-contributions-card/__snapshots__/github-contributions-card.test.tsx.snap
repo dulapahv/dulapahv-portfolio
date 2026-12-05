@@ -13,7 +13,7 @@ exports[`GitHubContributionsCard > should match snapshot 1`] = `
       class="relative h-full rounded-xl bg-border p-px"
     >
       <div
-        class="relative-mouse mask-[radial-gradient(50%_50%_at_var(--mouse-x,9999px)_var(--mouse-y,9999px),rgba(0,0,0,0.5)_40%,transparent)] pointer-events-none absolute inset-0 rounded-xl bg-linear-to-br from-mirai-red via-mirai-blue to-mirai-yellow transition-opacity duration-500"
+        class="relative-mouse pointer-events-none absolute inset-0 rounded-xl bg-linear-to-br from-mirai-red via-mirai-blue to-mirai-yellow mask-[radial-gradient(50%_50%_at_var(--mouse-x,9999px)_var(--mouse-y,9999px),rgba(0,0,0,0.5)_40%,transparent)] transition-opacity duration-500"
       />
       <div
         class="card relative z-1 rounded-xl bg-background-elevated flex h-full flex-col p-5"
@@ -22,7 +22,7 @@ exports[`GitHubContributionsCard > should match snapshot 1`] = `
           class="mb-4 flex items-start justify-between"
         >
           <h2
-            class="font-semibold text-foreground-muted text-xs uppercase tracking-widest"
+            class="text-xs font-semibold tracking-widest text-foreground-muted uppercase"
           >
             GitHub Activity
           </h2>
@@ -40,7 +40,7 @@ exports[`GitHubContributionsCard > should match snapshot 1`] = `
           </svg>
         </div>
         <div
-          class="mb-4 text-foreground text-sm"
+          class="mb-4 text-sm text-foreground"
         >
           <span
             class="font-semibold"
@@ -67,7 +67,7 @@ exports[`GitHubContributionsCard > should match snapshot 1`] = `
                 class="w-2.5"
               >
                 <span
-                  class="text-foreground-muted text-xs"
+                  class="text-xs text-foreground-muted"
                 >
                   Jan
                 </span>
@@ -86,7 +86,7 @@ exports[`GitHubContributionsCard > should match snapshot 1`] = `
                   class="h-2"
                 />
                 <span
-                  class="text-foreground-muted text-xs"
+                  class="text-xs text-foreground-muted"
                 >
                   Mon
                 </span>
@@ -94,7 +94,7 @@ exports[`GitHubContributionsCard > should match snapshot 1`] = `
                   class="h-2"
                 />
                 <span
-                  class="text-foreground-muted text-xs"
+                  class="text-xs text-foreground-muted"
                 >
                   Wed
                 </span>
@@ -102,7 +102,7 @@ exports[`GitHubContributionsCard > should match snapshot 1`] = `
                   class="h-2"
                 />
                 <span
-                  class="text-foreground-muted text-xs"
+                  class="text-xs text-foreground-muted"
                 >
                   Fri
                 </span>
@@ -169,7 +169,7 @@ exports[`GitHubContributionsCard > should match snapshot 1`] = `
               class="mt-2 flex items-center gap-2"
             >
               <span
-                class="text-foreground-muted text-xs"
+                class="text-xs text-foreground-muted"
               >
                 Less
               </span>
@@ -193,7 +193,7 @@ exports[`GitHubContributionsCard > should match snapshot 1`] = `
                 />
               </div>
               <span
-                class="text-foreground-muted text-xs"
+                class="text-xs text-foreground-muted"
               >
                 More
               </span>

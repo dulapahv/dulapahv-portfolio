@@ -144,28 +144,25 @@
 
     html,
     body {
-      background: var(--background);
-      color: var(--foreground);
       height: 100%;
       margin: 0;
+      color: var(--foreground);
+      background: var(--background);
     }
 
     .sr-only {
-      border: 0;
-      clip: rect(0, 0, 0, 0);
+      position: absolute;
+      width: 1px;
       height: 1px;
+      padding: 0;
       margin: -1px;
       overflow: hidden;
-      padding: 0;
-      position: absolute;
       white-space: nowrap;
-      width: 1px;
+      border: 0;
+      clip-path: inset(50%);
     }
 
     chat-page-snippet {
-      height: 100dvh;
-      color-scheme: inherit;
-
       --search-snippet-primary-color: var(--mirai-red);
       --search-snippet-primary-hover: var(--mirai-red-hover);
       --search-snippet-focus-ring: var(--focus-ring);
@@ -204,12 +201,14 @@
 
       --search-snippet-border-radius: 12px;
       --search-snippet-border-radius-sm: 6px;
+      height: 100dvh;
+      color-scheme: inherit;
     }
 
     noscript p {
-      font-family: "IBM Plex Sans", system-ui, sans-serif;
-      margin: 0;
       padding: 24px;
+      margin: 0;
+      font-family: "IBM Plex Sans", system-ui, sans-serif;
     }
     </style>
 
@@ -329,11 +328,11 @@
         });
       }
 
-      const ask = (question) => {
+      const ask = (text) => {
         if (narrow.matches) {
           setSidebarOpen(false);
         }
-        chat.sendMessage(question);
+        chat.sendMessage(text);
       };
 
       const addHomeLink = () => {
@@ -401,7 +400,7 @@
         if (!(narrow.matches && isSidebarOpen())) {
           return;
         }
-        const target = event.target;
+        const { target } = event;
         if (!(target instanceof Element)) {
           return;
         }

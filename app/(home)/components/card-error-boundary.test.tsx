@@ -3,8 +3,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { CardErrorBoundary } from "./card-error-boundary";
 
-const TRY_AGAIN_REGEX = /try again/i;
-const COULD_NOT_LOAD_REGEX = /couldn't be loaded/i;
+const TRY_AGAIN_REGEX = /try again/iu;
+const COULD_NOT_LOAD_REGEX = /couldn't be loaded/iu;
 
 function Boom(): never {
   throw new Error("boom");

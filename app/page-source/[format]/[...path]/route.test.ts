@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
+import { dynamic, dynamicParams, GET, generateStaticParams } from "./route";
+
 vi.mock("@/lib/markdown-pages", () => ({
   getMarkdownPaths: () => [["index"], ["blog", "post"]],
   getMarkdownPage: (path: string[]) =>
@@ -7,8 +9,6 @@ vi.mock("@/lib/markdown-pages", () => ({
       path.join("/") === "blog/post" ? "---\ntitle: Post\n---\n" : undefined
     ),
 }));
-
-import { dynamic, dynamicParams, GET, generateStaticParams } from "./route";
 
 const get = (format: string, path: string[]) =>
   GET(new Request("http://localhost"), {

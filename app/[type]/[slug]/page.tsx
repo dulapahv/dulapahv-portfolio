@@ -3,13 +3,15 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 import Zoom from "react-medium-image-zoom";
-import Breadcrumb from "@/components/breadcrumb";
+import { Breadcrumb } from "@/components/breadcrumb";
 import { JsonLd } from "@/components/json-ld";
 import { Mdx } from "@/components/mdx";
 import { TableOfContents } from "@/components/toc/toc";
+import type {
+  ContentItem,
+  ContentType,
+} from "@/lib/content-utils/content-utils";
 import {
-  type ContentItem,
-  type ContentType,
   contentConfig,
   getCollection,
   isValidContentType,
@@ -128,14 +130,14 @@ export default async function ContentPage({
         <main className="mx-auto max-w-3xl space-y-4">
           <header className="space-y-2">
             <div>
-              <h1 className="font-semibold text-2xl">{page.title}</h1>
+              <h1 className="text-2xl font-semibold">{page.title}</h1>
               {page.description ? (
                 <p className="text-foreground-muted" role="doc-subtitle">
                   {page.description}
                 </p>
               ) : null}
             </div>
-            <div className="space-y-1 text-foreground-muted text-sm">
+            <div className="space-y-1 text-sm text-foreground-muted">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="sr-only">Content type:</span>
                 <span className="inline-block">{label}</span>

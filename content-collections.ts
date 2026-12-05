@@ -1,18 +1,6 @@
-import {
-  type Context,
-  defineCollection,
-  defineConfig,
-  type Meta,
-} from "@content-collections/core";
+import type { Context, Meta } from "@content-collections/core";
+import { defineCollection, defineConfig } from "@content-collections/core";
 import { compileMDX } from "@content-collections/mdx";
-import { transformerColorizedBrackets } from "@shikijs/colorized-brackets";
-import {
-  transformerNotationDiff,
-  transformerNotationErrorLevel,
-  transformerNotationWordHighlight,
-  transformerRenderIndentGuides,
-  transformerStyleToClass,
-} from "@shikijs/transformers";
 import GithubSlugger from "github-slugger";
 import { fromMarkdown } from "mdast-util-from-markdown";
 import { toString as mdastToString } from "mdast-util-to-string";
@@ -25,8 +13,10 @@ import rehypePrettyCode from "rehype-pretty-code";
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
+import { z } from "zod";
 
 import { notificationTypes } from "@/lib/admonitions/admonitions";
+import { CODE_THEME, getCodeTransformers } from "@/lib/code-highlighting";
 
 // biome-ignore lint/style/useConsistentTypeDefinitions: content-collections' serializability check requires a type alias, not an interface
 type TocItem = {
@@ -61,7 +51,7 @@ const extractTocFromMarkdown = (content: string): TocItem[] => {
   return items;
 };
 
-const DATE_FORMAT_REGEX = /^\d{2}-\d{2}-\d{4}$/;
+const DATE_FORMAT_REGEX = /^\d{2}-\d{2}-\d{4}$/u;
 
 // Helper function to parse DD-MM-YYYY format
 const parseDate = (dateStr: string): Date => {
@@ -107,17 +97,8 @@ const baseTransform = async (
         rehypePrettyCode,
         {
           keepBackground: false,
-          theme: "plastic",
-          transformers: [
-            transformerStyleToClass({
-              classPrefix: "mirai_",
-            }),
-            transformerNotationDiff(),
-            transformerNotationWordHighlight(),
-            transformerNotationErrorLevel(),
-            transformerColorizedBrackets(),
-            transformerRenderIndentGuides(),
-          ],
+          theme: CODE_THEME,
+          transformers: getCodeTransformers(),
         },
       ],
       [rehypeKatex, { output: "mathml" }],
@@ -145,9 +126,10 @@ const createProjectCollection = (name: string, directory: string) =>
     name,
     directory,
     include: "*.mdx",
-    schema: (z) => ({
+    schema: z.object({
       title: z.string(),
       description: z.string(),
+      content: z.string(),
       startDate: z
         .string()
         .regex(DATE_FORMAT_REGEX, "Start date must be in DD-MM-YYYY format")
@@ -206,9 +188,10 @@ const createBlogCollection = (name: string, directory: string) =>
     name,
     directory,
     include: "*.mdx",
-    schema: (z) => ({
+    schema: z.object({
       title: z.string(),
       description: z.string(),
+      content: z.string(),
       date: z
         .string()
         .regex(DATE_FORMAT_REGEX, "Date must be in DD-MM-YYYY format")
@@ -233,9 +216,10 @@ const createPageCollection = (name: string, directory: string) =>
     name,
     directory,
     include: "*.mdx",
-    schema: (z) => ({
+    schema: z.object({
       title: z.string(),
       description: z.string(),
+      content: z.string(),
     }),
     transform: async (page, context) => {
       const baseResult = await baseTransform(page, context);
@@ -254,5 +238,5 @@ const blogs = createBlogCollection("blogs", "content/blog");
 const pages = createPageCollection("pages", "content/page");
 
 export default defineConfig({
-  collections: [projects, blogs, pages],
+  content: [projects, blogs, pages],
 });

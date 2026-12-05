@@ -4,8 +4,8 @@ import {
   GITHUB_URL,
   LINKEDIN_URL,
 } from "@/lib/constants";
+import type { ContentType } from "@/lib/content-utils/content-utils";
 import {
-  type ContentType,
   contentConfig,
   getCollection,
 } from "@/lib/content-utils/content-utils";

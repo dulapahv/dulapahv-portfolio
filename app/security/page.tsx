@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ViewTransition } from "react";
 
-import Breadcrumb from "@/components/breadcrumb";
+import { Breadcrumb } from "@/components/breadcrumb";
 import { Mdx } from "@/components/mdx";
 import { TableOfContents } from "@/components/toc/toc";
 import { allPages } from "@/lib/content-utils/content-utils";
@@ -36,7 +36,7 @@ export default function SecurityPage() {
       <ViewTransition enter="fade-lift" exit="fade-lift">
         <main className="mx-auto max-w-3xl space-y-4">
           <header className="space-y-2">
-            <h1 className="font-semibold text-2xl">{page.title}</h1>
+            <h1 className="text-2xl font-semibold">{page.title}</h1>
             <p className="text-foreground-muted" role="doc-subtitle">
               {page.description}
             </p>

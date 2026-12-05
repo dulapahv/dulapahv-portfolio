@@ -2,16 +2,17 @@
 
 import { CheckIcon, CopyIcon } from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
-import { type ReactNode, useState } from "react";
+import type { ReactNode } from "react";
+import { useState } from "react";
 import { Link } from "@/components/link";
 import { ThemeAwareImage } from "@/components/theme-aware-image";
 import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL } from "@/lib/constants";
 
 interface ContactButton {
-  label: string;
   action?: () => void | Promise<void>;
   href?: string;
   icon: ReactNode;
+  label: string;
   variant?: "primary" | "secondary";
 }
 

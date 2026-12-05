@@ -6,7 +6,8 @@ import {
   LinkSimpleHorizontalIcon,
 } from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
-import { type KeyboardEvent, useEffect, useState } from "react";
+import type { KeyboardEvent } from "react";
+import { useEffect, useState } from "react";
 import { ThemeAwareImage } from "@/components/theme-aware-image";
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard/use-copy-to-clipboard";
 import { cn } from "@/lib/utils";

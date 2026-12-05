@@ -5,18 +5,18 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import ErrorPage from "./error";
 
 // Regex patterns for testing
-const ERROR_MESSAGE_REGEX = /An error occurred while rendering this page/i;
-const CONTACT_LINK_REGEX = /contact@dulapahv\.dev/i;
-const TRY_AGAIN_REGEX = /try again/i;
-const DETAILS_REGEX = /Details:/i;
-const NAME_TEST_ERROR_REGEX = /Name: TestError/i;
-const MESSAGE_TEST_ERROR_REGEX = /Message: This is a test error/i;
-const CAUSE_TEST_REGEX = /Cause: Test cause/i;
-const DIGEST_ABC123_REGEX = /Digest: abc123/i;
-const NAME_NA_REGEX = /Name: N\/A/i;
-const MESSAGE_NA_REGEX = /Message: N\/A/i;
-const CAUSE_NA_REGEX = /Cause: N\/A/i;
-const DIGEST_NA_REGEX = /Digest: N\/A/i;
+const ERROR_MESSAGE_REGEX = /An error occurred while rendering this page/iu;
+const CONTACT_LINK_REGEX = /contact@dulapahv\.dev/iu;
+const TRY_AGAIN_REGEX = /try again/iu;
+const DETAILS_REGEX = /Details:/iu;
+const NAME_TEST_ERROR_REGEX = /Name: TestError/iu;
+const MESSAGE_TEST_ERROR_REGEX = /Message: This is a test error/iu;
+const CAUSE_TEST_REGEX = /Cause: Test cause/iu;
+const DIGEST_ABC123_REGEX = /Digest: abc123/iu;
+const NAME_NA_REGEX = /Name: N\/A/iu;
+const MESSAGE_NA_REGEX = /Message: N\/A/iu;
+const CAUSE_NA_REGEX = /Cause: N\/A/iu;
+const DIGEST_NA_REGEX = /Digest: N\/A/iu;
 
 vi.mock("next/link", () => ({
   default: ({

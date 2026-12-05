@@ -1,17 +1,18 @@
 import { NextRequest } from "next/server";
 
+import type { Mock } from "vitest";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { GET } from "./route";
 
 vi.mock("next/og", () => ({
   ImageResponse: class MockImageResponse {
-    constructor(element: any, options: any) {
+    constructor(element: unknown, options: unknown) {
       this.element = element;
       this.options = options;
     }
-    element: any;
-    options: any;
+    element: unknown;
+    options: unknown;
   },
 }));
 
@@ -35,10 +36,16 @@ vi.mock("node:path", () => {
   };
 });
 
-const { __mocks__: fsMocks } = vi.mocked(
-  await import("node:fs/promises")
-) as any;
-const { __mocks__: pathMocks } = vi.mocked(await import("node:path")) as any;
+interface ModuleMocks {
+  __mocks__: Record<string, Mock>;
+}
+
+const { __mocks__: fsMocks } = (await import(
+  "node:fs/promises"
+)) as unknown as ModuleMocks;
+const { __mocks__: pathMocks } = (await import(
+  "node:path"
+)) as unknown as ModuleMocks;
 
 const mockReadFile = fsMocks.readFile;
 const mockJoin = pathMocks.join;

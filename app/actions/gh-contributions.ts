@@ -1,13 +1,13 @@
 "use server";
 
-const GITHUB_USERNAME_REGEX = /^[a-zA-Z0-9-]+$/;
+const GITHUB_USERNAME_REGEX = /^[a-zA-Z0-9-]+$/u;
 const CONTRIBUTIONS_API_BASE =
   "https://github-contributions-api.jogruber.de/v4";
 const REVALIDATE_SECONDS = 3600;
 
 interface ContributionDay {
-  date: string;
   count: number;
+  date: string;
   level: 0 | 1 | 2 | 3 | 4;
 }
 
@@ -16,9 +16,9 @@ interface ContributionWeek {
 }
 
 interface GitHubContributionsData {
-  weeks: ContributionWeek[];
-  totalContributions: number;
   currentYear: string;
+  totalContributions: number;
+  weeks: ContributionWeek[];
 }
 
 interface ContributionsApiResponse {

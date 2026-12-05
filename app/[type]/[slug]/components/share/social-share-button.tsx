@@ -19,11 +19,11 @@ const SHARE_URL_BUILDERS: Record<
 };
 
 interface SocialShareButtonProps {
-  platform: Platform;
+  children: ReactNode;
   label: string;
   /** Padding/sizing class to override the icon area, e.g. `"p-2"`. */
   paddingClassName: string;
-  children: ReactNode;
+  platform: Platform;
 }
 
 export function SocialShareButton({

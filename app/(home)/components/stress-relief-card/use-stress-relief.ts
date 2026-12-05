@@ -14,6 +14,7 @@ const STRESS_RELIEF_FLAG = "__stressReliefActive";
 interface ElementBody {
   body: MatterNS.Body;
   element: HTMLElement;
+  originalAbsCenter: { x: number; y: number };
   originalStyles: {
     transform: string;
     transition: string;
@@ -22,7 +23,6 @@ interface ElementBody {
     willChange: string;
     animation: string;
   };
-  originalAbsCenter: { x: number; y: number };
 }
 
 const RESTITUTION = 0.4;
@@ -69,7 +69,7 @@ export function useStressRelief() {
   const elementBodiesRef = useRef<ElementBody[]>([]);
   const wallsRef = useRef<MatterNS.Body[]>([]);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const activeRef = useRef(false);
+  const activeRef = useRef<boolean>(false);
   const rafRef = useRef<number>(0);
   const scrollHandlerRef = useRef<(() => void) | null>(null);
   const wheelHandlerRef = useRef<((e: WheelEvent) => void) | null>(null);
@@ -106,8 +106,7 @@ export function useStressRelief() {
     const engine = Engine.create({ gravity: { x: 0, y: 0, scale: 0 } });
     engineRef.current = engine;
 
-    const scrollX = window.scrollX;
-    const scrollY = window.scrollY;
+    const { scrollX, scrollY } = window;
     const viewW = window.innerWidth;
     const viewH = window.innerHeight;
     const docW = Math.max(document.documentElement.scrollWidth, viewW);
@@ -371,19 +370,19 @@ export function useStressRelief() {
       };
 
       let completed = 0;
+      const onTransitionEnd = () => {
+        completed += 1;
+        if (completed >= elements.length) {
+          finish();
+        }
+      };
       for (const eb of elements) {
         eb.element.style.transition =
           "transform 500ms cubic-bezier(0.25, 1, 0.5, 1)";
         eb.element.style.transform = "translate(0px, 0px) rotate(0rad)";
-
-        const onEnd = () => {
-          eb.element.removeEventListener("transitionend", onEnd);
-          completed++;
-          if (completed >= elements.length) {
-            finish();
-          }
-        };
-        eb.element.addEventListener("transitionend", onEnd);
+        eb.element.addEventListener("transitionend", onTransitionEnd, {
+          once: true,
+        });
       }
 
       setTimeout(finish, 700);
@@ -391,13 +390,14 @@ export function useStressRelief() {
     [deactivate]
   );
 
-  useEffect(() => {
-    return () => {
+  useEffect(
+    () => () => {
       if (activeRef.current) {
         deactivate();
       }
-    };
-  }, [deactivate]);
+    },
+    [deactivate]
+  );
 
   return { activate, deactivate, reset, explode, shake };
 }

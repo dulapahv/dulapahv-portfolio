@@ -3,12 +3,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
-import Breadcrumb from "@/components/breadcrumb";
+import { Breadcrumb } from "@/components/breadcrumb";
 import { JsonLd } from "@/components/json-ld";
 import { Link } from "@/components/link";
+import type {
+  ContentItem,
+  ContentType,
+} from "@/lib/content-utils/content-utils";
 import {
-  type ContentItem,
-  type ContentType,
   contentConfig,
   getContentByYear,
   isValidContentType,
@@ -79,7 +81,7 @@ export default async function TypeListingPage({
       <ViewTransition enter="fade-lift" exit="fade-lift">
         <main className="mx-auto max-w-3xl space-y-4">
           <header className="gap-0">
-            <h1 className="font-medium text-lg">{title}</h1>
+            <h1 className="text-lg font-medium">{title}</h1>
             <p className="text-foreground-muted">{description}</p>
           </header>
 
@@ -145,10 +147,10 @@ export default async function TypeListingPage({
                                   </ViewTransition>
                                 ) : null}
                                 <div className="flex flex-col gap-1">
-                                  <h3 className="font-medium text-lg group-hover:text-mirai-red">
+                                  <h3 className="text-lg font-medium group-hover:text-mirai-red">
                                     {post.title}
                                   </h3>
-                                  <p className="line-clamp-2 text-foreground-lighter text-sm">
+                                  <p className="text-foreground-lighter line-clamp-2 text-sm">
                                     {post.description}
                                   </p>
                                   <time

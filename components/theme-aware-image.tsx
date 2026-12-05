@@ -3,8 +3,8 @@ import type { ComponentProps } from "react";
 
 interface ThemeAwareImageProps
   extends Omit<ComponentProps<typeof Image>, "src"> {
-  lightSrc: string;
   darkSrc: string;
+  lightSrc: string;
 }
 
 export function ThemeAwareImage({

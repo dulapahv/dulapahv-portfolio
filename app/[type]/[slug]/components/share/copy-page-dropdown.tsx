@@ -16,9 +16,9 @@ import { cn } from "@/lib/utils";
 const COPIED_RESET_MS = 800;
 
 interface OpenInItem {
-  label: string;
   buildUrl: (params: { pathname: string; aiPrompt: string }) => string;
   icon: ReactNode;
+  label: string;
 }
 
 const OPEN_IN_ITEMS: OpenInItem[] = [
@@ -217,7 +217,7 @@ export function CopyPageDropdown() {
   };
 
   const buildOpenInUrls = () => {
-    const pathname = window.location.pathname;
+    const { pathname } = window.location;
     const encodedMdUrl = encodeURIComponent(
       `${window.location.origin}${getMarkdownPath(pathname)}`
     );
@@ -235,7 +235,7 @@ export function CopyPageDropdown() {
           aria-label={getCopyButtonLabel(isCopying, copiedPage)}
           className={cn(
             "flex cursor-pointer items-center gap-2 px-3 py-1.5 text-sm",
-            "border-border border-r",
+            "border-r border-border",
             "hover:bg-background-subtle",
             "disabled:cursor-not-allowed disabled:bg-background-muted disabled:text-foreground-muted"
           )}
@@ -281,7 +281,7 @@ export function CopyPageDropdown() {
         >
           <button
             className={cn(
-              "flex w-full cursor-pointer items-center gap-2 px-3 py-2 text-foreground text-sm",
+              "flex w-full cursor-pointer items-center gap-2 px-3 py-2 text-sm text-foreground",
               "hover:bg-background-subtle"
             )}
             onClick={() => {
@@ -303,7 +303,7 @@ export function CopyPageDropdown() {
           {buildOpenInUrls().map((item) => (
             <button
               className={cn(
-                "flex w-full cursor-pointer items-center gap-2 px-3 py-2 text-foreground text-sm",
+                "flex w-full cursor-pointer items-center gap-2 px-3 py-2 text-sm text-foreground",
                 "hover:bg-background-subtle"
               )}
               key={item.label}

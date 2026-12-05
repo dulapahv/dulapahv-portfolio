@@ -1,5 +1,18 @@
 import { describe, expect, it, vi } from "vitest";
 
+import { BASE_URL, NAME } from "@/lib/constants";
+import {
+  collectionSchema,
+  combineSchemas,
+  contactPageSchema,
+  createBlogPostingSchema,
+  createFAQSchema,
+  createProjectSchema,
+  personSchema,
+  profilePageSchema,
+  websiteSchema,
+} from "./json-ld";
+
 vi.mock("content-collections", () => ({
   allPages: [],
   allProjects: [
@@ -21,20 +34,6 @@ vi.mock("content-collections", () => ({
     },
   ],
 }));
-
-import { BASE_URL, NAME } from "@/lib/constants";
-
-import {
-  collectionSchema,
-  combineSchemas,
-  contactPageSchema,
-  createBlogPostingSchema,
-  createFAQSchema,
-  createProjectSchema,
-  personSchema,
-  profilePageSchema,
-  websiteSchema,
-} from "./json-ld";
 
 describe("json-ld schemas", () => {
   describe("personSchema", () => {
@@ -308,11 +307,7 @@ describe("json-ld schemas", () => {
     });
 
     it("should return null for undefined-like input", () => {
-      expect(
-        createFAQSchema(
-          undefined as unknown as Array<{ question: string; answer: string }>
-        )
-      ).toBeNull();
+      expect(createFAQSchema(undefined)).toBeNull();
     });
   });
 

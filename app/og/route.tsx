@@ -3,7 +3,8 @@ import type { NextRequest } from "next/server";
 
 import { ASSETS_URL } from "@/lib/constants";
 
-const FONT_URL_REGEX = /src: url\((.+)\) format\('(opentype|truetype)'\)/;
+const FONT_URL_REGEX =
+  /src: url\((?<fontUrl>.+)\) format\('(?:opentype|truetype)'\)/u;
 
 function normalizeText(value: string | null): string {
   if (!value) {
@@ -11,9 +12,9 @@ function normalizeText(value: string | null): string {
   }
 
   return value
-    .replace(/\\n/g, "\n") // literal "\n"
-    .replace(/\r\n/g, "\n") // CRLF
-    .replace(/\r/g, "\n"); // old Mac CR
+    .replace(/\\n/gu, "\n") // literal "\n"
+    .replace(/\r\n/gu, "\n") // CRLF
+    .replace(/\r/gu, "\n"); // old Mac CR
 }
 
 function splitLines(value: string): string[] {
@@ -38,10 +39,10 @@ async function loadGoogleFont(font: string, weight: number, text: string) {
   )}`;
 
   const css = await (await fetch(url)).text();
-  const resource = css.match(FONT_URL_REGEX);
+  const fontUrl = css.match(FONT_URL_REGEX)?.groups?.fontUrl;
 
-  if (resource) {
-    const response = await fetch(resource[1]);
+  if (fontUrl) {
+    const response = await fetch(fontUrl);
     return response.arrayBuffer();
   }
 
@@ -49,12 +50,9 @@ async function loadGoogleFont(font: string, weight: number, text: string) {
 }
 
 export const GET = async (request: NextRequest) => {
-  const getParam = (key: string): string | null => {
-    return (
-      request.nextUrl.searchParams.get(key) ||
-      request.nextUrl.searchParams.get(`amp;${key}`)
-    );
-  };
+  const getParam = (key: string): string | null =>
+    request.nextUrl.searchParams.get(key) ||
+    request.nextUrl.searchParams.get(`amp;${key}`);
 
   const rawTitle = getParam("title");
   const rawDescription = getParam("description");
@@ -82,7 +80,6 @@ export const GET = async (request: NextRequest) => {
       <div tw="flex flex-col">
         {titleLines.map((line, i) => (
           <h1
-            // biome-ignore lint/suspicious/noArrayIndexKey: The description is static and won't change, so using the index as a key is acceptable in this case.
             key={i}
             style={{ whiteSpace: "pre-wrap" }}
             tw="m-0 font-bold text-[#F1F1F1] text-[64px] leading-[69px] tracking-tight flex"
@@ -94,7 +91,6 @@ export const GET = async (request: NextRequest) => {
         {descriptionLines.length > 0 &&
           descriptionLines.map((line, i) => (
             <p
-              // biome-ignore lint/suspicious/noArrayIndexKey: The description is static and won't change, so using the index as a key is acceptable in this case.
               key={i}
               style={{ whiteSpace: "pre-wrap" }}
               tw="mt-4 mb-0 font-normal text-[#A5A5A5] text-[32px] leading-[36px] tracking-tight flex"

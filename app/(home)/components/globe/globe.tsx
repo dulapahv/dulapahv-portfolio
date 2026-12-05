@@ -1,15 +1,16 @@
 "use client";
 
-import createGlobe, { type COBEOptions } from "cobe";
+import type { Marker } from "cobe";
+import createGlobe from "cobe";
 import { useTheme } from "next-themes";
 import { useEffect, useRef } from "react";
 
 interface GlobeProps {
-  readonly width: number;
-  readonly height: number;
-  readonly markers: COBEOptions["markers"];
   className?: string;
+  readonly height: number;
   isPaused?: boolean;
+  readonly markers: Marker[];
+  readonly width: number;
 }
 
 const DRAG_LERP = 0.08;
@@ -33,60 +34,68 @@ export function Globe({
   const { resolvedTheme } = useTheme();
 
   useEffect(() => {
-    if (!canvasRef.current) {
-      return undefined;
+    const canvas = canvasRef.current;
+    if (!canvas) {
+      return;
     }
 
-    let currentWidth = width;
-
-    const onResize = () => {
-      if (canvasRef.current) {
-        currentWidth = canvasRef.current.offsetWidth;
-      }
-    };
-    window.addEventListener("resize", onResize);
-    onResize();
-
-    const globe = createGlobe(canvasRef.current, {
+    let lastPhi = phiRef.current + rRef.current;
+    const parent = canvas.parentElement;
+    const globe = createGlobe(canvas, {
       devicePixelRatio: 2,
-      width: currentWidth * 2,
-      height: height * 2,
-      phi: phiRef.current,
+      width: canvas.offsetWidth || width,
+      height,
+      phi: lastPhi,
       theta: 0,
       dark: resolvedTheme === "light" ? 0 : 1,
       diffuse: 1.2,
       mapSamples: 16_000,
       mapBrightness: 6,
       opacity: 0.85,
-      offset: [0, 75],
+      offset: [0, 37.5],
       baseColor:
         resolvedTheme === "light"
           ? [0.980_39, 0.980_39, 0.980_39]
           : [0.3, 0.3, 0.3],
       markerColor: [0.984_31, 0.337_25, 0.541_18],
+      markerElevation: 0,
       glowColor:
         resolvedTheme === "light"
           ? [0.831_37, 0.831_37, 0.831_37]
           : [0.960_78, 0.960_78, 0.960_78],
       markers,
-      onRender: (state) => {
-        // Auto-rotate when not dragging and not paused
-        if (!(pointerInteracting.current || isPausedRef.current)) {
-          phiRef.current += 0.002;
-        }
+    });
+    // cobe wraps the canvas in its own div and leaves it there on destroy.
+    const wrapper =
+      canvas.parentElement === parent ? null : canvas.parentElement;
 
-        // Ease current rotation offset toward drag target
-        rRef.current += (rTargetRef.current - rRef.current) * DRAG_LERP;
+    const onResize = () => {
+      globe.update({ width: canvas.offsetWidth, height });
+    };
+    window.addEventListener("resize", onResize);
 
-        state.phi = phiRef.current + rRef.current;
-        state.width = currentWidth * 2;
-        state.height = height * 2;
-      },
+    let frame = requestAnimationFrame(function render() {
+      // Auto-rotate when not dragging and not paused
+      if (!(pointerInteracting.current || isPausedRef.current)) {
+        phiRef.current += 0.002;
+      }
+
+      // Ease current rotation offset toward drag target
+      rRef.current += (rTargetRef.current - rRef.current) * DRAG_LERP;
+
+      const phi = phiRef.current + rRef.current;
+      if (phi !== lastPhi) {
+        lastPhi = phi;
+        globe.update({ phi });
+      }
+      frame = requestAnimationFrame(render);
     });
 
     return () => {
-      globe.destroy();
+      cancelAnimationFrame(frame);
       window.removeEventListener("resize", onResize);
+      globe.destroy();
+      wrapper?.replaceWith(canvas);
     };
   }, [width, height, resolvedTheme, markers]);
 

@@ -1,7 +1,8 @@
 "use client";
 
 import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr";
-import { type MouseEvent, useRef, useState } from "react";
+import type { MouseEvent } from "react";
+import { useRef, useState } from "react";
 import { Link } from "@/components/link";
 import { cn } from "@/lib/utils";
 import { Card } from "../card";
@@ -28,11 +29,11 @@ export const ResumeCard = () => {
     const x = e.clientX - rect.left - rect.width / 2;
     const y = e.clientY - rect.top - rect.height / 2;
 
-    const rotateY = (x / rect.width) * 20;
-    const rotateX = -(y / rect.height) * 20;
+    const nextRotateY = (x / rect.width) * 20;
+    const nextRotateX = -(y / rect.height) * 20;
 
-    setRotateY(rotateY);
-    setRotateX(rotateX);
+    setRotateY(nextRotateY);
+    setRotateX(nextRotateX);
   };
 
   const handleMouseLeave = () => {
@@ -62,20 +63,20 @@ export const ResumeCard = () => {
 
         {/* biome-ignore lint/a11y/noStaticElementInteractions: decorative 3D tilt effect on mouse move */}
         <div
-          className="perspective-[1000px] relative flex flex-1 cursor-crosshair items-center justify-center overflow-hidden rounded-md border border-border-subtle"
+          className="relative flex flex-1 cursor-crosshair items-center justify-center overflow-hidden rounded-md border border-border-subtle perspective-[1000px]"
           onMouseLeave={handleMouseLeave}
           onMouseMove={handleMouseMove}
           role="presentation"
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--color-border-subtle)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border-subtle)_1px,transparent_1px)] bg-center bg-size-[24px_24px]"
+            className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--color-border-subtle)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border-subtle)_1px,transparent_1px)] bg-size-[24px_24px] bg-center"
           />
 
           <div
             aria-hidden="true"
             className={cn(
-              "transform-3d relative h-32 w-24 rounded-sm border border-border bg-background-elevated shadow-xl transition-transform duration-300 ease-out",
+              "relative h-32 w-24 rounded-sm border border-border bg-background-elevated shadow-xl transition-transform duration-300 ease-out transform-3d",
               "group-hover:scale-105"
             )}
             ref={documentRef}
@@ -83,7 +84,7 @@ export const ResumeCard = () => {
               transform: `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`,
             }}
           >
-            <div className="backface-hidden absolute inset-0 flex flex-col justify-evenly p-3">
+            <div className="absolute inset-0 flex flex-col justify-evenly p-3 backface-hidden">
               {[0, 1, 2, 3, 4, 5].map((i) => (
                 <div className="flex gap-1" key={`resume-line-${i}`}>
                   <div
@@ -95,7 +96,7 @@ export const ResumeCard = () => {
                 </div>
               ))}
             </div>
-            <div className="backface-hidden absolute inset-0 flex rotate-y-180 select-none items-center justify-center text-foreground/60 text-sm">
+            <div className="absolute inset-0 flex rotate-y-180 items-center justify-center text-sm text-foreground/60 select-none backface-hidden">
               ฅ^•ﻌ•^ฅ
             </div>
           </div>

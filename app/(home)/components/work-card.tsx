@@ -5,12 +5,12 @@ import { Card } from "./card";
 import { CardHeader, CardHeaderIconLink } from "./card-header";
 
 interface WorkExperience {
-  position: string;
   company: string;
-  location: string;
-  formattedStartDate: string;
   formattedEndDate: string;
+  formattedStartDate: string;
   isPresent?: boolean;
+  location: string;
+  position: string;
 }
 
 const works: WorkExperience[] = [
@@ -60,7 +60,7 @@ export function WorkCard() {
       <div className="relative flex h-full flex-col">
         <div
           aria-hidden="true"
-          className="mask-b-from-75% mask-b-to-100% absolute top-0 left-0 h-full w-px bg-[repeating-linear-gradient(to_bottom,var(--color-foreground)_0,var(--color-foreground)_4px,transparent_4px,transparent_8px)] opacity-20"
+          className="absolute top-0 left-0 h-full w-px bg-[repeating-linear-gradient(to_bottom,var(--color-foreground)_0,var(--color-foreground)_4px,transparent_4px,transparent_8px)] mask-b-from-75% mask-b-to-100% opacity-20"
         />
 
         <ul className="flex h-full flex-1 flex-col text-sm">
@@ -71,7 +71,7 @@ export function WorkCard() {
             >
               <div
                 aria-hidden="true"
-                className="absolute top-2.5 left-0 h-px w-3 border-foreground/20 border-t border-dashed"
+                className="absolute top-2.5 left-0 h-px w-3 border-t border-dashed border-foreground/20"
               />
               <p
                 className={cn(
@@ -93,7 +93,7 @@ export function WorkCard() {
                 {work.position} at {work.company}
               </p>
               <p className="text-foreground-muted">{work.location}</p>
-              <time className="text-foreground-muted text-xs">
+              <time className="text-xs text-foreground-muted">
                 {work.formattedStartDate}
                 {work.formattedEndDate ? ` — ${work.formattedEndDate}` : null}
               </time>

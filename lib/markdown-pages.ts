@@ -2,9 +2,9 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
 import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL } from "@/lib/constants";
+import type { ContentType } from "@/lib/content-utils/content-utils";
 import {
   allPages,
-  type ContentType,
   contentConfig,
   getCollection,
 } from "@/lib/content-utils/content-utils";

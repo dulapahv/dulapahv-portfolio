@@ -17,16 +17,16 @@ const FILTERED_URLS: string[] = [
 ];
 
 interface GitHubIssueItem {
-  title: string;
+  created_at: string;
+  draft?: boolean;
   html_url: string;
   number: number;
-  repository_url: string;
-  created_at: string;
-  state: string;
-  draft?: boolean;
   pull_request?: {
     merged_at: string | null;
   };
+  repository_url: string;
+  state: string;
+  title: string;
 }
 
 interface GitHubSearchResponse {
@@ -97,7 +97,7 @@ async function fetchGitHubContributions(
       statusText: response.statusText,
       body: errorBody,
       hasToken: !!token,
-      tokenPrefix: token ? `${token.substring(0, 4)}...` : "none",
+      tokenPrefix: token ? `${token.slice(0, 4)}...` : "none",
     });
     throw new Error(
       `Failed to fetch ${type}s: ${response.status} ${response.statusText}`
@@ -138,17 +138,14 @@ export async function getContributionsByYear(
 ): Promise<Record<number, Contribution[]>> {
   return contributions
     .sort((a, b) => b.date.getTime() - a.date.getTime())
-    .reduce(
-      (acc, contribution) => {
-        const year = contribution.date.getFullYear();
-        if (!acc[year]) {
-          acc[year] = [];
-        }
-        acc[year].push(contribution);
-        return acc;
-      },
-      {} as Record<number, Contribution[]>
-    );
+    .reduce<Record<number, Contribution[]>>((acc, contribution) => {
+      const year = contribution.date.getFullYear();
+      if (!acc[year]) {
+        acc[year] = [];
+      }
+      acc[year].push(contribution);
+      return acc;
+    }, {});
 }
 
 // biome-ignore lint/suspicious/useAwait: Server Actions must be async

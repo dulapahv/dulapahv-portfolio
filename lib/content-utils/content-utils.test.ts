@@ -1,7 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-
+import type { ContentType } from "./content-utils";
 import {
-  type ContentType,
   contentConfig,
   getAllContent,
   getCollection,
@@ -197,7 +196,7 @@ describe("content-utils", () => {
 
     it("should sort content within each year by date", () => {
       const byYear = getContentByYear();
-      const year2024 = byYear[2024];
+      const { 2024: year2024 } = byYear;
 
       // Most recent should be first
       expect(year2024[0].slug).toBe("blog-2"); // 2024-04-05

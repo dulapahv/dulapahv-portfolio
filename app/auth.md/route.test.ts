@@ -8,7 +8,7 @@ import {
 
 import { GET } from "./route";
 
-const AUTH_MD_H1_REGEX = /^# .*auth\.md/;
+const AUTH_MD_H1_REGEX = /^# .*auth\.md/u;
 
 describe("auth.md route", () => {
   it("should serve Markdown with an auth.md H1", async () => {

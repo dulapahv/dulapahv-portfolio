@@ -2,13 +2,13 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 interface SvgTextAnimationProps {
-  className?: string;
+  animationClass?: string;
   ariaLabel?: string;
-  width?: string | number;
+  children: ReactNode;
+  className?: string;
   height?: string | number;
   viewBox?: string;
-  children: ReactNode;
-  animationClass?: string;
+  width?: string | number;
 }
 
 export function SvgTextAnimation({

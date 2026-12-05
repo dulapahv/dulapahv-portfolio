@@ -1,6 +1,5 @@
 "use client";
 
-// biome-ignore lint/performance/noNamespaceImport: motion/react-m is meant to be namespace-imported so LazyMotion can tree-shake unused animation features
 import * as m from "motion/react-m";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
@@ -12,7 +11,7 @@ import { cn } from "@/lib/utils";
 export function TopBar() {
   const [isVisible, setIsVisible] = useState(true);
   const lastScrollYRef = useRef(0);
-  const tickingRef = useRef(false);
+  const tickingRef = useRef<boolean>(false);
 
   useEffect(() => {
     const initialScrollY = window.scrollY;

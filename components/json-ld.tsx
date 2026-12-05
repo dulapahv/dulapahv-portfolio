@@ -37,7 +37,7 @@ export function JsonLd({ schemas = [] }: JsonLdProps) {
     <script
       // biome-ignore lint/security/noDangerouslySetInnerHtml: Required for Schema.org structured data
       dangerouslySetInnerHTML={{
-        __html: combineSchemas(allSchemas).replace(/</g, "\\u003c"),
+        __html: combineSchemas(allSchemas).replace(/</gu, "\\u003c"),
       }}
       type="application/ld+json"
     />

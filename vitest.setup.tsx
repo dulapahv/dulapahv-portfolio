@@ -1,3 +1,4 @@
+// biome-ignore-all lint/style/noExcessiveClassesPerFile: stand-ins for the two observer APIs jsdom lacks
 import type { PropsWithChildren } from "react";
 
 import "@testing-library/jest-dom/vitest";

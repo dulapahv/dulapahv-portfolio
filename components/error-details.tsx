@@ -8,12 +8,12 @@ interface ErrorDetailsProps {
 
 export function ErrorDetails({ error }: ErrorDetailsProps) {
   return (
-    <div className="mt-8 border-gray-200 border-t pt-6 text-foreground-muted dark:border-gray-800">
+    <div className="mt-8 border-t border-gray-200 pt-6 text-foreground-muted dark:border-gray-800">
       <p className="mb-2 font-semibold">Details:</p>
-      <code className="block whitespace-pre-wrap break-all text-sm sm:text-base">
+      <code className="block text-sm break-all whitespace-pre-wrap sm:text-base">
         {`Timestamp: ${new Date().toLocaleString()} (${new Date().toISOString()})`}
         <br />
-        {`Path: ${typeof window !== "undefined" ? window.location.pathname : "N/A"}`}
+        {`Path: ${typeof window === "undefined" ? "N/A" : window.location.pathname}`}
         <br />
         {`Name: ${error.name || "N/A"}`}
         <br />

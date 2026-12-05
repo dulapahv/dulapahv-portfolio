@@ -25,7 +25,7 @@ describe("robots", () => {
     const result = robots();
 
     const rules = Array.isArray(result.rules) ? result.rules : [result.rules];
-    const firstRule = rules[0];
+    const [firstRule] = rules;
     if (firstRule && "allow" in firstRule) {
       expect(firstRule.allow).toBe("/");
     }

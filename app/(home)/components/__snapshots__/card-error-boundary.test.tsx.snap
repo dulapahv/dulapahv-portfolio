@@ -6,7 +6,7 @@ exports[`CardErrorBoundary > should match snapshot of the fallback 1`] = `
     class="relative h-full rounded-xl bg-border p-px min-h-48"
   >
     <div
-      class="relative-mouse mask-[radial-gradient(50%_50%_at_var(--mouse-x,9999px)_var(--mouse-y,9999px),rgba(0,0,0,0.5)_40%,transparent)] pointer-events-none absolute inset-0 rounded-xl bg-linear-to-br from-mirai-red via-mirai-blue to-mirai-yellow transition-opacity duration-500"
+      class="relative-mouse pointer-events-none absolute inset-0 rounded-xl bg-linear-to-br from-mirai-red via-mirai-blue to-mirai-yellow mask-[radial-gradient(50%_50%_at_var(--mouse-x,9999px)_var(--mouse-y,9999px),rgba(0,0,0,0.5)_40%,transparent)] transition-opacity duration-500"
     />
     <div
       class="card relative z-1 flex h-full flex-col rounded-xl bg-background-elevated p-5"
@@ -15,7 +15,7 @@ exports[`CardErrorBoundary > should match snapshot of the fallback 1`] = `
         class="mb-4 flex items-start justify-between"
       >
         <h2
-          class="font-semibold text-foreground-muted text-xs uppercase tracking-widest"
+          class="text-xs font-semibold tracking-widest text-foreground-muted uppercase"
         >
           Spotify
         </h2>
@@ -24,12 +24,12 @@ exports[`CardErrorBoundary > should match snapshot of the fallback 1`] = `
         class="flex flex-1 flex-col items-center justify-center gap-3 text-center"
       >
         <p
-          class="text-foreground-muted text-sm"
+          class="text-sm text-foreground-muted"
         >
           This card couldn't be loaded.
         </p>
         <button
-          class="flex w-fit cursor-pointer select-none items-center justify-center gap-2 rounded-md bg-mirai-red px-3 py-2 text-sm text-white hover:bg-mirai-red/90 hover:shadow-md active:scale-[0.98] active:transition-transform!"
+          class="flex w-fit cursor-pointer items-center justify-center gap-2 rounded-md bg-mirai-red px-3 py-2 text-sm text-white select-none hover:bg-mirai-red/90 hover:shadow-md active:scale-[0.98] active:transition-transform!"
           type="button"
         >
           <svg

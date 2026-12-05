@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
+import { GET } from "./route";
+
 vi.mock("content-collections", () => ({
   allPages: [],
   allProjects: [
@@ -28,11 +30,9 @@ vi.mock("content-collections", () => ({
   ],
 }));
 
-import { GET } from "./route";
-
-const TOTAL_REGEX = /Total: \d+/;
-const MERGED_REGEX = /Merged: \d+/;
-const CITATION_REGEX = /citation:/;
+const TOTAL_REGEX = /Total: \d+/u;
+const MERGED_REGEX = /Merged: \d+/u;
+const CITATION_REGEX = /citation:/u;
 
 describe("llms-full.txt route", () => {
   it("should return a Response with text/plain content type", () => {

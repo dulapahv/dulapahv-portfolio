@@ -6,7 +6,7 @@ exports[`OpenSourceCard > should match snapshot 1`] = `
     class="relative h-full rounded-xl bg-border p-px"
   >
     <div
-      class="relative-mouse mask-[radial-gradient(50%_50%_at_var(--mouse-x,9999px)_var(--mouse-y,9999px),rgba(0,0,0,0.5)_40%,transparent)] pointer-events-none absolute inset-0 rounded-xl bg-linear-to-br from-mirai-red via-mirai-blue to-mirai-yellow transition-opacity duration-500"
+      class="relative-mouse pointer-events-none absolute inset-0 rounded-xl bg-linear-to-br from-mirai-red via-mirai-blue to-mirai-yellow mask-[radial-gradient(50%_50%_at_var(--mouse-x,9999px)_var(--mouse-y,9999px),rgba(0,0,0,0.5)_40%,transparent)] transition-opacity duration-500"
     />
     <div
       class="card relative z-1 flex h-full flex-col rounded-xl bg-background-elevated p-5"
@@ -15,7 +15,7 @@ exports[`OpenSourceCard > should match snapshot 1`] = `
         class="mb-4 flex items-start justify-between"
       >
         <h2
-          class="font-semibold text-foreground-muted text-xs uppercase tracking-widest"
+          class="text-xs font-semibold tracking-widest text-foreground-muted uppercase"
         >
           Open Source Contributions
         </h2>
@@ -44,7 +44,7 @@ exports[`OpenSourceCard > should match snapshot 1`] = `
         class="mb-4 flex flex-wrap gap-x-4 gap-y-2"
       >
         <div
-          class="flex items-baseline gap-1.5 text-foreground text-sm"
+          class="flex items-baseline gap-1.5 text-sm text-foreground"
         >
           <span
             class="font-semibold"
@@ -52,13 +52,13 @@ exports[`OpenSourceCard > should match snapshot 1`] = `
             3
           </span>
           <span
-            class="text-foreground-muted text-xs"
+            class="text-xs text-foreground-muted"
           >
             total
           </span>
         </div>
         <div
-          class="flex items-baseline gap-1.5 text-foreground text-sm"
+          class="flex items-baseline gap-1.5 text-sm text-foreground"
         >
           <span
             class="font-semibold text-purple-900"
@@ -66,13 +66,13 @@ exports[`OpenSourceCard > should match snapshot 1`] = `
             1
           </span>
           <span
-            class="text-foreground-muted text-xs"
+            class="text-xs text-foreground-muted"
           >
             merged
           </span>
         </div>
         <div
-          class="flex items-baseline gap-1.5 text-foreground text-sm"
+          class="flex items-baseline gap-1.5 text-sm text-foreground"
         >
           <span
             class="font-semibold text-green-900"
@@ -80,7 +80,7 @@ exports[`OpenSourceCard > should match snapshot 1`] = `
             1
           </span>
           <span
-            class="text-foreground-muted text-xs"
+            class="text-xs text-foreground-muted"
           >
             open
           </span>
@@ -118,13 +118,13 @@ exports[`OpenSourceCard > should match snapshot 1`] = `
                   />
                 </svg>
                 <span
-                  class="wrap-break-word font-medium text-foreground text-sm group-hover:text-mirai-red"
+                  class="text-sm font-medium wrap-break-word text-foreground group-hover:text-mirai-red"
                 >
                   Add new feature
                 </span>
               </div>
               <span
-                class="inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 font-medium text-xs bg-purple-100 text-purple-900"
+                class="inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium bg-purple-100 text-purple-900"
               >
                 <svg
                   aria-hidden="true"
@@ -143,10 +143,10 @@ exports[`OpenSourceCard > should match snapshot 1`] = `
               </span>
             </div>
             <div
-              class="ml-7 flex flex-wrap items-center gap-2 text-foreground-muted text-xs"
+              class="ml-7 flex flex-wrap items-center gap-2 text-xs text-foreground-muted"
             >
               <span
-                class="break-all font-mono"
+                class="font-mono break-all"
               >
                 owner/repo1
               </span>
@@ -203,13 +203,13 @@ exports[`OpenSourceCard > should match snapshot 1`] = `
                   />
                 </svg>
                 <span
-                  class="wrap-break-word font-medium text-foreground text-sm group-hover:text-mirai-red"
+                  class="text-sm font-medium wrap-break-word text-foreground group-hover:text-mirai-red"
                 >
                   Fix bug in component
                 </span>
               </div>
               <span
-                class="inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 font-medium text-xs bg-green-100 text-green-900"
+                class="inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium bg-green-100 text-green-900"
               >
                 <svg
                   aria-hidden="true"
@@ -228,10 +228,10 @@ exports[`OpenSourceCard > should match snapshot 1`] = `
               </span>
             </div>
             <div
-              class="ml-7 flex flex-wrap items-center gap-2 text-foreground-muted text-xs"
+              class="ml-7 flex flex-wrap items-center gap-2 text-xs text-foreground-muted"
             >
               <span
-                class="break-all font-mono"
+                class="font-mono break-all"
               >
                 owner/repo2
               </span>
@@ -288,13 +288,13 @@ exports[`OpenSourceCard > should match snapshot 1`] = `
                   />
                 </svg>
                 <span
-                  class="wrap-break-word font-medium text-foreground text-sm group-hover:text-mirai-red"
+                  class="text-sm font-medium wrap-break-word text-foreground group-hover:text-mirai-red"
                 >
                   Update documentation
                 </span>
               </div>
               <span
-                class="inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 font-medium text-xs bg-purple-100 text-purple-900"
+                class="inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium bg-purple-100 text-purple-900"
               >
                 <svg
                   aria-hidden="true"
@@ -313,10 +313,10 @@ exports[`OpenSourceCard > should match snapshot 1`] = `
               </span>
             </div>
             <div
-              class="ml-7 flex flex-wrap items-center gap-2 text-foreground-muted text-xs"
+              class="ml-7 flex flex-wrap items-center gap-2 text-xs text-foreground-muted"
             >
               <span
-                class="break-all font-mono"
+                class="font-mono break-all"
               >
                 owner/repo3
               </span>

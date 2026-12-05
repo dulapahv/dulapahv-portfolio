@@ -14,7 +14,7 @@ describe("Contributions Module", () => {
     });
 
     it("should have valid contribution structure", () => {
-      const contribution = contributionsData[0];
+      const [contribution] = contributionsData;
       expect(contribution).toHaveProperty("title");
       expect(contribution).toHaveProperty("repository");
       expect(contribution).toHaveProperty("number");
@@ -50,11 +50,11 @@ describe("Contributions Module", () => {
     it("should return contributions sorted by date (newest first)", () => {
       const result = getContributionsByYear();
       const allYears = Object.keys(result).map(Number);
-      const firstYear = allYears[0];
+      const [firstYear] = allYears;
       const contributionsInYear = result[firstYear];
 
       if (contributionsInYear.length > 1) {
-        for (let i = 0; i < contributionsInYear.length - 1; i++) {
+        for (let i = 0; i < contributionsInYear.length - 1; i += 1) {
           expect(contributionsInYear[i].date.getTime()).toBeGreaterThanOrEqual(
             contributionsInYear[i + 1].date.getTime()
           );

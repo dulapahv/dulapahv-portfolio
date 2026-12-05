@@ -111,16 +111,16 @@ export function ProjectsCard({ projects }: ProjectsCardProps) {
       <Link className="group mt-4" href={`/project/${currentProject.slug}`}>
         <h3
           className={cn(
-            "block font-semibold text-foreground text-lg",
+            "block text-lg font-semibold text-foreground",
             "group-hover:text-mirai-red"
           )}
         >
           {currentProject.title}
         </h3>
-        <p className="mt-2 line-clamp-2 text-foreground-muted text-sm leading-relaxed">
+        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-foreground-muted">
           {currentProject.description}
         </p>
-        <time className="mt-2 block text-foreground-muted text-xs">
+        <time className="mt-2 block text-xs text-foreground-muted">
           {currentProject.formattedStartDate}—{currentProject.formattedEndDate}
         </time>
       </Link>

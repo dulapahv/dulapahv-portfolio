@@ -1,11 +1,11 @@
 import type { MetadataRoute } from "next";
 
 import { BASE_URL } from "@/lib/constants";
-import {
-  type ContentItem,
-  type ContentType,
-  getCollection,
+import type {
+  ContentItem,
+  ContentType,
 } from "@/lib/content-utils/content-utils";
+import { getCollection } from "@/lib/content-utils/content-utils";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const currentDate = new Date();

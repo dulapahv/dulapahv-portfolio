@@ -25,7 +25,7 @@ export default function ErrorPage({
       <TopBar />
       <main className="space-y-4">
         <header>
-          <h1 className="font-semibold text-3xl">Oops! Something Went Wrong</h1>
+          <h1 className="text-3xl font-semibold">Oops! Something Went Wrong</h1>
         </header>
         <p className="text-foreground-muted">
           An error occurred while rendering this page. Please try again later or
@@ -41,7 +41,7 @@ export default function ErrorPage({
         </p>
         <button
           className={cn(
-            "flex w-fit cursor-pointer select-none items-center justify-center gap-2 rounded-md bg-mirai-red px-3 py-2 text-sm text-white",
+            "flex w-fit cursor-pointer items-center justify-center gap-2 rounded-md bg-mirai-red px-3 py-2 text-sm text-white select-none",
             "hover:bg-mirai-red/90 hover:shadow-md",
             "active:scale-[0.98] active:transition-transform!",
             "disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:shadow-none"

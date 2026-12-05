@@ -6,15 +6,15 @@ import { BASE_URL } from "@/lib/constants";
 import { GET } from "./route";
 
 interface Entry {
-  identifier: string;
+  data?: unknown;
   displayName: string;
+  identifier: string;
+  representativeQueries: string[];
   type: string;
   url: string;
-  data?: unknown;
-  representativeQueries: string[];
 }
 
-const IDENTIFIER_REGEX = /^urn:air:dulapahv\.dev:[a-z0-9-]+:[a-z0-9-]+$/;
+const IDENTIFIER_REGEX = /^urn:air:dulapahv\.dev:[a-z0-9-]+:[a-z0-9-]+$/u;
 
 describe("ard.json route", () => {
   it("should serve a manifest that any origin can read", async () => {

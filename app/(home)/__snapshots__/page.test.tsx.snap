@@ -16,7 +16,7 @@ exports[`Home Page > should match snapshot 1`] = `
     >
       <span
         aria-hidden="true"
-        class="pointer-events-auto absolute inset-0 select-text text-6xl text-foreground opacity-0"
+        class="pointer-events-auto absolute inset-0 text-6xl text-foreground opacity-0 select-text"
       >
         Software engineer crafting
       </span>
@@ -158,7 +158,7 @@ exports[`Home Page > should match snapshot 1`] = `
     >
       <span
         aria-hidden="true"
-        class="pointer-events-auto absolute inset-0 select-text text-6xl text-foreground opacity-0"
+        class="pointer-events-auto absolute inset-0 text-6xl text-foreground opacity-0 select-text"
       >
         accessible and delightful
       </span>
@@ -295,7 +295,7 @@ exports[`Home Page > should match snapshot 1`] = `
     >
       <span
         aria-hidden="true"
-        class="pointer-events-auto absolute inset-0 select-text text-6xl text-foreground opacity-0"
+        class="pointer-events-auto absolute inset-0 text-6xl text-foreground opacity-0 select-text"
       >
         digital experiences
       </span>
@@ -406,7 +406,7 @@ exports[`Home Page > should match snapshot 1`] = `
       data-destructible="true"
     >
       <h2
-        class="mb-4 font-semibold text-foreground-muted text-sm uppercase tracking-wider"
+        class="mb-4 text-sm font-semibold tracking-wider text-foreground-muted uppercase"
       >
         What I do
       </h2>
@@ -414,7 +414,7 @@ exports[`Home Page > should match snapshot 1`] = `
         class="flex flex-wrap gap-2"
       >
         <span
-          class="group relative inline-flex cursor-crosshair items-center gap-2 rounded-full bg-linear-to-br px-4 py-2 font-medium text-sm ring-1 ring-border-subtle backdrop-blur-sm from-pink-500/20 to-rose-500/20"
+          class="group relative inline-flex cursor-crosshair items-center gap-2 rounded-full bg-linear-to-br px-4 py-2 text-sm font-medium ring-1 ring-border-subtle backdrop-blur-sm from-pink-500/20 to-rose-500/20"
         >
           <span
             class="bg-linear-to-br from-gray-900 to-gray-700 bg-clip-text text-transparent dark:from-white/90 dark:to-white/70"
@@ -423,7 +423,7 @@ exports[`Home Page > should match snapshot 1`] = `
           </span>
         </span>
         <span
-          class="group relative inline-flex cursor-crosshair items-center gap-2 rounded-full bg-linear-to-br px-4 py-2 font-medium text-sm ring-1 ring-border-subtle backdrop-blur-sm from-blue-500/20 to-cyan-500/20"
+          class="group relative inline-flex cursor-crosshair items-center gap-2 rounded-full bg-linear-to-br px-4 py-2 text-sm font-medium ring-1 ring-border-subtle backdrop-blur-sm from-blue-500/20 to-cyan-500/20"
         >
           <span
             class="bg-linear-to-br from-gray-900 to-gray-700 bg-clip-text text-transparent dark:from-white/90 dark:to-white/70"
@@ -432,7 +432,7 @@ exports[`Home Page > should match snapshot 1`] = `
           </span>
         </span>
         <span
-          class="group relative inline-flex cursor-crosshair items-center gap-2 rounded-full bg-linear-to-br px-4 py-2 font-medium text-sm ring-1 ring-border-subtle backdrop-blur-sm from-blue-600/20 to-purple-500/20"
+          class="group relative inline-flex cursor-crosshair items-center gap-2 rounded-full bg-linear-to-br px-4 py-2 text-sm font-medium ring-1 ring-border-subtle backdrop-blur-sm from-blue-600/20 to-purple-500/20"
         >
           <span
             class="bg-linear-to-br from-gray-900 to-gray-700 bg-clip-text text-transparent dark:from-white/90 dark:to-white/70"
@@ -441,7 +441,7 @@ exports[`Home Page > should match snapshot 1`] = `
           </span>
         </span>
         <span
-          class="group relative inline-flex cursor-crosshair items-center gap-2 rounded-full bg-linear-to-br px-4 py-2 font-medium text-sm ring-1 ring-border-subtle backdrop-blur-sm from-amber-500/20 to-orange-500/20"
+          class="group relative inline-flex cursor-crosshair items-center gap-2 rounded-full bg-linear-to-br px-4 py-2 text-sm font-medium ring-1 ring-border-subtle backdrop-blur-sm from-amber-500/20 to-orange-500/20"
         >
           <span
             class="bg-linear-to-br from-gray-900 to-gray-700 bg-clip-text text-transparent dark:from-white/90 dark:to-white/70"
@@ -464,7 +464,7 @@ exports[`Home Page > should match snapshot 1`] = `
         class="relative rounded-xl bg-border p-px h-full"
       >
         <div
-          class="relative-mouse mask-[radial-gradient(50%_50%_at_var(--mouse-x,9999px)_var(--mouse-y,9999px),rgba(0,0,0,0.5)_40%,transparent)] pointer-events-none absolute inset-0 rounded-xl bg-linear-to-br from-mirai-red via-mirai-blue to-mirai-yellow transition-opacity duration-500"
+          class="relative-mouse pointer-events-none absolute inset-0 rounded-xl bg-linear-to-br from-mirai-red via-mirai-blue to-mirai-yellow mask-[radial-gradient(50%_50%_at_var(--mouse-x,9999px)_var(--mouse-y,9999px),rgba(0,0,0,0.5)_40%,transparent)] transition-opacity duration-500"
         />
         <div
           class="card relative z-1 flex h-full flex-col rounded-xl bg-background-elevated p-4"
@@ -490,7 +490,7 @@ exports[`Home Page > should match snapshot 1`] = `
             </div>
             <img
               alt="Dulapah Vibulsanti"
-              class="cursor-crosshair rounded-lg transition-transform duration-300 group-hover:rotate-1 group-hover:scale-105"
+              class="cursor-crosshair rounded-lg transition-transform duration-300 group-hover:scale-105 group-hover:rotate-1"
               data-nimg="1"
               decoding="async"
               height="1030"
@@ -503,7 +503,7 @@ exports[`Home Page > should match snapshot 1`] = `
             />
           </div>
           <p
-            class="mt-4 text-foreground leading-7"
+            class="mt-4 leading-7 text-foreground"
           >
             I'm a Thai Software Engineer at NatWest Group in London, UK, focusing on thoughtful design and shipping reliable, maintainable software that creates exceptional customer experiences. I occasionally write on my
              
@@ -520,12 +520,12 @@ exports[`Home Page > should match snapshot 1`] = `
             class="mt-auto flex flex-col flex-wrap justify-between sm:flex-row sm:items-center"
           >
             <p
-              class="mt-4 flex flex-wrap items-center gap-x-3 text-foreground leading-7"
+              class="mt-4 flex flex-wrap items-center gap-x-3 leading-7 text-foreground"
             >
               See what I've been doing on
                
               <a
-                class="inline-flex items-center text-foreground-muted text-sm hover:text-foreground"
+                class="inline-flex items-center text-sm text-foreground-muted hover:text-foreground"
                 href="https://github.com/dulapahv"
                 rel="noopener"
                 target="_blank"
@@ -554,7 +554,7 @@ exports[`Home Page > should match snapshot 1`] = `
                 />
               </a>
               <a
-                class="inline-flex items-center text-foreground-muted text-sm hover:text-foreground"
+                class="inline-flex items-center text-sm text-foreground-muted hover:text-foreground"
                 href="https://www.linkedin.com/in/dulapahv"
                 rel="noopener"
                 target="_blank"
@@ -572,7 +572,7 @@ exports[`Home Page > should match snapshot 1`] = `
                 />
               </a>
               <a
-                class="inline-flex items-center text-foreground-muted text-sm hover:text-foreground"
+                class="inline-flex items-center text-sm text-foreground-muted hover:text-foreground"
                 href="https://open.spotify.com/user/31gh2o2edagehgvasq4ov3perrtm"
                 rel="noopener"
                 target="_blank"
@@ -590,7 +590,7 @@ exports[`Home Page > should match snapshot 1`] = `
               </a>
             </p>
             <a
-              class="group mt-4 inline-flex w-fit items-center rounded-full bg-border-subtle px-4 py-2 text-foreground text-sm hover:bg-border hover:text-mirai-red"
+              class="group mt-4 inline-flex w-fit items-center rounded-full bg-border-subtle px-4 py-2 text-sm text-foreground hover:bg-border hover:text-mirai-red"
               href="/contact"
             >
               Let's talk!
@@ -620,7 +620,7 @@ exports[`Home Page > should match snapshot 1`] = `
         class="relative h-full rounded-xl bg-border p-px"
       >
         <div
-          class="relative-mouse mask-[radial-gradient(50%_50%_at_var(--mouse-x,9999px)_var(--mouse-y,9999px),rgba(0,0,0,0.5)_40%,transparent)] pointer-events-none absolute inset-0 rounded-xl bg-linear-to-br from-mirai-red via-mirai-blue to-mirai-yellow transition-opacity duration-500"
+          class="relative-mouse pointer-events-none absolute inset-0 rounded-xl bg-linear-to-br from-mirai-red via-mirai-blue to-mirai-yellow mask-[radial-gradient(50%_50%_at_var(--mouse-x,9999px)_var(--mouse-y,9999px),rgba(0,0,0,0.5)_40%,transparent)] transition-opacity duration-500"
         />
         <div
           class="card relative z-1 flex h-full flex-col rounded-xl bg-background-elevated p-5"
@@ -629,7 +629,7 @@ exports[`Home Page > should match snapshot 1`] = `
             class="mb-4 flex items-start justify-between"
           >
             <h2
-              class="font-semibold text-foreground-muted text-xs uppercase tracking-widest"
+              class="text-xs font-semibold tracking-widest text-foreground-muted uppercase"
             >
               Work
             </h2>
@@ -659,7 +659,7 @@ exports[`Home Page > should match snapshot 1`] = `
           >
             <div
               aria-hidden="true"
-              class="mask-b-from-75% mask-b-to-100% absolute top-0 left-0 h-full w-px bg-[repeating-linear-gradient(to_bottom,var(--color-foreground)_0,var(--color-foreground)_4px,transparent_4px,transparent_8px)] opacity-20"
+              class="absolute top-0 left-0 h-full w-px bg-[repeating-linear-gradient(to_bottom,var(--color-foreground)_0,var(--color-foreground)_4px,transparent_4px,transparent_8px)] mask-b-from-75% mask-b-to-100% opacity-20"
             />
             <ul
               class="flex h-full flex-1 flex-col text-sm"
@@ -669,7 +669,7 @@ exports[`Home Page > should match snapshot 1`] = `
               >
                 <div
                   aria-hidden="true"
-                  class="absolute top-2.5 left-0 h-px w-3 border-foreground/20 border-t border-dashed"
+                  class="absolute top-2.5 left-0 h-px w-3 border-t border-dashed border-foreground/20"
                 />
                 <p
                   class="flex items-center gap-2 font-medium text-foreground"
@@ -696,7 +696,7 @@ exports[`Home Page > should match snapshot 1`] = `
                   London, United Kingdom
                 </p>
                 <time
-                  class="text-foreground-muted text-xs"
+                  class="text-xs text-foreground-muted"
                 >
                   Oct 2026
                    — Present
@@ -707,7 +707,7 @@ exports[`Home Page > should match snapshot 1`] = `
               >
                 <div
                   aria-hidden="true"
-                  class="absolute top-2.5 left-0 h-px w-3 border-foreground/20 border-t border-dashed"
+                  class="absolute top-2.5 left-0 h-px w-3 border-t border-dashed border-foreground/20"
                 />
                 <p
                   class="flex items-center gap-2 font-medium text-foreground"
@@ -722,7 +722,7 @@ exports[`Home Page > should match snapshot 1`] = `
                   Edinburgh, United Kingdom
                 </p>
                 <time
-                  class="text-foreground-muted text-xs"
+                  class="text-xs text-foreground-muted"
                 >
                   Sep 2025
                    — Oct 2026
@@ -733,7 +733,7 @@ exports[`Home Page > should match snapshot 1`] = `
               >
                 <div
                   aria-hidden="true"
-                  class="absolute top-2.5 left-0 h-px w-3 border-foreground/20 border-t border-dashed"
+                  class="absolute top-2.5 left-0 h-px w-3 border-t border-dashed border-foreground/20"
                 />
                 <p
                   class="flex items-center gap-2 font-medium text-foreground"
@@ -748,7 +748,7 @@ exports[`Home Page > should match snapshot 1`] = `
                   Edinburgh, United Kingdom
                 </p>
                 <time
-                  class="text-foreground-muted text-xs"
+                  class="text-xs text-foreground-muted"
                 >
                   Jun 2024
                    — Aug 2024
@@ -759,7 +759,7 @@ exports[`Home Page > should match snapshot 1`] = `
               >
                 <div
                   aria-hidden="true"
-                  class="absolute top-2.5 left-0 h-px w-3 border-foreground/20 border-t border-dashed"
+                  class="absolute top-2.5 left-0 h-px w-3 border-t border-dashed border-foreground/20"
                 />
                 <p
                   class="flex items-center gap-2 font-medium text-foreground"
@@ -774,7 +774,7 @@ exports[`Home Page > should match snapshot 1`] = `
                   Bangkok, Thailand
                 </p>
                 <time
-                  class="text-foreground-muted text-xs"
+                  class="text-xs text-foreground-muted"
                 >
                   Feb 2023
                    — Jul 2024
@@ -818,7 +818,7 @@ exports[`Home Page > should match snapshot 1`] = `
           class="relative rounded-xl bg-border p-px h-full"
         >
           <div
-            class="relative-mouse mask-[radial-gradient(50%_50%_at_var(--mouse-x,9999px)_var(--mouse-y,9999px),rgba(0,0,0,0.5)_40%,transparent)] pointer-events-none absolute inset-0 rounded-xl bg-linear-to-br from-mirai-red via-mirai-blue to-mirai-yellow transition-opacity duration-500"
+            class="relative-mouse pointer-events-none absolute inset-0 rounded-xl bg-linear-to-br from-mirai-red via-mirai-blue to-mirai-yellow mask-[radial-gradient(50%_50%_at_var(--mouse-x,9999px)_var(--mouse-y,9999px),rgba(0,0,0,0.5)_40%,transparent)] transition-opacity duration-500"
           />
           <div
             class="card relative z-1 rounded-xl bg-background-elevated flex h-full flex-col overflow-hidden p-5"
@@ -827,7 +827,7 @@ exports[`Home Page > should match snapshot 1`] = `
               class="mb-4 flex items-start justify-between"
             >
               <h2
-                class="font-semibold text-foreground-muted text-xs uppercase tracking-widest"
+                class="text-xs font-semibold tracking-widest text-foreground-muted uppercase"
               >
                 Résumé
               </h2>
@@ -845,20 +845,20 @@ exports[`Home Page > should match snapshot 1`] = `
               </svg>
             </div>
             <div
-              class="perspective-[1000px] relative flex flex-1 cursor-crosshair items-center justify-center overflow-hidden rounded-md border border-border-subtle"
+              class="relative flex flex-1 cursor-crosshair items-center justify-center overflow-hidden rounded-md border border-border-subtle perspective-[1000px]"
               role="presentation"
             >
               <div
                 aria-hidden="true"
-                class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--color-border-subtle)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border-subtle)_1px,transparent_1px)] bg-center bg-size-[24px_24px]"
+                class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--color-border-subtle)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border-subtle)_1px,transparent_1px)] bg-size-[24px_24px] bg-center"
               />
               <div
                 aria-hidden="true"
-                class="transform-3d relative h-32 w-24 rounded-sm border border-border bg-background-elevated shadow-xl transition-transform duration-300 ease-out group-hover:scale-105"
+                class="relative h-32 w-24 rounded-sm border border-border bg-background-elevated shadow-xl transition-transform duration-300 ease-out transform-3d group-hover:scale-105"
                 style="transform: rotateX(0deg) rotateY(0deg);"
               >
                 <div
-                  class="backface-hidden absolute inset-0 flex flex-col justify-evenly p-3"
+                  class="absolute inset-0 flex flex-col justify-evenly p-3 backface-hidden"
                 >
                   <div
                     class="flex gap-1"
@@ -904,7 +904,7 @@ exports[`Home Page > should match snapshot 1`] = `
                   </div>
                 </div>
                 <div
-                  class="backface-hidden absolute inset-0 flex rotate-y-180 select-none items-center justify-center text-foreground/60 text-sm"
+                  class="absolute inset-0 flex rotate-y-180 items-center justify-center text-sm text-foreground/60 select-none backface-hidden"
                 >
                   ฅ^•ﻌ•^ฅ
                 </div>
@@ -923,7 +923,7 @@ exports[`Home Page > should match snapshot 1`] = `
         class="relative h-full rounded-xl bg-border p-px"
       >
         <div
-          class="relative-mouse mask-[radial-gradient(50%_50%_at_var(--mouse-x,9999px)_var(--mouse-y,9999px),rgba(0,0,0,0.5)_40%,transparent)] pointer-events-none absolute inset-0 rounded-xl bg-linear-to-br from-mirai-red via-mirai-blue to-mirai-yellow transition-opacity duration-500"
+          class="relative-mouse pointer-events-none absolute inset-0 rounded-xl bg-linear-to-br from-mirai-red via-mirai-blue to-mirai-yellow mask-[radial-gradient(50%_50%_at_var(--mouse-x,9999px)_var(--mouse-y,9999px),rgba(0,0,0,0.5)_40%,transparent)] transition-opacity duration-500"
         />
         <div
           class="card relative z-1 flex h-full flex-col rounded-xl bg-background-elevated p-5"
@@ -932,7 +932,7 @@ exports[`Home Page > should match snapshot 1`] = `
             class="mb-4 flex items-start justify-between"
           >
             <h2
-              class="font-semibold text-foreground-muted text-xs uppercase tracking-widest"
+              class="text-xs font-semibold tracking-widest text-foreground-muted uppercase"
             >
               Recent Blogs
             </h2>
@@ -970,7 +970,7 @@ exports[`Home Page > should match snapshot 1`] = `
         class="relative h-full rounded-xl bg-border p-px"
       >
         <div
-          class="relative-mouse mask-[radial-gradient(50%_50%_at_var(--mouse-x,9999px)_var(--mouse-y,9999px),rgba(0,0,0,0.5)_40%,transparent)] pointer-events-none absolute inset-0 rounded-xl bg-linear-to-br from-mirai-red via-mirai-blue to-mirai-yellow transition-opacity duration-500"
+          class="relative-mouse pointer-events-none absolute inset-0 rounded-xl bg-linear-to-br from-mirai-red via-mirai-blue to-mirai-yellow mask-[radial-gradient(50%_50%_at_var(--mouse-x,9999px)_var(--mouse-y,9999px),rgba(0,0,0,0.5)_40%,transparent)] transition-opacity duration-500"
         />
         <div
           class="card relative z-1 flex h-full flex-col rounded-xl bg-background-elevated p-5"
@@ -979,7 +979,7 @@ exports[`Home Page > should match snapshot 1`] = `
             class="mb-4 flex items-start justify-between"
           >
             <h2
-              class="font-semibold text-foreground-muted text-xs uppercase tracking-widest"
+              class="text-xs font-semibold tracking-widest text-foreground-muted uppercase"
             >
               Recent Projects
             </h2>
@@ -1021,7 +1021,7 @@ exports[`Home Page > should match snapshot 1`] = `
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   src="/_next/image?url=%2Fimages%2Fproject1.jpg&w=3840&q=75"
                   srcset="/_next/image?url=%2Fimages%2Fproject1.jpg&w=256&q=75 256w, /_next/image?url=%2Fimages%2Fproject1.jpg&w=384&q=75 384w, /_next/image?url=%2Fimages%2Fproject1.jpg&w=640&q=75 640w, /_next/image?url=%2Fimages%2Fproject1.jpg&w=750&q=75 750w, /_next/image?url=%2Fimages%2Fproject1.jpg&w=828&q=75 828w, /_next/image?url=%2Fimages%2Fproject1.jpg&w=1080&q=75 1080w, /_next/image?url=%2Fimages%2Fproject1.jpg&w=1200&q=75 1200w, /_next/image?url=%2Fimages%2Fproject1.jpg&w=1920&q=75 1920w, /_next/image?url=%2Fimages%2Fproject1.jpg&w=2048&q=75 2048w, /_next/image?url=%2Fimages%2Fproject1.jpg&w=3840&q=75 3840w"
-                  style="position: absolute; height: 100%; width: 100%; left: 0px; top: 0px; right: 0px; bottom: 0px; color: transparent;"
+                  style="position: absolute; height: 100%; width: 100%; inset: 0px; color: transparent;"
                 />
               </div>
             </a>
@@ -1031,17 +1031,17 @@ exports[`Home Page > should match snapshot 1`] = `
             href="/project/project-1"
           >
             <h3
-              class="block font-semibold text-foreground text-lg group-hover:text-mirai-red"
+              class="block text-lg font-semibold text-foreground group-hover:text-mirai-red"
             >
               Test Project 1
             </h3>
             <p
-              class="mt-2 line-clamp-2 text-foreground-muted text-sm leading-relaxed"
+              class="mt-2 line-clamp-2 text-sm leading-relaxed text-foreground-muted"
             >
               Description 1
             </p>
             <time
-              class="mt-2 block text-foreground-muted text-xs"
+              class="mt-2 block text-xs text-foreground-muted"
             >
               Jan 2024
               —
@@ -1082,7 +1082,7 @@ exports[`Home Page > should match snapshot 1`] = `
         class="relative h-full rounded-xl bg-border p-px"
       >
         <div
-          class="relative-mouse mask-[radial-gradient(50%_50%_at_var(--mouse-x,9999px)_var(--mouse-y,9999px),rgba(0,0,0,0.5)_40%,transparent)] pointer-events-none absolute inset-0 rounded-xl bg-linear-to-br from-mirai-red via-mirai-blue to-mirai-yellow transition-opacity duration-500"
+          class="relative-mouse pointer-events-none absolute inset-0 rounded-xl bg-linear-to-br from-mirai-red via-mirai-blue to-mirai-yellow mask-[radial-gradient(50%_50%_at_var(--mouse-x,9999px)_var(--mouse-y,9999px),rgba(0,0,0,0.5)_40%,transparent)] transition-opacity duration-500"
         />
         <div
           class="card relative z-1 flex h-full flex-col rounded-xl bg-background-elevated p-5"
@@ -1091,7 +1091,7 @@ exports[`Home Page > should match snapshot 1`] = `
             class="mb-4 flex items-start justify-between"
           >
             <h2
-              class="font-semibold text-foreground-muted text-xs uppercase tracking-widest"
+              class="text-xs font-semibold tracking-widest text-foreground-muted uppercase"
             >
               Places I've Been To
             </h2>
@@ -1134,7 +1134,7 @@ exports[`Home Page > should match snapshot 1`] = `
         class="relative h-full rounded-xl bg-border p-px"
       >
         <div
-          class="relative-mouse mask-[radial-gradient(50%_50%_at_var(--mouse-x,9999px)_var(--mouse-y,9999px),rgba(0,0,0,0.5)_40%,transparent)] pointer-events-none absolute inset-0 rounded-xl bg-linear-to-br from-mirai-red via-mirai-blue to-mirai-yellow transition-opacity duration-500"
+          class="relative-mouse pointer-events-none absolute inset-0 rounded-xl bg-linear-to-br from-mirai-red via-mirai-blue to-mirai-yellow mask-[radial-gradient(50%_50%_at_var(--mouse-x,9999px)_var(--mouse-y,9999px),rgba(0,0,0,0.5)_40%,transparent)] transition-opacity duration-500"
         />
         <div
           class="card relative z-1 flex h-full flex-col rounded-xl bg-background-elevated p-5"
@@ -1143,7 +1143,7 @@ exports[`Home Page > should match snapshot 1`] = `
             class="mb-4 flex items-start justify-between"
           >
             <h2
-              class="font-semibold text-foreground-muted text-xs uppercase tracking-widest"
+              class="text-xs font-semibold tracking-widest text-foreground-muted uppercase"
             >
               Camera Roll
             </h2>
@@ -1291,7 +1291,7 @@ exports[`Home Page > should match snapshot 1`] = `
             </button>
             <div
               class="flex h-full transition-transform duration-500 ease-in-out"
-              style="transform: translateX(-0%);"
+              style="transform: translateX(0%);"
             >
               <div
                 class="relative size-full shrink-0"
@@ -1311,7 +1311,7 @@ exports[`Home Page > should match snapshot 1`] = `
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       src="/_next/image?url=%2Fcamera_roll%2Fjp1.jpeg&w=3840&q=75"
                       srcset="/_next/image?url=%2Fcamera_roll%2Fjp1.jpeg&w=256&q=75 256w, /_next/image?url=%2Fcamera_roll%2Fjp1.jpeg&w=384&q=75 384w, /_next/image?url=%2Fcamera_roll%2Fjp1.jpeg&w=640&q=75 640w, /_next/image?url=%2Fcamera_roll%2Fjp1.jpeg&w=750&q=75 750w, /_next/image?url=%2Fcamera_roll%2Fjp1.jpeg&w=828&q=75 828w, /_next/image?url=%2Fcamera_roll%2Fjp1.jpeg&w=1080&q=75 1080w, /_next/image?url=%2Fcamera_roll%2Fjp1.jpeg&w=1200&q=75 1200w, /_next/image?url=%2Fcamera_roll%2Fjp1.jpeg&w=1920&q=75 1920w, /_next/image?url=%2Fcamera_roll%2Fjp1.jpeg&w=2048&q=75 2048w, /_next/image?url=%2Fcamera_roll%2Fjp1.jpeg&w=3840&q=75 3840w"
-                      style="position: absolute; height: 100%; width: 100%; left: 0px; top: 0px; right: 0px; bottom: 0px; color: transparent;"
+                      style="position: absolute; height: 100%; width: 100%; inset: 0px; color: transparent;"
                     />
                   </span>
                 </span>
@@ -1334,7 +1334,7 @@ exports[`Home Page > should match snapshot 1`] = `
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       src="/_next/image?url=%2Fcamera_roll%2Fjp2.jpeg&w=3840&q=75"
                       srcset="/_next/image?url=%2Fcamera_roll%2Fjp2.jpeg&w=256&q=75 256w, /_next/image?url=%2Fcamera_roll%2Fjp2.jpeg&w=384&q=75 384w, /_next/image?url=%2Fcamera_roll%2Fjp2.jpeg&w=640&q=75 640w, /_next/image?url=%2Fcamera_roll%2Fjp2.jpeg&w=750&q=75 750w, /_next/image?url=%2Fcamera_roll%2Fjp2.jpeg&w=828&q=75 828w, /_next/image?url=%2Fcamera_roll%2Fjp2.jpeg&w=1080&q=75 1080w, /_next/image?url=%2Fcamera_roll%2Fjp2.jpeg&w=1200&q=75 1200w, /_next/image?url=%2Fcamera_roll%2Fjp2.jpeg&w=1920&q=75 1920w, /_next/image?url=%2Fcamera_roll%2Fjp2.jpeg&w=2048&q=75 2048w, /_next/image?url=%2Fcamera_roll%2Fjp2.jpeg&w=3840&q=75 3840w"
-                      style="position: absolute; height: 100%; width: 100%; left: 0px; top: 0px; right: 0px; bottom: 0px; color: transparent;"
+                      style="position: absolute; height: 100%; width: 100%; inset: 0px; color: transparent;"
                     />
                   </span>
                 </span>
@@ -1357,7 +1357,7 @@ exports[`Home Page > should match snapshot 1`] = `
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       src="/_next/image?url=%2Fcamera_roll%2Fjp3.jpeg&w=3840&q=75"
                       srcset="/_next/image?url=%2Fcamera_roll%2Fjp3.jpeg&w=256&q=75 256w, /_next/image?url=%2Fcamera_roll%2Fjp3.jpeg&w=384&q=75 384w, /_next/image?url=%2Fcamera_roll%2Fjp3.jpeg&w=640&q=75 640w, /_next/image?url=%2Fcamera_roll%2Fjp3.jpeg&w=750&q=75 750w, /_next/image?url=%2Fcamera_roll%2Fjp3.jpeg&w=828&q=75 828w, /_next/image?url=%2Fcamera_roll%2Fjp3.jpeg&w=1080&q=75 1080w, /_next/image?url=%2Fcamera_roll%2Fjp3.jpeg&w=1200&q=75 1200w, /_next/image?url=%2Fcamera_roll%2Fjp3.jpeg&w=1920&q=75 1920w, /_next/image?url=%2Fcamera_roll%2Fjp3.jpeg&w=2048&q=75 2048w, /_next/image?url=%2Fcamera_roll%2Fjp3.jpeg&w=3840&q=75 3840w"
-                      style="position: absolute; height: 100%; width: 100%; left: 0px; top: 0px; right: 0px; bottom: 0px; color: transparent;"
+                      style="position: absolute; height: 100%; width: 100%; inset: 0px; color: transparent;"
                     />
                   </span>
                 </span>
@@ -1380,7 +1380,7 @@ exports[`Home Page > should match snapshot 1`] = `
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       src="/_next/image?url=%2Fcamera_roll%2Fedi1.jpeg&w=3840&q=75"
                       srcset="/_next/image?url=%2Fcamera_roll%2Fedi1.jpeg&w=256&q=75 256w, /_next/image?url=%2Fcamera_roll%2Fedi1.jpeg&w=384&q=75 384w, /_next/image?url=%2Fcamera_roll%2Fedi1.jpeg&w=640&q=75 640w, /_next/image?url=%2Fcamera_roll%2Fedi1.jpeg&w=750&q=75 750w, /_next/image?url=%2Fcamera_roll%2Fedi1.jpeg&w=828&q=75 828w, /_next/image?url=%2Fcamera_roll%2Fedi1.jpeg&w=1080&q=75 1080w, /_next/image?url=%2Fcamera_roll%2Fedi1.jpeg&w=1200&q=75 1200w, /_next/image?url=%2Fcamera_roll%2Fedi1.jpeg&w=1920&q=75 1920w, /_next/image?url=%2Fcamera_roll%2Fedi1.jpeg&w=2048&q=75 2048w, /_next/image?url=%2Fcamera_roll%2Fedi1.jpeg&w=3840&q=75 3840w"
-                      style="position: absolute; height: 100%; width: 100%; left: 0px; top: 0px; right: 0px; bottom: 0px; color: transparent;"
+                      style="position: absolute; height: 100%; width: 100%; inset: 0px; color: transparent;"
                     />
                   </span>
                 </span>
@@ -1403,7 +1403,7 @@ exports[`Home Page > should match snapshot 1`] = `
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       src="/_next/image?url=%2Fcamera_roll%2Fedi2.jpeg&w=3840&q=75"
                       srcset="/_next/image?url=%2Fcamera_roll%2Fedi2.jpeg&w=256&q=75 256w, /_next/image?url=%2Fcamera_roll%2Fedi2.jpeg&w=384&q=75 384w, /_next/image?url=%2Fcamera_roll%2Fedi2.jpeg&w=640&q=75 640w, /_next/image?url=%2Fcamera_roll%2Fedi2.jpeg&w=750&q=75 750w, /_next/image?url=%2Fcamera_roll%2Fedi2.jpeg&w=828&q=75 828w, /_next/image?url=%2Fcamera_roll%2Fedi2.jpeg&w=1080&q=75 1080w, /_next/image?url=%2Fcamera_roll%2Fedi2.jpeg&w=1200&q=75 1200w, /_next/image?url=%2Fcamera_roll%2Fedi2.jpeg&w=1920&q=75 1920w, /_next/image?url=%2Fcamera_roll%2Fedi2.jpeg&w=2048&q=75 2048w, /_next/image?url=%2Fcamera_roll%2Fedi2.jpeg&w=3840&q=75 3840w"
-                      style="position: absolute; height: 100%; width: 100%; left: 0px; top: 0px; right: 0px; bottom: 0px; color: transparent;"
+                      style="position: absolute; height: 100%; width: 100%; inset: 0px; color: transparent;"
                     />
                   </span>
                 </span>
@@ -1426,7 +1426,7 @@ exports[`Home Page > should match snapshot 1`] = `
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       src="/_next/image?url=%2Fcamera_roll%2Fedi3.jpeg&w=3840&q=75"
                       srcset="/_next/image?url=%2Fcamera_roll%2Fedi3.jpeg&w=256&q=75 256w, /_next/image?url=%2Fcamera_roll%2Fedi3.jpeg&w=384&q=75 384w, /_next/image?url=%2Fcamera_roll%2Fedi3.jpeg&w=640&q=75 640w, /_next/image?url=%2Fcamera_roll%2Fedi3.jpeg&w=750&q=75 750w, /_next/image?url=%2Fcamera_roll%2Fedi3.jpeg&w=828&q=75 828w, /_next/image?url=%2Fcamera_roll%2Fedi3.jpeg&w=1080&q=75 1080w, /_next/image?url=%2Fcamera_roll%2Fedi3.jpeg&w=1200&q=75 1200w, /_next/image?url=%2Fcamera_roll%2Fedi3.jpeg&w=1920&q=75 1920w, /_next/image?url=%2Fcamera_roll%2Fedi3.jpeg&w=2048&q=75 2048w, /_next/image?url=%2Fcamera_roll%2Fedi3.jpeg&w=3840&q=75 3840w"
-                      style="position: absolute; height: 100%; width: 100%; left: 0px; top: 0px; right: 0px; bottom: 0px; color: transparent;"
+                      style="position: absolute; height: 100%; width: 100%; inset: 0px; color: transparent;"
                     />
                   </span>
                 </span>
@@ -1434,7 +1434,7 @@ exports[`Home Page > should match snapshot 1`] = `
             </div>
           </section>
           <a
-            class="mt-auto inline-flex items-center gap-1.5 text-foreground-muted text-sm hover:text-foreground"
+            class="mt-auto inline-flex items-center gap-1.5 text-sm text-foreground-muted hover:text-foreground"
             href="/camera-roll"
             rel="noopener noreferrer"
             target="_blank"
@@ -1476,7 +1476,7 @@ exports[`Home Page > should match snapshot 1`] = `
         class="relative rounded-xl bg-border p-px h-fit"
       >
         <div
-          class="relative-mouse mask-[radial-gradient(50%_50%_at_var(--mouse-x,9999px)_var(--mouse-y,9999px),rgba(0,0,0,0.5)_40%,transparent)] pointer-events-none absolute inset-0 rounded-xl bg-linear-to-br from-mirai-red via-mirai-blue to-mirai-yellow transition-opacity duration-500"
+          class="relative-mouse pointer-events-none absolute inset-0 rounded-xl bg-linear-to-br from-mirai-red via-mirai-blue to-mirai-yellow mask-[radial-gradient(50%_50%_at_var(--mouse-x,9999px)_var(--mouse-y,9999px),rgba(0,0,0,0.5)_40%,transparent)] transition-opacity duration-500"
         />
         <div
           class="card relative z-1 h-full rounded-xl bg-background-elevated flex flex-col p-5"
@@ -1485,13 +1485,13 @@ exports[`Home Page > should match snapshot 1`] = `
             class="mb-4 flex items-start justify-between"
           >
             <h2
-              class="font-semibold text-foreground-muted text-xs uppercase tracking-widest"
+              class="text-xs font-semibold tracking-widest text-foreground-muted uppercase"
             >
               Stress Relief
             </h2>
           </div>
           <p
-            class="text-foreground-muted text-sm"
+            class="text-sm text-foreground-muted"
           >
             Feeling stressed? Toss things around.
           </p>
@@ -1528,7 +1528,7 @@ exports[`Home Page > should match snapshot 1`] = `
     data-destructible="true"
   >
     <div
-      class="flex flex-col gap-y-1 text-foreground-muted text-sm"
+      class="flex flex-col gap-y-1 text-sm text-foreground-muted"
     >
       <p>
         ©

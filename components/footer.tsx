@@ -1,4 +1,5 @@
-import { type ReactNode, Suspense } from "react";
+import type { ReactNode } from "react";
+import { Suspense } from "react";
 
 import { Link } from "@/components/link";
 import { GITHUB_URL } from "@/lib/constants";
@@ -9,7 +10,7 @@ import { CurrentYear } from "./current-year/current-year";
 export function Footer({ children }: { children?: ReactNode }) {
   return (
     <footer className={cn("mt-16 w-fit font-archivo")} data-destructible>
-      <div className="flex flex-col gap-y-1 text-foreground-muted text-sm">
+      <div className="flex flex-col gap-y-1 text-sm text-foreground-muted">
         <p>
           ©{" "}
           <Suspense fallback="2024">

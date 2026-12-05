@@ -7,7 +7,7 @@ import { ViewAsAgent } from "./view-as-agent";
 
 vi.mock("next/navigation", () => ({ usePathname: vi.fn() }));
 
-const VIEW_AS_AGENT_REGEX = /view as agent/i;
+const VIEW_AS_AGENT_REGEX = /view as agent/iu;
 
 describe("Footer", () => {
   it.each([

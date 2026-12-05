@@ -97,14 +97,14 @@ export default function Home() {
       <header className="mb-12 animate-tilt-scale-up">
         <HeaderText />
         <div className="mt-12 w-fit max-w-4xl" data-destructible>
-          <h2 className="mb-4 font-semibold text-foreground-muted text-sm uppercase tracking-wider">
+          <h2 className="mb-4 text-sm font-semibold tracking-wider text-foreground-muted uppercase">
             What I do
           </h2>
           <div className="flex flex-wrap gap-2">
             {SKILLS.map((skill) => (
               <span
                 className={cn(
-                  "group relative inline-flex cursor-crosshair items-center gap-2 rounded-full bg-linear-to-br px-4 py-2 font-medium text-sm ring-1 ring-border-subtle backdrop-blur-sm",
+                  "group relative inline-flex cursor-crosshair items-center gap-2 rounded-full bg-linear-to-br px-4 py-2 text-sm font-medium ring-1 ring-border-subtle backdrop-blur-sm",
                   skill.gradient
                 )}
                 key={skill.label}

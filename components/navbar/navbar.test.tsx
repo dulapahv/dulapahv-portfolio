@@ -4,17 +4,17 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { Navbar } from "./navbar";
 
-const MAIN_NAVIGATION_REGEX = /main navigation/i;
-const HOME_REGEX = /home/i;
-const HOME_CURRENT_REGEX = /home.*current/i;
-const PROJECT_REGEX = /project/i;
-const PROJECT_CURRENT_REGEX = /project.*current/i;
-const BLOG_REGEX = /blog/i;
-const BLOG_CURRENT_REGEX = /blog.*current/i;
-const CONTACT_REGEX = /contact/i;
-const CONTACT_CURRENT_REGEX = /contact.*current/i;
-const PROJECT_EXACT_REGEX = /^project$/i;
-const PROJECT_CURRENT_PAGE_REGEX = /project.*current page/i;
+const MAIN_NAVIGATION_REGEX = /main navigation/iu;
+const HOME_REGEX = /home/iu;
+const HOME_CURRENT_REGEX = /home.*current/iu;
+const PROJECT_REGEX = /project/iu;
+const PROJECT_CURRENT_REGEX = /project.*current/iu;
+const BLOG_REGEX = /blog/iu;
+const BLOG_CURRENT_REGEX = /blog.*current/iu;
+const CONTACT_REGEX = /contact/iu;
+const CONTACT_CURRENT_REGEX = /contact.*current/iu;
+const PROJECT_EXACT_REGEX = /^project$/iu;
+const PROJECT_CURRENT_PAGE_REGEX = /project.*current page/iu;
 
 vi.mock("next/navigation", () => ({
   usePathname: vi.fn(),

@@ -27,7 +27,7 @@ export function NowPlayingCard({ track }: NowPlayingCardProps) {
           <div className="absolute size-1.5 animate-ping rounded-full bg-green-600 opacity-75" />
           <div className="relative size-1.5 rounded-full bg-green-600" />
         </div>
-        <span className="font-semibold text-[10px] text-green-600 uppercase tracking-wider">
+        <span className="text-[10px] font-semibold tracking-wider text-green-600 uppercase">
           Now Playing
         </span>
       </div>
@@ -48,14 +48,14 @@ export function NowPlayingCard({ track }: NowPlayingCardProps) {
         <div className="min-w-0 flex-1">
           <Marquee>
             <Link
-              className="font-semibold text-base text-foreground hover:underline"
+              className="text-base font-semibold text-foreground hover:underline"
               href={track.external_urls.spotify}
             >
               {track.name}
             </Link>
           </Marquee>
 
-          <Marquee className="text-foreground-muted text-sm">
+          <Marquee className="text-sm text-foreground-muted">
             {track.artists.map((artist, index) => (
               <span key={artist.id}>
                 <Link
@@ -71,7 +71,7 @@ export function NowPlayingCard({ track }: NowPlayingCardProps) {
 
           <Marquee>
             <Link
-              className="text-foreground-subtle text-xs hover:text-foreground-muted hover:underline"
+              className="text-xs text-foreground-subtle hover:text-foreground-muted hover:underline"
               href={track.album.external_urls.spotify}
             >
               {track.album.name}

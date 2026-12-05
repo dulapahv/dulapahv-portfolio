@@ -43,7 +43,7 @@ export function useToc(tocItems: TOCItem[]) {
     );
 
     for (const item of tocItems) {
-      const heading = document.getElementById(item.id);
+      const heading = document.querySelector(`#${CSS.escape(item.id)}`);
       if (!heading) {
         continue;
       }
@@ -59,7 +59,7 @@ export function useToc(tocItems: TOCItem[]) {
   }, [lockActiveId, tocItems]);
 
   const scrollToElement = useCallback((id: string) => {
-    const element = document.getElementById(id);
+    const element = document.querySelector<HTMLElement>(`#${CSS.escape(id)}`);
     if (element) {
       element.scrollIntoView({ block: "start" });
       window.history.replaceState(null, "", `#${id}`);

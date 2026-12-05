@@ -13,57 +13,57 @@ type MdxBody = string;
 
 export interface TocItem {
   id: string;
-  text: string;
   level: number;
+  text: string;
 }
 
 // content-collections doesn't correctly infer transform output types, so we
 // declare the shape explicitly here. The `kind` field is added by each
 // transform in content-collections.ts and discriminates the union.
 export interface Project {
-  kind: "project";
   _meta: Meta;
-  title: string;
-  description: string;
-  startDate: Date;
-  endDate?: Date;
-  image?: string;
   body: MdxBody;
   content: string;
-  slug: string;
-  readingTime: string;
-  tocItems: TocItem[];
-  isOngoing: boolean;
-  sortDate: Date;
-  formattedStartDate: string;
-  formattedEndDate: string;
+  description: string;
   duration: number;
+  endDate?: Date;
+  formattedEndDate: string;
+  formattedStartDate: string;
+  image?: string;
+  isOngoing: boolean;
+  kind: "project";
+  readingTime: string;
+  slug: string;
+  sortDate: Date;
+  startDate: Date;
+  title: string;
+  tocItems: TocItem[];
 }
 
 export interface Blog {
-  kind: "blog";
   _meta: Meta;
-  title: string;
-  description: string;
-  date: Date;
-  image?: string;
   body: MdxBody;
   content: string;
-  slug: string;
-  readingTime: string;
-  tocItems: TocItem[];
+  date: Date;
+  description: string;
   formattedDate: string;
+  image?: string;
+  kind: "blog";
+  readingTime: string;
+  slug: string;
+  title: string;
+  tocItems: TocItem[];
 }
 
 export interface Page {
-  kind: "page";
   _meta: Meta;
-  title: string;
-  description: string;
   body: MdxBody;
   content: string;
-  slug: string;
+  description: string;
+  kind: "page";
   readingTime: string;
+  slug: string;
+  title: string;
   tocItems: TocItem[];
 }
 
@@ -90,9 +90,8 @@ export const contentConfig = {
   },
 } as const;
 
-export const isValidContentType = (type: string): type is ContentType => {
-  return type === "project" || type === "blog";
-};
+export const isValidContentType = (type: string): type is ContentType =>
+  type === "project" || type === "blog";
 
 export function getCollection(type: "project"): Project[];
 export function getCollection(type: "blog"): Blog[];
@@ -129,17 +128,14 @@ export const getContentByYear = (
 
   return content
     .sort((a, b) => getRelevantDate(b).getTime() - getRelevantDate(a).getTime())
-    .reduce(
-      (acc, post) => {
-        const year = getRelevantDate(post).getFullYear();
-        if (!acc[year]) {
-          acc[year] = [];
-        }
-        acc[year].push(post);
-        return acc;
-      },
-      {} as Record<number, ContentItem[]>
-    );
+    .reduce<Record<number, ContentItem[]>>((acc, post) => {
+      const year = getRelevantDate(post).getFullYear();
+      if (!acc[year]) {
+        acc[year] = [];
+      }
+      acc[year].push(post);
+      return acc;
+    }, {});
 };
 
 export const searchContent = (
@@ -156,10 +152,8 @@ export const searchContent = (
   );
 };
 
-export const getContentStats = () => {
-  return {
-    projects: allProjects.length,
-    blogs: allBlogs.length,
-    total: allProjects.length + allBlogs.length,
-  };
-};
+export const getContentStats = () => ({
+  projects: allProjects.length,
+  blogs: allBlogs.length,
+  total: allProjects.length + allBlogs.length,
+});

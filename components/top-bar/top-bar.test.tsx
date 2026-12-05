@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { TopBar } from "./top-bar";
 
-const HOME_LINK_REGEX = /dulapah vibulsanti/i;
+const HOME_LINK_REGEX = /dulapah vibulsanti/iu;
 
 describe("TopBar", () => {
   beforeEach(() => {

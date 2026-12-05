@@ -1,17 +1,18 @@
 import { render, screen, waitFor } from "@testing-library/react";
-import type { FragmentProps, HTMLProps } from "react";
+import type { ComponentProps, FragmentProps, HTMLProps } from "react";
+import type { Mock } from "vitest";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useMediaQuery } from "@/hooks/use-media-query/use-media-query";
 import type { TocItem } from "@/lib/content-utils/content-utils";
 import { TableOfContents } from "./toc";
 
-const TABLE_OF_CONTENTS_REGEX = /table of contents/i;
-const HEADING_1_REGEX = /heading 1/i;
-const HEADING_2_REGEX = /heading 2/i;
-const HEADING_3_REGEX = /heading 3/i;
-const LEVEL_2_REGEX = /level 2/i;
-const LEVEL_3_REGEX = /level 3/i;
-const QUOTES_AND_SYMBOLS_REGEX = /['"!@#$%^&*()]/g;
+const TABLE_OF_CONTENTS_REGEX = /table of contents/iu;
+const HEADING_1_REGEX = /heading 1/iu;
+const HEADING_2_REGEX = /heading 2/iu;
+const HEADING_3_REGEX = /heading 3/iu;
+const LEVEL_2_REGEX = /level 2/iu;
+const LEVEL_3_REGEX = /level 3/iu;
+const QUOTES_AND_SYMBOLS_REGEX = /['"!@#$%^&*()]/gu;
 
 const defaultItems: TocItem[] = [
   { id: "heading-1", text: "Heading 1", level: 2 },
@@ -31,7 +32,7 @@ vi.mock("motion/react", () => ({
     nav: ({ children, ...props }: HTMLProps<HTMLDivElement>) => (
       <nav {...props}>{children}</nav>
     ),
-    button: ({ children, ...props }: any) => (
+    button: ({ children, ...props }: ComponentProps<"button">) => (
       <button {...props}>{children}</button>
     ),
     li: ({ children, ...props }: HTMLProps<HTMLLIElement>) => (
@@ -43,8 +44,8 @@ vi.mock("motion/react", () => ({
 
 describe("TableOfContents", () => {
   let intersectionCallback: IntersectionObserverCallback;
-  let observeIntersection: any;
-  let disconnectIntersection: any;
+  let observeIntersection: Mock;
+  let disconnectIntersection: Mock;
 
   beforeEach(() => {
     vi.clearAllMocks();
@@ -64,8 +65,8 @@ describe("TableOfContents", () => {
       root = null;
       rootMargin = "";
       thresholds = [0.5];
-      takeRecords = () => [];
-    } as any;
+      takeRecords = vi.fn(() => []);
+    } as unknown as typeof IntersectionObserver;
 
     // Mock media query - default to desktop view
     vi.mocked(useMediaQuery).mockImplementation((query: string) => {

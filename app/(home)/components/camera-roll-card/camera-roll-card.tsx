@@ -52,7 +52,7 @@ export function CameraRollCard({ images }: CameraRollCardProps) {
       <Card className="p-5">
         <CardHeader title="Camera Roll" />
         <div className="flex h-64 items-center justify-center rounded-lg bg-border-subtle">
-          <p className="text-foreground-muted text-sm">No images to display</p>
+          <p className="text-sm text-foreground-muted">No images to display</p>
         </div>
       </Card>
     );
@@ -177,7 +177,7 @@ export function CameraRollCard({ images }: CameraRollCardProps) {
 
       <Link
         className={cn(
-          "mt-auto inline-flex items-center gap-1.5 text-foreground-muted text-sm",
+          "mt-auto inline-flex items-center gap-1.5 text-sm text-foreground-muted",
           "hover:text-foreground"
         )}
         href="/camera-roll"

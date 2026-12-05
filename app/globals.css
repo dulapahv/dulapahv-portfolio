@@ -736,16 +736,16 @@
 /* Base Styles */
 * {
   box-sizing: border-box;
-  font-variant-ligatures: none;
   font-feature-settings:
     "liga" 0,
     "clig" 0;
+  font-variant-ligatures: none;
 }
 
 html {
-  text-rendering: optimizelegibility;
-  font-feature-settings: "kern", "ss02";
   overflow-x: hidden;
+  font-feature-settings: "kern", "ss02";
+  text-rendering: optimizelegibility;
 }
 
 body {
@@ -783,9 +783,10 @@ body {
 }
 
 /* Selection styles */
+/* biome-ignore lint/suspicious/useBaseline: browsers without it keep the default highlight */
 ::selection {
-  background: var(--color-mirai-red);
   color: var(--color-pink-50);
+  background: var(--color-mirai-red);
 }
 
 ::-webkit-scrollbar {
@@ -795,8 +796,8 @@ body {
 
 /* Scrollbar track */
 ::-webkit-scrollbar-track-piece {
-  border-radius: 9999px;
   background: var(--x-gray-300);
+  border-radius: 9999px;
 }
 
 .dark ::-webkit-scrollbar-track-piece {
@@ -805,8 +806,8 @@ body {
 
 /* Scrollbar handle */
 ::-webkit-scrollbar-thumb {
-  border-radius: 9999px;
   background: var(--x-gray-500);
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -847,14 +848,14 @@ body {
 ::view-transition-old(.fade-lift),
 ::view-transition-old(.slide-up),
 ::view-transition-old(.cover-morph) {
-  animation: none !important;
   opacity: 0 !important;
+  animation: none !important;
 }
 
 ::view-transition-new(.cover-morph) {
-  animation: none !important;
-  opacity: 1 !important;
   mix-blend-mode: normal;
+  opacity: 1 !important;
+  animation: none !important;
 }
 
 ::view-transition-new(.fade-lift) {
@@ -889,15 +890,15 @@ body {
 
 @keyframes tiltScaleUp {
   0% {
-    transform: perspective(1000px) rotateX(5deg) translateY(15px) scale(0.95);
     opacity: 0;
+    transform: perspective(1000px) rotateX(5deg) translateY(15px) scale(0.95);
   }
   40% {
     opacity: 0;
   }
   100% {
-    transform: perspective(1000px) rotateX(0deg) translateY(0) scale(1);
     opacity: 1;
+    transform: perspective(1000px) rotateX(0deg) translateY(0) scale(1);
   }
 }
 
@@ -908,8 +909,8 @@ body {
    * incoming snapshot stuck at opacity 0. */
   ::view-transition-new(.fade-lift),
   ::view-transition-new(.slide-up) {
-    animation: none;
     opacity: 1;
+    animation: none;
   }
 
   ::view-transition-group(.cover-morph) {
@@ -927,8 +928,8 @@ code[data-line-numbers] > span {
 }
 
 code[data-line-numbers] > [data-line]::before {
-  counter-increment: line;
   content: counter(line);
+  counter-increment: line;
 
   /* Other styling */
   @apply mr-4 inline-block w-3 text-right text-gray-600;
@@ -1050,7 +1051,6 @@ code[data-line-numbers] > [data-line].warning::before {
 
 /* Home Grid Layout */
 .home-grid {
-  grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
     "👋"
     "👔"
@@ -1065,11 +1065,11 @@ code[data-line-numbers] > [data-line].warning::before {
     "🎮"
     "🗨️"
     "🎬";
+  grid-template-columns: minmax(0, 1fr);
 }
 
 @media (min-width: 768px) {
   .home-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-areas:
       "👋 👔"
       "👋 👔"
@@ -1079,12 +1079,12 @@ code[data-line-numbers] > [data-line].warning::before {
       "🎵 📸"
       "🎵 🎮"
       "🗨️ 🎬";
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 1280px) {
   .home-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-template-areas:
       "👋 👋 👔"
       "👋 👋 📄"
@@ -1093,37 +1093,38 @@ code[data-line-numbers] > [data-line].warning::before {
       "🌏 📸 🌟"
       "🎵 🎮 🎬"
       "🎵 🗨️ 🎬";
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 /* Google chrome */
 @-webkit-keyframes svg-text-anim {
   40% {
-    stroke-dashoffset: 0;
     fill: transparent;
+    stroke-dashoffset: 0;
   }
   60% {
-    stroke-dashoffset: 0;
     fill: var(--color-foreground);
+    stroke-dashoffset: 0;
   }
   100% {
-    stroke-dashoffset: 0;
     fill: var(--color-foreground);
+    stroke-dashoffset: 0;
   }
 }
 /* Most browsers */
 @keyframes svg-text-anim {
   40% {
-    stroke-dashoffset: 0;
     fill: transparent;
+    stroke-dashoffset: 0;
   }
   60% {
-    stroke-dashoffset: 0;
     fill: var(--color-foreground);
+    stroke-dashoffset: 0;
   }
   100% {
-    stroke-dashoffset: 0;
     fill: var(--color-foreground);
+    stroke-dashoffset: 0;
   }
 }
 
@@ -1141,396 +1142,396 @@ code[data-line-numbers] > [data-line].warning::before {
 .svg-anim-crafting path#\30  {
   stroke-dasharray: 486.21px;
   stroke-dashoffset: 486.21px;
-  animation-delay: 0s;
   transform: translateX(0px);
+  animation-delay: 0s;
 }
 .svg-anim-crafting path#\31  {
   stroke-dasharray: 353.34px;
   stroke-dashoffset: 353.34px;
-  animation-delay: 0.03s;
   transform: translateX(4px);
+  animation-delay: 0.03s;
 }
 .svg-anim-crafting path#\32  {
   stroke-dasharray: 251.46px;
   stroke-dashoffset: 251.46px;
-  animation-delay: 0.06s;
   transform: translateX(8px);
+  animation-delay: 0.06s;
 }
 .svg-anim-crafting path#\33  {
   stroke-dasharray: 237.02px;
   stroke-dashoffset: 237.02px;
-  animation-delay: 0.09s;
   transform: translateX(12px);
+  animation-delay: 0.09s;
 }
 .svg-anim-crafting path#\34  {
   stroke-dasharray: 494.05px;
   stroke-dashoffset: 494.05px;
-  animation-delay: 0.12s;
   transform: translateX(16px);
+  animation-delay: 0.12s;
 }
 .svg-anim-crafting path#\35  {
   stroke-dasharray: 428.21px;
   stroke-dashoffset: 428.21px;
-  animation-delay: 0.15s;
   transform: translateX(20px);
+  animation-delay: 0.15s;
 }
 .svg-anim-crafting path#\36  {
   stroke-dasharray: 188.82px;
   stroke-dashoffset: 188.82px;
-  animation-delay: 0.18s;
   transform: translateX(24px);
+  animation-delay: 0.18s;
 }
 .svg-anim-crafting path#\37  {
   stroke-dasharray: 418.48px;
   stroke-dashoffset: 418.48px;
-  animation-delay: 0.21s;
   transform: translateX(28px);
+  animation-delay: 0.21s;
 }
 .svg-anim-crafting path#\39  {
   stroke-dasharray: 418.48px;
   stroke-dashoffset: 418.48px;
-  animation-delay: 0.24s;
   transform: translateX(32px);
+  animation-delay: 0.24s;
 }
 .svg-anim-crafting path#\31 0 {
   stroke-dasharray: 334.42px;
   stroke-dashoffset: 334.42px;
-  animation-delay: 0.27s;
   transform: translateX(36px);
+  animation-delay: 0.27s;
 }
 .svg-anim-crafting path#\31 1 {
   stroke-dasharray: 590.78px;
   stroke-dashoffset: 590.78px;
-  animation-delay: 0.3s;
   transform: translateX(40px);
+  animation-delay: 0.3s;
 }
 .svg-anim-crafting path#\31 2 {
   stroke-dasharray: 173.52px;
   stroke-dashoffset: 173.52px;
-  animation-delay: 0.33s;
   transform: translateX(44px);
+  animation-delay: 0.33s;
 }
 .svg-anim-crafting path#\31 3 {
   stroke-dasharray: 334.42px;
   stroke-dashoffset: 334.42px;
-  animation-delay: 0.36s;
   transform: translateX(48px);
+  animation-delay: 0.36s;
 }
 .svg-anim-crafting path#\31 4 {
   stroke-dasharray: 418.49px;
   stroke-dashoffset: 418.49px;
-  animation-delay: 0.39s;
   transform: translateX(52px);
+  animation-delay: 0.39s;
 }
 .svg-anim-crafting path#\31 5 {
   stroke-dasharray: 418.49px;
   stroke-dashoffset: 418.49px;
-  animation-delay: 0.42s;
   transform: translateX(56px);
+  animation-delay: 0.42s;
 }
 .svg-anim-crafting path#\31 6 {
   stroke-dasharray: 188.82px;
   stroke-dashoffset: 188.82px;
-  animation-delay: 0.45s;
   transform: translateX(60px);
+  animation-delay: 0.45s;
 }
 .svg-anim-crafting path#\31 8 {
   stroke-dasharray: 324.15px;
   stroke-dashoffset: 324.15px;
-  animation-delay: 0.48s;
   transform: translateX(64px);
+  animation-delay: 0.48s;
 }
 .svg-anim-crafting path#\31 9 {
   stroke-dasharray: 188.82px;
   stroke-dashoffset: 188.82px;
-  animation-delay: 0.51s;
   transform: translateX(68px);
+  animation-delay: 0.51s;
 }
 .svg-anim-crafting path#\32 0 {
   stroke-dasharray: 428.21px;
   stroke-dashoffset: 428.21px;
-  animation-delay: 0.54s;
   transform: translateX(72px);
+  animation-delay: 0.54s;
 }
 .svg-anim-crafting path#\32 1 {
   stroke-dasharray: 251.46px;
   stroke-dashoffset: 251.46px;
-  animation-delay: 0.57s;
   transform: translateX(76px);
+  animation-delay: 0.57s;
 }
 .svg-anim-crafting path#\32 2 {
   stroke-dasharray: 237.02px;
   stroke-dashoffset: 237.02px;
-  animation-delay: 0.6s;
   transform: translateX(80px);
+  animation-delay: 0.6s;
 }
 .svg-anim-crafting path#\32 3 {
   stroke-dasharray: 173.52px;
   stroke-dashoffset: 173.52px;
-  animation-delay: 0.63s;
   transform: translateX(84px);
+  animation-delay: 0.63s;
 }
 .svg-anim-crafting path#\32 4 {
   stroke-dasharray: 334.42px;
   stroke-dashoffset: 334.42px;
-  animation-delay: 0.66s;
   transform: translateX(88px);
+  animation-delay: 0.66s;
 }
 .svg-anim-crafting path#\32 5 {
   stroke-dasharray: 590.79px;
   stroke-dashoffset: 590.79px;
-  animation-delay: 0.69s;
   transform: translateX(92px);
+  animation-delay: 0.69s;
 }
 
 /* SVG 2: "accessible and delightful" - 23 paths */
 .svg-anim-accessible path#\30  {
   stroke-dasharray: 428.21px;
   stroke-dashoffset: 428.21px;
-  animation-delay: 0.2s;
   transform: translateX(0px);
+  animation-delay: 0.2s;
 }
 .svg-anim-accessible path#\31  {
   stroke-dasharray: 324.15px;
   stroke-dashoffset: 324.15px;
-  animation-delay: 0.23s;
   transform: translateX(4px);
+  animation-delay: 0.23s;
 }
 .svg-anim-accessible path#\32  {
   stroke-dasharray: 324.15px;
   stroke-dashoffset: 324.15px;
-  animation-delay: 0.26s;
   transform: translateX(8px);
+  animation-delay: 0.26s;
 }
 .svg-anim-accessible path#\33  {
   stroke-dasharray: 418.48px;
   stroke-dashoffset: 418.48px;
-  animation-delay: 0.29s;
   transform: translateX(12px);
+  animation-delay: 0.29s;
 }
 .svg-anim-accessible path#\34  {
   stroke-dasharray: 359.47px;
   stroke-dashoffset: 359.47px;
-  animation-delay: 0.32s;
   transform: translateX(16px);
+  animation-delay: 0.32s;
 }
 .svg-anim-accessible path#\35  {
   stroke-dasharray: 359.47px;
   stroke-dashoffset: 359.47px;
-  animation-delay: 0.35s;
   transform: translateX(20px);
+  animation-delay: 0.35s;
 }
 .svg-anim-accessible path#\36  {
   stroke-dasharray: 173.52px;
   stroke-dashoffset: 173.52px;
-  animation-delay: 0.38s;
   transform: translateX(24px);
+  animation-delay: 0.38s;
 }
 .svg-anim-accessible path#\37  {
   stroke-dasharray: 433.42px;
   stroke-dashoffset: 433.42px;
-  animation-delay: 0.41s;
   transform: translateX(28px);
+  animation-delay: 0.41s;
 }
 .svg-anim-accessible path#\38  {
   stroke-dasharray: 187.44px;
   stroke-dashoffset: 187.44px;
-  animation-delay: 0.44s;
   transform: translateX(32px);
+  animation-delay: 0.44s;
 }
 .svg-anim-accessible path#\39  {
   stroke-dasharray: 418.49px;
   stroke-dashoffset: 418.49px;
-  animation-delay: 0.47s;
   transform: translateX(36px);
+  animation-delay: 0.47s;
 }
 .svg-anim-accessible path#\31 1 {
   stroke-dasharray: 428.21px;
   stroke-dashoffset: 428.21px;
-  animation-delay: 0.5s;
   transform: translateX(40px);
+  animation-delay: 0.5s;
 }
 .svg-anim-accessible path#\31 2 {
   stroke-dasharray: 334.42px;
   stroke-dashoffset: 334.42px;
-  animation-delay: 0.53s;
   transform: translateX(44px);
+  animation-delay: 0.53s;
 }
 .svg-anim-accessible path#\31 3 {
   stroke-dasharray: 433.67px;
   stroke-dashoffset: 433.67px;
-  animation-delay: 0.56s;
   transform: translateX(48px);
+  animation-delay: 0.56s;
 }
 .svg-anim-accessible path#\31 5 {
   stroke-dasharray: 433.67px;
   stroke-dashoffset: 433.67px;
-  animation-delay: 0.59s;
   transform: translateX(52px);
+  animation-delay: 0.59s;
 }
 .svg-anim-accessible path#\31 6 {
   stroke-dasharray: 418.49px;
   stroke-dashoffset: 418.49px;
-  animation-delay: 0.62s;
   transform: translateX(56px);
+  animation-delay: 0.62s;
 }
 .svg-anim-accessible path#\31 7 {
   stroke-dasharray: 187.44px;
   stroke-dashoffset: 187.44px;
-  animation-delay: 0.65s;
   transform: translateX(60px);
+  animation-delay: 0.65s;
 }
 .svg-anim-accessible path#\31 8 {
   stroke-dasharray: 173.52px;
   stroke-dashoffset: 173.52px;
-  animation-delay: 0.68s;
   transform: translateX(64px);
+  animation-delay: 0.68s;
 }
 .svg-anim-accessible path#\31 9 {
   stroke-dasharray: 590.78px;
   stroke-dashoffset: 590.78px;
-  animation-delay: 0.71s;
   transform: translateX(68px);
+  animation-delay: 0.71s;
 }
 .svg-anim-accessible path#\32 0 {
   stroke-dasharray: 379.62px;
   stroke-dashoffset: 379.62px;
-  animation-delay: 0.74s;
   transform: translateX(72px);
+  animation-delay: 0.74s;
 }
 .svg-anim-accessible path#\32 1 {
   stroke-dasharray: 237.02px;
   stroke-dashoffset: 237.02px;
-  animation-delay: 0.77s;
   transform: translateX(76px);
+  animation-delay: 0.77s;
 }
 .svg-anim-accessible path#\32 2 {
   stroke-dasharray: 251.46px;
   stroke-dashoffset: 251.46px;
-  animation-delay: 0.8s;
   transform: translateX(80px);
+  animation-delay: 0.8s;
 }
 .svg-anim-accessible path#\32 3 {
   stroke-dasharray: 334.47px;
   stroke-dashoffset: 334.47px;
-  animation-delay: 0.83s;
   transform: translateX(84px);
+  animation-delay: 0.83s;
 }
 .svg-anim-accessible path#\32 4 {
   stroke-dasharray: 187.44px;
   stroke-dashoffset: 187.44px;
-  animation-delay: 0.86s;
   transform: translateX(88px);
+  animation-delay: 0.86s;
 }
 
 /* SVG 3: "digital experiences" - 18 paths */
 .svg-anim-digital path#\30  {
   stroke-dasharray: 433.67px;
   stroke-dashoffset: 433.67px;
-  animation-delay: 0.4s;
   transform: translateX(0px);
+  animation-delay: 0.4s;
 }
 .svg-anim-digital path#\31  {
   stroke-dasharray: 173.52px;
   stroke-dashoffset: 173.52px;
-  animation-delay: 0.43s;
   transform: translateX(4px);
+  animation-delay: 0.43s;
 }
 .svg-anim-digital path#\32  {
   stroke-dasharray: 590.78px;
   stroke-dashoffset: 590.78px;
-  animation-delay: 0.46s;
   transform: translateX(8px);
+  animation-delay: 0.46s;
 }
 .svg-anim-digital path#\33  {
   stroke-dasharray: 173.52px;
   stroke-dashoffset: 173.52px;
-  animation-delay: 0.49s;
   transform: translateX(12px);
+  animation-delay: 0.49s;
 }
 .svg-anim-digital path#\34  {
   stroke-dasharray: 237.02px;
   stroke-dashoffset: 237.02px;
-  animation-delay: 0.52s;
   transform: translateX(16px);
+  animation-delay: 0.52s;
 }
 .svg-anim-digital path#\35  {
   stroke-dasharray: 428.21px;
   stroke-dashoffset: 428.21px;
-  animation-delay: 0.55s;
   transform: translateX(20px);
+  animation-delay: 0.55s;
 }
 .svg-anim-digital path#\36  {
   stroke-dasharray: 187.44px;
   stroke-dashoffset: 187.44px;
-  animation-delay: 0.58s;
   transform: translateX(24px);
+  animation-delay: 0.58s;
 }
 .svg-anim-digital path#\38  {
   stroke-dasharray: 418.48px;
   stroke-dashoffset: 418.48px;
-  animation-delay: 0.61s;
   transform: translateX(28px);
+  animation-delay: 0.61s;
 }
 .svg-anim-digital path#\39  {
   stroke-dasharray: 315.71px;
   stroke-dashoffset: 315.71px;
-  animation-delay: 0.64s;
   transform: translateX(32px);
+  animation-delay: 0.64s;
 }
 .svg-anim-digital path#\31 0 {
   stroke-dasharray: 427.63px;
   stroke-dashoffset: 427.63px;
-  animation-delay: 0.67s;
   transform: translateX(36px);
+  animation-delay: 0.67s;
 }
 .svg-anim-digital path#\31 1 {
   stroke-dasharray: 418.48px;
   stroke-dashoffset: 418.48px;
-  animation-delay: 0.7s;
   transform: translateX(40px);
+  animation-delay: 0.7s;
 }
 .svg-anim-digital path#\31 2 {
   stroke-dasharray: 188.82px;
   stroke-dashoffset: 188.82px;
-  animation-delay: 0.73s;
   transform: translateX(44px);
+  animation-delay: 0.73s;
 }
 .svg-anim-digital path#\31 3 {
   stroke-dasharray: 173.52px;
   stroke-dashoffset: 173.52px;
-  animation-delay: 0.76s;
   transform: translateX(48px);
+  animation-delay: 0.76s;
 }
 .svg-anim-digital path#\31 4 {
   stroke-dasharray: 418.48px;
   stroke-dashoffset: 418.48px;
-  animation-delay: 0.79s;
   transform: translateX(52px);
+  animation-delay: 0.79s;
 }
 .svg-anim-digital path#\31 5 {
   stroke-dasharray: 334.42px;
   stroke-dashoffset: 334.42px;
-  animation-delay: 0.82s;
   transform: translateX(56px);
+  animation-delay: 0.82s;
 }
 .svg-anim-digital path#\31 6 {
   stroke-dasharray: 324.15px;
   stroke-dashoffset: 324.15px;
-  animation-delay: 0.85s;
   transform: translateX(60px);
+  animation-delay: 0.85s;
 }
 .svg-anim-digital path#\31 7 {
   stroke-dasharray: 418.48px;
   stroke-dashoffset: 418.48px;
-  animation-delay: 0.88s;
   transform: translateX(64px);
+  animation-delay: 0.88s;
 }
 .svg-anim-digital path#\31 8 {
   stroke-dasharray: 359.47px;
   stroke-dashoffset: 359.47px;
-  animation-delay: 0.91s;
   transform: translateX(68px);
+  animation-delay: 0.91s;
 }
 
 /* Reduced motion preference - show text immediately without animation */
@@ -1538,8 +1539,8 @@ code[data-line-numbers] > [data-line].warning::before {
   .svg-anim-crafting path,
   .svg-anim-accessible path,
   .svg-anim-digital path {
-    animation: none;
-    stroke: none;
     fill: var(--x-gray-1000);
+    stroke: none;
+    animation: none;
   }
 }

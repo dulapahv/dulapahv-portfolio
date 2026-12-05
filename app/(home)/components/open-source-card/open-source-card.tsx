@@ -84,19 +84,19 @@ export async function OpenSourceCard() {
       />
 
       <div className="mb-4 flex flex-wrap gap-x-4 gap-y-2">
-        <div className="flex items-baseline gap-1.5 text-foreground text-sm">
+        <div className="flex items-baseline gap-1.5 text-sm text-foreground">
           <span className="font-semibold">{stats.total}</span>
-          <span className="text-foreground-muted text-xs">total</span>
+          <span className="text-xs text-foreground-muted">total</span>
         </div>
 
-        <div className="flex items-baseline gap-1.5 text-foreground text-sm">
+        <div className="flex items-baseline gap-1.5 text-sm text-foreground">
           <span className="font-semibold text-purple-900">{stats.merged}</span>
-          <span className="text-foreground-muted text-xs">merged</span>
+          <span className="text-xs text-foreground-muted">merged</span>
         </div>
 
-        <div className="flex items-baseline gap-1.5 text-foreground text-sm">
+        <div className="flex items-baseline gap-1.5 text-sm text-foreground">
           <span className="font-semibold text-green-900">{stats.open}</span>
-          <span className="text-foreground-muted text-xs">open</span>
+          <span className="text-xs text-foreground-muted">open</span>
         </div>
       </div>
 
@@ -127,7 +127,7 @@ export async function OpenSourceCard() {
                     />
                     <span
                       className={cn(
-                        "wrap-break-word font-medium text-foreground text-sm",
+                        "text-sm font-medium wrap-break-word text-foreground",
                         "group-hover:text-mirai-red"
                       )}
                     >
@@ -136,7 +136,7 @@ export async function OpenSourceCard() {
                   </div>
                   <span
                     className={cn(
-                      "inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 font-medium text-xs",
+                      "inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium",
                       statusConfig.className
                     )}
                   >
@@ -150,8 +150,8 @@ export async function OpenSourceCard() {
                   </span>
                 </div>
 
-                <div className="ml-7 flex flex-wrap items-center gap-2 text-foreground-muted text-xs">
-                  <span className="break-all font-mono">
+                <div className="ml-7 flex flex-wrap items-center gap-2 text-xs text-foreground-muted">
+                  <span className="font-mono break-all">
                     {contribution.repository}
                   </span>
                   <span aria-hidden="true">•</span>
@@ -168,7 +168,7 @@ export async function OpenSourceCard() {
       </ul>
 
       {contributions.length === 0 ? (
-        <p className="text-foreground-muted text-sm">No contributions found</p>
+        <p className="text-sm text-foreground-muted">No contributions found</p>
       ) : null}
     </Card>
   );

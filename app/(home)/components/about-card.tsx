@@ -24,7 +24,7 @@ export function AboutCard() {
         <Image
           alt="Dulapah Vibulsanti"
           blurDataURL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAFCAYAAAB4ka1VAAAAsUlEQVR4AQClAFr/AqyagP+vnoz/rqGQ/6SYjP97b2L/raGU/62gkv+YjX//Ag4KCAALCQcAycjVAPr09QAB5eEA8+/xAAcHCAAMCgoAAgMAAQDh4+YADA0LAPX6/wAgKjEAoay6APv39gAIBP8AAtfc3wC1vMQAsLnAAJm24gDS9RAAxc7WAMHI0AAVDgoAAqSwwQDJ0dgA6fL9AO7x8wCus7gA/fv0AK63wgDn6+cAAAAA//9a/bHdAAAABklEQVQDANIuUIBf76/iAAAAAElFTkSuQmCC"
-          className="cursor-crosshair rounded-lg transition-transform duration-300 group-hover:rotate-1 group-hover:scale-105"
+          className="cursor-crosshair rounded-lg transition-transform duration-300 group-hover:scale-105 group-hover:rotate-1"
           height={1030}
           loading="eager"
           placeholder="blur"
@@ -34,7 +34,7 @@ export function AboutCard() {
         />
       </div>
 
-      <p className="mt-4 text-foreground leading-7">
+      <p className="mt-4 leading-7 text-foreground">
         I&apos;m a Thai Software Engineer at NatWest Group in London, UK,
         focusing on thoughtful design and shipping reliable, maintainable
         software that creates exceptional customer experiences. I occasionally
@@ -54,11 +54,11 @@ export function AboutCard() {
       </p>
 
       <span className="mt-auto flex flex-col flex-wrap justify-between sm:flex-row sm:items-center">
-        <p className="mt-4 flex flex-wrap items-center gap-x-3 text-foreground leading-7">
+        <p className="mt-4 flex flex-wrap items-center gap-x-3 leading-7 text-foreground">
           See what I&apos;ve been doing on{" "}
           <Link
             className={cn(
-              "inline-flex items-center text-foreground-muted text-sm",
+              "inline-flex items-center text-sm text-foreground-muted",
               "hover:text-foreground"
             )}
             href={GITHUB_URL}
@@ -74,7 +74,7 @@ export function AboutCard() {
           </Link>
           <Link
             className={cn(
-              "inline-flex items-center text-foreground-muted text-sm",
+              "inline-flex items-center text-sm text-foreground-muted",
               "hover:text-foreground"
             )}
             href={LINKEDIN_URL}
@@ -89,7 +89,7 @@ export function AboutCard() {
           </Link>
           <Link
             className={cn(
-              "inline-flex items-center text-foreground-muted text-sm",
+              "inline-flex items-center text-sm text-foreground-muted",
               "hover:text-foreground"
             )}
             href={SPOTIFY_URL}
@@ -99,7 +99,7 @@ export function AboutCard() {
         </p>
         <Link
           className={cn(
-            "group mt-4 inline-flex w-fit items-center rounded-full bg-border-subtle px-4 py-2 text-foreground text-sm",
+            "group mt-4 inline-flex w-fit items-center rounded-full bg-border-subtle px-4 py-2 text-sm text-foreground",
             "hover:bg-border hover:text-mirai-red"
           )}
           href="/contact"

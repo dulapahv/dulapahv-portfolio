@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import { GitHubContributionsCard } from "./github-contributions-card";
 
-const CONTRIBUTIONS_IN_LAST_YEAR_REGEX = /contributions in the last year/i;
+const CONTRIBUTIONS_IN_LAST_YEAR_REGEX = /contributions in the last year/iu;
 
 vi.mock("@/app/actions/gh-contributions", () => ({
   getGitHubContributionsData: vi.fn().mockResolvedValue({

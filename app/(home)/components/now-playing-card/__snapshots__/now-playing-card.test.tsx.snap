@@ -19,7 +19,7 @@ exports[`NowPlayingCard > should match snapshot 1`] = `
         />
       </div>
       <span
-        class="font-semibold text-[10px] text-green-600 uppercase tracking-wider"
+        class="text-[10px] font-semibold tracking-wider text-green-600 uppercase"
       >
         Now Playing
       </span>
@@ -51,7 +51,7 @@ exports[`NowPlayingCard > should match snapshot 1`] = `
             class="inline-block min-w-full whitespace-nowrap motion-safe:animate-[marquee-scroll_12s_linear_infinite_alternate] motion-reduce:animate-none"
           >
             <a
-              class="font-semibold text-base text-foreground hover:underline"
+              class="text-base font-semibold text-foreground hover:underline"
               href="https://open.spotify.com/track/123"
               rel="noopener"
               target="_blank"
@@ -61,7 +61,7 @@ exports[`NowPlayingCard > should match snapshot 1`] = `
           </div>
         </div>
         <div
-          class="@container overflow-hidden text-foreground-muted text-sm"
+          class="@container overflow-hidden text-sm text-foreground-muted"
         >
           <div
             class="inline-block min-w-full whitespace-nowrap motion-safe:animate-[marquee-scroll_12s_linear_infinite_alternate] motion-reduce:animate-none"
@@ -85,7 +85,7 @@ exports[`NowPlayingCard > should match snapshot 1`] = `
             class="inline-block min-w-full whitespace-nowrap motion-safe:animate-[marquee-scroll_12s_linear_infinite_alternate] motion-reduce:animate-none"
           >
             <a
-              class="text-foreground-subtle text-xs hover:text-foreground-muted hover:underline"
+              class="text-xs text-foreground-subtle hover:text-foreground-muted hover:underline"
               href="https://open.spotify.com/album/1"
               rel="noopener"
               target="_blank"

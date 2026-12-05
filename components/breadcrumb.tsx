@@ -1,10 +1,10 @@
 import { CaretRightIcon, DotsThreeIcon } from "@phosphor-icons/react/dist/ssr";
-import {
-  type ComponentProps,
-  type ComponentPropsWithoutRef,
-  Fragment,
-  type ReactNode,
+import type {
+  ComponentProps,
+  ComponentPropsWithoutRef,
+  ReactNode,
 } from "react";
+import { Fragment } from "react";
 
 import { Link } from "@/components/link";
 import { cn } from "@/lib/utils";
@@ -17,11 +17,11 @@ function formatSegment(segment: string): string {
 }
 
 interface BreadcrumbProps extends ComponentPropsWithoutRef<"nav"> {
-  pathname: string;
-  separator?: ReactNode;
+  className?: string;
   homeLabel?: string;
   lastLabel?: string;
-  className?: string;
+  pathname: string;
+  separator?: ReactNode;
 }
 
 function Breadcrumb({
@@ -77,7 +77,7 @@ function BreadcrumbList({
   return (
     <ol
       className={cn(
-        "wrap-break-word flex flex-wrap items-center gap-1.5 text-foreground-muted text-sm sm:gap-2.5",
+        "flex flex-wrap items-center gap-1.5 text-sm wrap-break-word text-foreground-muted sm:gap-2.5",
         className
       )}
       {...props}
@@ -159,15 +159,13 @@ function BreadcrumbEllipsis({ className, ...props }: ComponentProps<"span">) {
   );
 }
 
-export default Breadcrumb;
-
 export {
   Breadcrumb,
-  BreadcrumbStatic,
-  BreadcrumbList,
+  BreadcrumbEllipsis,
   BreadcrumbItem,
   BreadcrumbLink,
+  BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-  BreadcrumbEllipsis,
+  BreadcrumbStatic,
 };

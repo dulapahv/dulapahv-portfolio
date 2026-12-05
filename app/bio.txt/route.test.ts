@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { GET } from "./route";
 
-const CONTRIBUTION_STATS_REGEX = /\d+ open source contributions/;
+const CONTRIBUTION_STATS_REGEX = /\d+ open source contributions/u;
 
 describe("bio.txt route", () => {
   it("should return a Response with text/plain content type", () => {

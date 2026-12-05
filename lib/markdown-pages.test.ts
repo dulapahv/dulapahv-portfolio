@@ -2,6 +2,15 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 
+import { GET as getLlmsTxt } from "@/app/llms.txt/route";
+import {
+  BASE_URL,
+  CONTACT_EMAIL,
+  GITHUB_URL,
+  LINKEDIN_URL,
+} from "@/lib/constants";
+import { getMarkdownPage, getMarkdownPaths } from "./markdown-pages";
+
 // Real slugs, so the tests can compare against the files in content/.
 vi.mock("content-collections", () => ({
   allPages: [
@@ -35,16 +44,6 @@ vi.mock("content-collections", () => ({
     },
   ],
 }));
-
-import { GET as getLlmsTxt } from "@/app/llms.txt/route";
-import {
-  BASE_URL,
-  CONTACT_EMAIL,
-  GITHUB_URL,
-  LINKEDIN_URL,
-} from "@/lib/constants";
-
-import { getMarkdownPage, getMarkdownPaths } from "./markdown-pages";
 
 const BLOG_SLUG = "tailwind-css-arbitrary-variants-guide";
 

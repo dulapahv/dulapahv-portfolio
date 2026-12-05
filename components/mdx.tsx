@@ -53,7 +53,7 @@ function img(props: HTMLProps<HTMLImageElement>) {
         width={1240}
       />
       {props.title ? (
-        <span className="block text-center text-foreground-muted text-sm">
+        <span className="block text-center text-sm text-foreground-muted">
           {props.title}
         </span>
       ) : null}
@@ -115,7 +115,7 @@ export function Mdx({ code }: MdxProperties) {
         "prose-figure:relative prose-figure:my-4 prose-figure:rounded-md prose-figure:border prose-figure:border-border prose-figure:[figure:has(figcaption)&>pre]:rounded-t-none prose-figure:[figure:has(figcaption)&>pre]:border-t",
         "prose-figcaption:mt-0 prose-figcaption:rounded-t-md prose-figcaption:bg-[#fafafa] prose-figcaption:px-4 prose-figcaption:py-2.5 prose-figcaption:text-[13px] prose-figcaption:dark:bg-black",
         "prose-figure:[figure:has(figcaption)&>button]:top-1",
-        "prose-blockquote:!border-l! prose-blockquote:rounded-md prose-blockquote:border prose-blockquote:border-border! prose-blockquote:p-3 prose-blockquote:font-normal prose-blockquote:text-sm prose-blockquote:not-italic prose-blockquote:[&>p]:my-0 prose-blockquote:[&>p]:before:content-none prose-blockquote:[&>p]:after:content-none",
+        "prose-blockquote:rounded-md prose-blockquote:border prose-blockquote:border-border! prose-blockquote:p-3 prose-blockquote:font-normal prose-blockquote:text-sm prose-blockquote:not-italic prose-blockquote:[&>p]:my-0 prose-blockquote:[&>p]:before:content-none prose-blockquote:[&>p]:after:content-none",
         "prose-code:bg-white prose-code:text-foreground prose-code:before:content-none prose-code:after:content-none prose-code:dark:bg-[#0a0a0a] prose-code:[&:not([data-theme])]:rounded-md prose-code:[&:not([data-theme])]:border prose-code:[&:not([data-theme])]:border-gray-500 prose-code:[&:not([data-theme])]:bg-background-muted prose-code:[&:not([data-theme])]:px-1 prose-code:[&:not([data-theme])]:py-[1.5px] prose-code:[&:not([data-theme])]:font-normal prose-code:[&:not([data-theme])]:text-[13px] prose-code:[&:not([data-theme])]:tracking-wide prose-code:[&>span>span]:brightness-90 dark:prose-code:[&>span>span]:brightness-100",
         "[&>details>summary]:cursor-pointer [&>details>summary]:hover:underline [&>details>ul]:my-0"
       )}

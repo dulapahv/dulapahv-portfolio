@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ViewTransition } from "react";
 
-import Breadcrumb from "@/components/breadcrumb";
+import { Breadcrumb } from "@/components/breadcrumb";
 import { JsonLd } from "@/components/json-ld";
 import { Link } from "@/components/link";
 import { CONTACT_EMAIL } from "@/lib/constants";
@@ -36,7 +36,7 @@ export default function ContactPage() {
               <div className="space-y-2">
                 <Link
                   aria-label={`Email address: ${CONTACT_EMAIL}`}
-                  className="font-archivo font-light text-4xl text-foreground sm:text-5xl md:text-6xl"
+                  className="font-archivo text-4xl font-light text-foreground sm:text-5xl md:text-6xl"
                   href={`mailto:${CONTACT_EMAIL}`}
                 >
                   {CONTACT_EMAIL}

@@ -14,7 +14,7 @@ exports[`Contact Page > should match snapshot 1`] = `
       aria-label="breadcrumb"
     >
       <ol
-        class="wrap-break-word flex flex-wrap items-center gap-1.5 text-foreground-muted text-sm sm:gap-2.5"
+        class="flex flex-wrap items-center gap-1.5 text-sm wrap-break-word text-foreground-muted sm:gap-2.5"
       >
         <li
           class="inline-flex items-center gap-1.5"
@@ -78,7 +78,7 @@ exports[`Contact Page > should match snapshot 1`] = `
           >
             <a
               aria-label="Email address: contact@dulapahv.dev"
-              class="font-archivo font-light text-4xl text-foreground sm:text-5xl md:text-6xl"
+              class="font-archivo text-4xl font-light text-foreground sm:text-5xl md:text-6xl"
               href="mailto:contact@dulapahv.dev"
             >
               contact@dulapahv.dev

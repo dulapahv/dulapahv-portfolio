@@ -1,19 +1,21 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import { useTheme } from "next-themes";
+import type { ComponentProps } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { useMediaQuery } from "@/hooks/use-media-query/use-media-query";
 
 import { ThemeSwitcher } from "./theme-switcher";
 
-const THEME_SELECTION_REGEX = /theme selection/i;
-const SYSTEM_THEME_REGEX = /system theme/i;
-const LIGHT_THEME_REGEX = /light theme/i;
-const DARK_THEME_REGEX = /dark theme/i;
+const THEME_SELECTION_REGEX = /theme selection/iu;
+const SYSTEM_THEME_REGEX = /system theme/iu;
+const LIGHT_THEME_REGEX = /light theme/iu;
+const DARK_THEME_REGEX = /dark theme/iu;
 const SYSTEM_THEME_CURRENTLY_SELECTED_REGEX =
-  /system theme.*currently selected/i;
-const LIGHT_THEME_CURRENTLY_SELECTED_REGEX = /light theme.*currently selected/i;
-const DARK_THEME_CURRENTLY_SELECTED_REGEX = /dark theme.*currently selected/i;
+  /system theme.*currently selected/iu;
+const LIGHT_THEME_CURRENTLY_SELECTED_REGEX =
+  /light theme.*currently selected/iu;
+const DARK_THEME_CURRENTLY_SELECTED_REGEX = /dark theme.*currently selected/iu;
 
 vi.mock("next-themes", () => ({
   useTheme: vi.fn(),
@@ -25,8 +27,10 @@ vi.mock("@/hooks/use-media-query/use-media-query", () => ({
 
 vi.mock("motion/react", () => ({
   motion: {
-    div: ({ children, ...props }: any) => <div {...props}>{children}</div>,
-    button: ({ children, ...props }: any) => (
+    div: ({ children, ...props }: ComponentProps<"div">) => (
+      <div {...props}>{children}</div>
+    ),
+    button: ({ children, ...props }: ComponentProps<"button">) => (
       <button {...props}>{children}</button>
     ),
   },

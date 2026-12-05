@@ -2,7 +2,6 @@
 
 import { CaretDownIcon } from "@phosphor-icons/react/dist/ssr";
 import { AnimatePresence } from "motion/react";
-// biome-ignore lint/performance/noNamespaceImport: motion/react-m is meant to be namespace-imported so LazyMotion can tree-shake unused animation features
 import * as m from "motion/react-m";
 import { Link } from "@/components/link";
 import { useMediaQuery } from "@/hooks/use-media-query/use-media-query";
@@ -56,7 +55,7 @@ export function TableOfContents({ tocItems }: TableOfContentsProps) {
         aria-describedby="toc-description"
         aria-expanded={!isCollapsed}
         className={cn(
-          "flex w-full cursor-pointer items-center justify-between rounded-md px-4 py-3 font-medium text-foreground text-sm",
+          "flex w-full cursor-pointer items-center justify-between rounded-md px-4 py-3 text-sm font-medium text-foreground",
           "hover:bg-background-muted/50"
         )}
         onClick={toggleCollapsed}
@@ -102,7 +101,7 @@ export function TableOfContents({ tocItems }: TableOfContentsProps) {
                           : undefined
                       }
                       className={cn(
-                        "block rounded-md px-3 py-1.5 text-foreground-muted text-sm",
+                        "block rounded-md px-3 py-1.5 text-sm text-foreground-muted",
                         "hover:text-foreground",
                         item.level === 3 ? "pl-7" : ""
                       )}

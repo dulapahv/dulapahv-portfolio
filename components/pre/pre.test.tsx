@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { Pre } from "./pre";
 
-const COPY_CODE_REGEX = /copy code/i;
+const COPY_CODE_REGEX = /copy code/iu;
 
 describe("Pre", () => {
   const mockWriteText = vi.fn();

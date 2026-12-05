@@ -51,7 +51,7 @@ export default function GlobalError({
       lang="en"
       suppressHydrationWarning
     >
-      <body className="min-h-dvh text-pretty text-foreground leading-[1.6] antialiased">
+      <body className="min-h-dvh leading-[1.6] text-pretty text-foreground antialiased">
         <ThemeProvider
           attribute="class"
           disableTransitionOnChange
@@ -65,7 +65,7 @@ export default function GlobalError({
             <TopBar />
             <main className="space-y-4">
               <header>
-                <h1 className="font-semibold text-3xl">Critical Error</h1>
+                <h1 className="text-3xl font-semibold">Critical Error</h1>
               </header>
               <p className="text-foreground-muted">
                 A critical error occurred and the application could not recover.
@@ -81,7 +81,7 @@ export default function GlobalError({
               </p>
               <button
                 className={cn(
-                  "flex w-fit cursor-pointer select-none items-center justify-center gap-2 rounded-md bg-mirai-red px-3 py-2 font-medium text-sm text-white",
+                  "flex w-fit cursor-pointer items-center justify-center gap-2 rounded-md bg-mirai-red px-3 py-2 text-sm font-medium text-white select-none",
                   "hover:bg-mirai-red/90 hover:shadow-md",
                   "active:scale-[0.98] active:transition-transform!",
                   "disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:shadow-none"

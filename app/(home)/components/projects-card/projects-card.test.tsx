@@ -5,10 +5,10 @@ import { describe, expect, it, vi } from "vitest";
 import type { ProjectCardItem } from "./projects-card";
 import { ProjectsCard } from "./projects-card";
 
-const NEXT_PROJECT_REGEX = /next project/i;
-const PREVIOUS_PROJECT_REGEX = /previous project/i;
-const GO_TO_PROJECT_REGEX = /go to project/i;
-const TEST_PROJECT_REGEX = /test project/i;
+const NEXT_PROJECT_REGEX = /next project/iu;
+const PREVIOUS_PROJECT_REGEX = /previous project/iu;
+const GO_TO_PROJECT_REGEX = /go to project/iu;
+const TEST_PROJECT_REGEX = /test project/iu;
 
 const mockProjects: ProjectCardItem[] = [
   {

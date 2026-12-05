@@ -6,18 +6,18 @@ import GlobalError from "./global-error";
 
 // Regex patterns for testing
 const CRITICAL_ERROR_REGEX =
-  /A critical error occurred and the application could not recover/i;
-const CONTACT_LINK_REGEX = /contact@dulapahv\.dev/i;
-const TRY_AGAIN_REGEX = /try again/i;
-const DETAILS_REGEX = /Details:/i;
-const NAME_CRITICAL_ERROR_REGEX = /Name: CriticalError/i;
-const MESSAGE_CRITICAL_ERROR_REGEX = /Message: This is a critical test error/i;
-const CAUSE_CRITICAL_REGEX = /Cause: Critical test cause/i;
-const DIGEST_DEF456_REGEX = /Digest: def456/i;
-const NAME_NA_REGEX = /Name: N\/A/i;
-const MESSAGE_NA_REGEX = /Message: N\/A/i;
-const CAUSE_NA_REGEX = /Cause: N\/A/i;
-const DIGEST_NA_REGEX = /Digest: N\/A/i;
+  /A critical error occurred and the application could not recover/iu;
+const CONTACT_LINK_REGEX = /contact@dulapahv\.dev/iu;
+const TRY_AGAIN_REGEX = /try again/iu;
+const DETAILS_REGEX = /Details:/iu;
+const NAME_CRITICAL_ERROR_REGEX = /Name: CriticalError/iu;
+const MESSAGE_CRITICAL_ERROR_REGEX = /Message: This is a critical test error/iu;
+const CAUSE_CRITICAL_REGEX = /Cause: Critical test cause/iu;
+const DIGEST_DEF456_REGEX = /Digest: def456/iu;
+const NAME_NA_REGEX = /Name: N\/A/iu;
+const MESSAGE_NA_REGEX = /Message: N\/A/iu;
+const CAUSE_NA_REGEX = /Cause: N\/A/iu;
+const DIGEST_NA_REGEX = /Digest: N\/A/iu;
 vi.mock("next/link", () => ({
   default: ({
     children,

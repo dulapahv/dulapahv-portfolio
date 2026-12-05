@@ -1,13 +1,13 @@
 export type ContributionStatus = "MERGED" | "OPEN" | "CLOSED" | "DRAFT";
 
 export interface Contribution {
-  title: string;
-  repository: string;
-  number: number;
-  url: string;
   date: Date;
+  number: number;
+  repository: string;
   status: ContributionStatus;
+  title: string;
   type: "PR" | "ISSUE";
+  url: string;
 }
 
 export const contributionsData: Contribution[] = [
@@ -54,17 +54,14 @@ export const contributionsData: Contribution[] = [
 export function getContributionsByYear(): Record<number, Contribution[]> {
   return contributionsData
     .sort((a, b) => b.date.getTime() - a.date.getTime())
-    .reduce(
-      (acc, contribution) => {
-        const year = contribution.date.getFullYear();
-        if (!acc[year]) {
-          acc[year] = [];
-        }
-        acc[year].push(contribution);
-        return acc;
-      },
-      {} as Record<number, Contribution[]>
-    );
+    .reduce<Record<number, Contribution[]>>((acc, contribution) => {
+      const year = contribution.date.getFullYear();
+      if (!acc[year]) {
+        acc[year] = [];
+      }
+      acc[year].push(contribution);
+      return acc;
+    }, {});
 }
 
 export function getContributionStats() {

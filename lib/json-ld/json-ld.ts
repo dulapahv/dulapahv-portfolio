@@ -11,10 +11,8 @@ import type {
 } from "schema-dts";
 
 import { BASE_URL, DESCRIPTION, IS_DEV_ENV, NAME } from "@/lib/constants";
-import {
-  type ContentType,
-  getCollection,
-} from "@/lib/content-utils/content-utils";
+import type { ContentType } from "@/lib/content-utils/content-utils";
+import { getCollection } from "@/lib/content-utils/content-utils";
 import { buildOgUrl } from "@/lib/og-url";
 import { social } from "@/lib/social";
 
@@ -418,7 +416,7 @@ export const createProjectSchema = (project: {
 });
 
 export const createFAQSchema = (
-  faqs: Array<{ question: string; answer: string }>
+  faqs?: Array<{ question: string; answer: string }>
 ): WithContext<FAQPage> | null => {
   if (!faqs || faqs.length === 0) {
     return null;
@@ -449,10 +447,9 @@ export const combineSchemas = (
     | CreativeWork
     | FAQPage
   >[]
-): string => {
-  return JSON.stringify(
+): string =>
+  JSON.stringify(
     schemas.length === 1 ? schemas[0] : schemas,
     null,
     IS_DEV_ENV ? 2 : 0
   );
-};

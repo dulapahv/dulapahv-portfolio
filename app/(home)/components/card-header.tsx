@@ -4,15 +4,15 @@ import type { ReactNode } from "react";
 import { Link } from "@/components/link";
 
 interface CardHeaderProps {
-  title: string;
   /** Custom right-side action element. */
   action?: ReactNode;
+  title: string;
 }
 
 export function CardHeader({ title, action }: CardHeaderProps) {
   return (
     <div className="mb-4 flex items-start justify-between">
-      <h2 className="font-semibold text-foreground-muted text-xs uppercase tracking-widest">
+      <h2 className="text-xs font-semibold tracking-widest text-foreground-muted uppercase">
         {title}
       </h2>
       {action}
@@ -22,8 +22,8 @@ export function CardHeader({ title, action }: CardHeaderProps) {
 
 interface CardHeaderIconLinkProps {
   href: string;
-  title: string;
   icon?: Icon;
+  title: string;
 }
 
 export function CardHeaderIconLink({

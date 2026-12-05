@@ -60,7 +60,7 @@ export async function SpotifyCard() {
 
         {topArtists.length > 0 ? (
           <div>
-            <div className="mb-3 flex items-center gap-2 font-medium text-foreground text-sm">
+            <div className="mb-3 flex items-center gap-2 text-sm font-medium text-foreground">
               <MicrophoneStageIcon className="size-4" weight="bold" />
               <span>Top Artists - Last 4 Weeks</span>
             </div>
@@ -74,7 +74,7 @@ export async function SpotifyCard() {
                   href={artist.external_urls.spotify}
                   key={artist.id}
                 >
-                  <span className="font-medium text-foreground-muted text-sm">
+                  <span className="text-sm font-medium text-foreground-muted">
                     {index + 1}
                   </span>
                   {artist.image ? (
@@ -87,7 +87,7 @@ export async function SpotifyCard() {
                     />
                   ) : null}
                   <div className="min-w-0 flex-1">
-                    <Marquee className="font-medium text-foreground text-sm">
+                    <Marquee className="text-sm font-medium text-foreground">
                       {artist.name}
                     </Marquee>
                   </div>
@@ -99,7 +99,7 @@ export async function SpotifyCard() {
 
         {topTracks.length > 0 ? (
           <div>
-            <div className="mb-3 flex items-center gap-2 font-medium text-foreground text-sm">
+            <div className="mb-3 flex items-center gap-2 text-sm font-medium text-foreground">
               <MusicNotesIcon className="size-4" weight="bold" />
               <span>Top Tracks - Last 4 Weeks</span>
             </div>
@@ -112,7 +112,7 @@ export async function SpotifyCard() {
                   )}
                   key={track.id}
                 >
-                  <span className="font-medium text-foreground-muted text-sm">
+                  <span className="text-sm font-medium text-foreground-muted">
                     {index + 1}
                   </span>
                   {track.image ? (
@@ -132,13 +132,13 @@ export async function SpotifyCard() {
                   <div className="min-w-0 flex-1">
                     <Marquee>
                       <Link
-                        className="font-medium text-foreground text-sm hover:underline"
+                        className="text-sm font-medium text-foreground hover:underline"
                         href={track.external_urls.spotify}
                       >
                         {track.name}
                       </Link>
                     </Marquee>
-                    <Marquee className="text-foreground-muted text-xs">
+                    <Marquee className="text-xs text-foreground-muted">
                       {track.artists.map((artist, artistIndex) => (
                         <span key={artist.id}>
                           <Link

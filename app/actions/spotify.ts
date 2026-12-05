@@ -1,22 +1,22 @@
 "use server";
 
 interface SpotifyArtist {
-  id: string;
-  name: string;
-  images: { url: string; height: number | null; width: number | null }[];
   external_urls: { spotify: string };
+  id: string;
+  images: { url: string; height: number | null; width: number | null }[];
+  name: string;
 }
 
 export interface SpotifyTrack {
-  id: string;
-  name: string;
-  artists: { name: string; id: string; external_urls: { spotify: string } }[];
   album: {
     name: string;
     images: { url: string; height: number | null; width: number | null }[];
     external_urls: { spotify: string };
   };
+  artists: { name: string; id: string; external_urls: { spotify: string } }[];
   external_urls: { spotify: string };
+  id: string;
+  name: string;
 }
 
 interface CurrentlyPlaying {
@@ -27,9 +27,9 @@ interface CurrentlyPlaying {
 
 interface SpotifyTokenResponse {
   access_token: string;
-  token_type: string;
   expires_in: number;
   refresh_token?: string;
+  token_type: string;
 }
 
 const SPOTIFY_API_BASE = "https://api.spotify.com/v1";

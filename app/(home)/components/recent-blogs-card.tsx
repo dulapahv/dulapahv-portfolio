@@ -45,17 +45,17 @@ export function RecentBlogsCard() {
               <div className="flex min-w-0 flex-1 flex-col gap-1">
                 <h3
                   className={cn(
-                    "font-medium text-foreground text-sm",
+                    "text-sm font-medium text-foreground",
                     "group-hover/item:text-mirai-red"
                   )}
                 >
                   {blog.title}
                 </h3>
-                <p className="line-clamp-2 text-foreground-muted text-sm">
+                <p className="line-clamp-2 text-sm text-foreground-muted">
                   {blog.description}
                 </p>
                 <time
-                  className="text-foreground-muted text-xs"
+                  className="text-xs text-foreground-muted"
                   dateTime={toISODate(blog.date)}
                 >
                   {formatShortDate(blog.date)}

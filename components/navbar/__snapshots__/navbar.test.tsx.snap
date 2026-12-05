@@ -35,7 +35,7 @@ exports[`Navbar > Snapshot > should match snapshot on blog page 1`] = `
           </svg>
         </span>
         <span
-          class="hidden font-medium text-sm sm:block"
+          class="hidden text-sm font-medium sm:block"
         >
           Home
         </span>
@@ -67,7 +67,7 @@ exports[`Navbar > Snapshot > should match snapshot on blog page 1`] = `
           </svg>
         </span>
         <span
-          class="hidden font-medium text-sm sm:block"
+          class="hidden text-sm font-medium sm:block"
         >
           Project
         </span>
@@ -100,7 +100,7 @@ exports[`Navbar > Snapshot > should match snapshot on blog page 1`] = `
           </svg>
         </span>
         <span
-          class="hidden font-medium text-sm sm:block"
+          class="hidden text-sm font-medium sm:block"
         >
           Blog
         </span>
@@ -137,7 +137,7 @@ exports[`Navbar > Snapshot > should match snapshot on blog page 1`] = `
           </svg>
         </span>
         <span
-          class="hidden font-medium text-sm sm:block"
+          class="hidden text-sm font-medium sm:block"
         >
           Contact
         </span>
@@ -189,7 +189,7 @@ exports[`Navbar > Snapshot > should match snapshot on home page 1`] = `
           </svg>
         </span>
         <span
-          class="hidden font-medium text-sm sm:block"
+          class="hidden text-sm font-medium sm:block"
         >
           Home
         </span>
@@ -226,7 +226,7 @@ exports[`Navbar > Snapshot > should match snapshot on home page 1`] = `
           </svg>
         </span>
         <span
-          class="hidden font-medium text-sm sm:block"
+          class="hidden text-sm font-medium sm:block"
         >
           Project
         </span>
@@ -258,7 +258,7 @@ exports[`Navbar > Snapshot > should match snapshot on home page 1`] = `
           </svg>
         </span>
         <span
-          class="hidden font-medium text-sm sm:block"
+          class="hidden text-sm font-medium sm:block"
         >
           Blog
         </span>
@@ -290,7 +290,7 @@ exports[`Navbar > Snapshot > should match snapshot on home page 1`] = `
           </svg>
         </span>
         <span
-          class="hidden font-medium text-sm sm:block"
+          class="hidden text-sm font-medium sm:block"
         >
           Contact
         </span>
