@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Archivo, Geist_Mono, IBM_Plex_Sans } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { BackgroundDecor } from "@/components/background-decor";
 import { ConsoleGreeting } from "@/components/console-greeting";
@@ -7,26 +6,10 @@ import MousePositionVarsSetter from "@/components/mouse-position-setter";
 import { Navbar } from "@/components/navbar/navbar";
 import { TopBar } from "@/components/top-bar/top-bar";
 import { BASE_URL } from "@/lib/constants";
+import { archivo, geistMono, ibmPlexSans } from "@/lib/fonts";
 import { cn } from "@/lib/utils";
 
 import "./globals.css";
-
-const archivo = Archivo({
-  subsets: ["latin"],
-  weight: "variable",
-  variable: "--font-archivo",
-});
-
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-geist-mono",
-});
-
-const ibmPlexSans = IBM_Plex_Sans({
-  subsets: ["latin"],
-  weight: "variable",
-});
 
 export const metadata: Metadata = {
   title: "DulapahV Portfolio",

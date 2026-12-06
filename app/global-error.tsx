@@ -1,6 +1,5 @@
 "use client";
 
-import { Archivo, Geist_Mono, IBM_Plex_Sans } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { useEffect } from "react";
 import { BackgroundDecor } from "@/components/background-decor";
@@ -10,24 +9,8 @@ import { ArrowsClockwiseIcon } from "@/components/icons/arrows-clockwise";
 import { Link } from "@/components/link";
 import { TopBar } from "@/components/top-bar/top-bar";
 import { CONTACT_EMAIL } from "@/lib/constants";
+import { archivo, geistMono, ibmPlexSans } from "@/lib/fonts";
 import { cn } from "@/lib/utils";
-
-const archivo = Archivo({
-  subsets: ["latin"],
-  weight: "variable",
-  variable: "--font-archivo",
-});
-
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-geist-mono",
-});
-
-const ibmPlexSans = IBM_Plex_Sans({
-  subsets: ["latin"],
-  weight: "variable",
-});
 
 export default function GlobalError({
   error,
