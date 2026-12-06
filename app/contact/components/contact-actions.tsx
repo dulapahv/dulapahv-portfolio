@@ -1,9 +1,10 @@
 "use client";
 
-import { CheckIcon, CopyIcon } from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { useState } from "react";
+import { CheckIcon } from "@/components/icons/check";
+import { CopyIcon } from "@/components/icons/copy";
 import { Link } from "@/components/link";
 import { ThemeAwareImage } from "@/components/theme-aware-image";
 import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL } from "@/lib/constants";

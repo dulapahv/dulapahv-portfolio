@@ -1,8 +1,9 @@
 "use client";
 
-import { CheckIcon, CopyIcon } from "@phosphor-icons/react/dist/ssr";
 import type { DetailedHTMLProps, HTMLAttributes } from "react";
 import { useRef, useState } from "react";
+import { CheckIcon } from "@/components/icons/check";
+import { CopyIcon } from "@/components/icons/copy";
 import { cn } from "@/lib/utils";
 
 export function Pre({

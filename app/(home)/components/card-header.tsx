@@ -1,6 +1,6 @@
-import type { Icon } from "@phosphor-icons/react/dist/lib/types";
-import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr";
 import type { ReactNode } from "react";
+import { ArrowUpRightIcon } from "@/components/icons/arrow-up-right";
+import type { Icon } from "@/components/icons/icon";
 import { Link } from "@/components/link";
 
 interface CardHeaderProps {

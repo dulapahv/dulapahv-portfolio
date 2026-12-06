@@ -1,13 +1,11 @@
 "use client";
 
-import {
-  CheckIcon,
-  ExportIcon,
-  LinkSimpleHorizontalIcon,
-} from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
 import type { KeyboardEvent } from "react";
 import { useEffect, useState } from "react";
+import { CheckIcon } from "@/components/icons/check";
+import { ExportIcon } from "@/components/icons/export";
+import { LinkSimpleHorizontalIcon } from "@/components/icons/link-simple-horizontal";
 import { ThemeAwareImage } from "@/components/theme-aware-image";
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard/use-copy-to-clipboard";
 import { cn } from "@/lib/utils";

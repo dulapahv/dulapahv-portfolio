@@ -1,5 +1,4 @@
 import { render, screen, waitFor } from "@testing-library/react";
-import type { ComponentProps, FragmentProps, HTMLProps } from "react";
 import type { Mock } from "vitest";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useMediaQuery } from "@/hooks/use-media-query/use-media-query";
@@ -13,6 +12,7 @@ const HEADING_3_REGEX = /heading 3/iu;
 const LEVEL_2_REGEX = /level 2/iu;
 const LEVEL_3_REGEX = /level 3/iu;
 const QUOTES_AND_SYMBOLS_REGEX = /['"!@#$%^&*()]/gu;
+const SCROLL_TO_TOP_REGEX = /scroll to top/iu;
 
 const defaultItems: TocItem[] = [
   { id: "heading-1", text: "Heading 1", level: 2 },
@@ -22,24 +22,6 @@ const defaultItems: TocItem[] = [
 
 vi.mock("@/hooks/use-media-query/use-media-query", () => ({
   useMediaQuery: vi.fn(),
-}));
-
-vi.mock("motion/react", () => ({
-  motion: {
-    div: ({ children, ...props }: HTMLProps<HTMLDivElement>) => (
-      <div {...props}>{children}</div>
-    ),
-    nav: ({ children, ...props }: HTMLProps<HTMLDivElement>) => (
-      <nav {...props}>{children}</nav>
-    ),
-    button: ({ children, ...props }: ComponentProps<"button">) => (
-      <button {...props}>{children}</button>
-    ),
-    li: ({ children, ...props }: HTMLProps<HTMLLIElement>) => (
-      <li {...props}>{children}</li>
-    ),
-  },
-  AnimatePresence: ({ children }: FragmentProps) => <>{children}</>,
 }));
 
 describe("TableOfContents", () => {
@@ -148,6 +130,17 @@ describe("TableOfContents", () => {
         expect(firstLink).toHaveAttribute("aria-current", "location");
       });
     });
+
+    it("should hide the scroll-to-top button before the page is scrolled", async () => {
+      render(<TableOfContents tocItems={defaultItems} />);
+
+      await waitFor(() => {
+        expect(screen.getAllByRole("link")).toHaveLength(3);
+      });
+      expect(
+        screen.queryByRole("button", { name: SCROLL_TO_TOP_REGEX })
+      ).not.toBeInTheDocument();
+    });
   });
 
   describe("Rendering - Mobile View", () => {
@@ -177,6 +170,18 @@ describe("TableOfContents", () => {
         const nav = screen.getByRole("navigation");
         expect(nav).toHaveAttribute("aria-label", "Table of contents");
       });
+    });
+
+    it("should keep the section links out of reach while collapsed", async () => {
+      render(<TableOfContents tocItems={defaultItems} />);
+
+      await waitFor(() => {
+        expect(screen.getByRole("button")).toHaveAttribute(
+          "aria-expanded",
+          "false"
+        );
+      });
+      expect(screen.queryAllByRole("link")).toHaveLength(0);
     });
 
     it("should expand when clicking toggle button", async () => {

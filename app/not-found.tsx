@@ -1,6 +1,6 @@
-import { HouseIcon } from "@phosphor-icons/react/dist/ssr";
 import type { Metadata } from "next";
 import { Footer } from "@/components/footer";
+import { HouseIcon } from "@/components/icons/house";
 import { Link } from "@/components/link";
 import { createMetadata } from "@/lib/metadata";
 import { cn } from "@/lib/utils";

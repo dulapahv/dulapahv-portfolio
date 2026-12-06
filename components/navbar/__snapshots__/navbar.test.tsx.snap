@@ -4,14 +4,12 @@ exports[`Navbar > Snapshot > should match snapshot on blog page 1`] = `
 <div>
   <nav
     aria-label="Main navigation"
-    class="fixed right-1/2 bottom-4 z-50 flex translate-x-1/2 items-center gap-x-6 rounded-full border border-border bg-background-elevated/80 px-3 py-2 font-archivo text-foreground-subtle shadow-lg backdrop-blur-xl *:translate-y-0.5 sm:px-4"
+    class="fixed right-1/2 bottom-4 z-50 flex translate-x-1/2 animate-navbar-enter items-center gap-x-6 rounded-full border border-border bg-background-elevated/80 px-3 py-2 font-archivo text-foreground-subtle shadow-lg backdrop-blur-xl *:translate-y-0.5 sm:px-4"
     data-destructible="true"
-    role="navigation"
-    style="opacity: 0; transform: translateY(100px);"
   >
     <div
-      class="relative"
-      style="opacity: 0; transform: translateY(20px);"
+      class="relative animate-navbar-item-enter"
+      style="animation-delay: 200ms;"
     >
       <a
         aria-label="Home"
@@ -42,8 +40,8 @@ exports[`Navbar > Snapshot > should match snapshot on blog page 1`] = `
       </a>
     </div>
     <div
-      class="relative"
-      style="opacity: 0; transform: translateY(20px);"
+      class="relative animate-navbar-item-enter"
+      style="animation-delay: 300ms;"
     >
       <a
         aria-label="Project"
@@ -74,8 +72,8 @@ exports[`Navbar > Snapshot > should match snapshot on blog page 1`] = `
       </a>
     </div>
     <div
-      class="relative"
-      style="opacity: 0; transform: translateY(20px);"
+      class="relative animate-navbar-item-enter"
+      style="animation-delay: 400ms;"
     >
       <a
         aria-current="page"
@@ -112,8 +110,8 @@ exports[`Navbar > Snapshot > should match snapshot on blog page 1`] = `
       </a>
     </div>
     <div
-      class="relative"
-      style="opacity: 0; transform: translateY(20px);"
+      class="relative animate-navbar-item-enter"
+      style="animation-delay: 500ms;"
     >
       <a
         aria-label="Contact"
@@ -157,14 +155,12 @@ exports[`Navbar > Snapshot > should match snapshot on home page 1`] = `
 <div>
   <nav
     aria-label="Main navigation"
-    class="fixed right-1/2 bottom-4 z-50 flex translate-x-1/2 items-center gap-x-6 rounded-full border border-border bg-background-elevated/80 px-3 py-2 font-archivo text-foreground-subtle shadow-lg backdrop-blur-xl *:translate-y-0.5 sm:px-4"
+    class="fixed right-1/2 bottom-4 z-50 flex translate-x-1/2 animate-navbar-enter items-center gap-x-6 rounded-full border border-border bg-background-elevated/80 px-3 py-2 font-archivo text-foreground-subtle shadow-lg backdrop-blur-xl *:translate-y-0.5 sm:px-4"
     data-destructible="true"
-    role="navigation"
-    style="opacity: 0; transform: translateY(100px);"
   >
     <div
-      class="relative"
-      style="opacity: 0; transform: translateY(20px);"
+      class="relative animate-navbar-item-enter"
+      style="animation-delay: 200ms;"
     >
       <a
         aria-current="page"
@@ -201,8 +197,8 @@ exports[`Navbar > Snapshot > should match snapshot on home page 1`] = `
       </a>
     </div>
     <div
-      class="relative"
-      style="opacity: 0; transform: translateY(20px);"
+      class="relative animate-navbar-item-enter"
+      style="animation-delay: 300ms;"
     >
       <a
         aria-label="Project"
@@ -233,8 +229,8 @@ exports[`Navbar > Snapshot > should match snapshot on home page 1`] = `
       </a>
     </div>
     <div
-      class="relative"
-      style="opacity: 0; transform: translateY(20px);"
+      class="relative animate-navbar-item-enter"
+      style="animation-delay: 400ms;"
     >
       <a
         aria-label="Blog"
@@ -265,8 +261,8 @@ exports[`Navbar > Snapshot > should match snapshot on home page 1`] = `
       </a>
     </div>
     <div
-      class="relative"
-      style="opacity: 0; transform: translateY(20px);"
+      class="relative animate-navbar-item-enter"
+      style="animation-delay: 500ms;"
     >
       <a
         aria-label="Contact"

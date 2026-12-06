@@ -1,8 +1,8 @@
 "use client";
 
-import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr";
 import type { MouseEvent } from "react";
 import { useRef, useState } from "react";
+import { ArrowUpRightIcon } from "@/components/icons/arrow-up-right";
 import { Link } from "@/components/link";
 import { cn } from "@/lib/utils";
 import { Card } from "../card";
@@ -47,10 +47,7 @@ export const ResumeCard = () => {
       href="https://dulapahv.dev/resume"
       title="View my résumé"
     >
-      <Card
-        className="flex h-full flex-col overflow-hidden p-5"
-        containerClassName="h-full"
-      >
+      <Card className="overflow-hidden p-5">
         <CardHeader
           action={
             <ArrowUpRightIcon

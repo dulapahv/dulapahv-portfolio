@@ -1,5 +1,5 @@
-import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { getGitHubContributionsData } from "@/app/actions/gh-contributions";
+import { ArrowUpRightIcon } from "@/components/icons/arrow-up-right";
 import { Link } from "@/components/link";
 import { formatMonth } from "@/lib/date";
 import { cn } from "@/lib/utils";
@@ -54,7 +54,7 @@ export async function GitHubContributionsCard({
       href={`https://github.com/${username}`}
       title="View my GitHub profile"
     >
-      <Card className="flex h-full flex-col p-5">
+      <Card className="p-5">
         <CardHeader
           action={
             <ArrowUpRightIcon

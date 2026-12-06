@@ -2,16 +2,14 @@
 
 exports[`ThemeSwitcher > Snapshot > should match snapshot with system theme 1`] = `
 <div>
-  <div
+  <fieldset
     aria-label="Theme selection"
     class="relative inline-flex h-8 items-center rounded-full bg-background-elevated/90 ring-1 ring-border backdrop-blur-xl"
-    role="group"
   >
     <button
       aria-label="System theme, currently selected"
       aria-pressed="true"
-      class="relative mx-0.5 flex size-7 items-center justify-center rounded-full"
-      tabindex="0"
+      class="relative mx-0.5 flex size-7 items-center justify-center rounded-full transition-transform duration-400 ease-spring-press hover:scale-115 active:scale-95"
       type="button"
     >
       <svg
@@ -31,8 +29,7 @@ exports[`ThemeSwitcher > Snapshot > should match snapshot with system theme 1`] 
     <button
       aria-label="Light theme"
       aria-pressed="false"
-      class="relative mx-0.5 flex size-7 items-center justify-center rounded-full"
-      tabindex="0"
+      class="relative mx-0.5 flex size-7 items-center justify-center rounded-full transition-transform duration-400 ease-spring-press hover:scale-115 active:scale-95"
       type="button"
     >
       <svg
@@ -52,8 +49,7 @@ exports[`ThemeSwitcher > Snapshot > should match snapshot with system theme 1`] 
     <button
       aria-label="Dark theme"
       aria-pressed="false"
-      class="relative mx-0.5 flex size-7 items-center justify-center rounded-full"
-      tabindex="0"
+      class="relative mx-0.5 flex size-7 items-center justify-center rounded-full transition-transform duration-400 ease-spring-press hover:scale-115 active:scale-95"
       type="button"
     >
       <svg
@@ -78,6 +74,6 @@ exports[`ThemeSwitcher > Snapshot > should match snapshot with system theme 1`] 
       Theme changed to 
       System theme
     </div>
-  </div>
+  </fieldset>
 </div>
 `;

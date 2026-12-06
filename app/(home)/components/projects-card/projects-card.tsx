@@ -1,12 +1,10 @@
 "use client";
 
-import {
-  ArrowRightIcon,
-  CaretLeftIcon,
-  CaretRightIcon,
-} from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
 import { useState } from "react";
+import { ArrowRightIcon } from "@/components/icons/arrow-right";
+import { CaretLeftIcon } from "@/components/icons/caret-left";
+import { CaretRightIcon } from "@/components/icons/caret-right";
 import { Link } from "@/components/link";
 import type { Project } from "@/lib/content-utils/content-utils";
 import { cn } from "@/lib/utils";

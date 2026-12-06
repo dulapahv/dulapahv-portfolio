@@ -3,7 +3,7 @@
 exports[`CardErrorBoundary > should match snapshot of the fallback 1`] = `
 <div>
   <div
-    class="relative h-full rounded-xl bg-border p-px min-h-48"
+    class="relative rounded-xl bg-border p-px h-full min-h-48"
   >
     <div
       class="relative-mouse pointer-events-none absolute inset-0 rounded-xl bg-linear-to-br from-mirai-red via-mirai-blue to-mirai-yellow mask-[radial-gradient(50%_50%_at_var(--mouse-x,9999px)_var(--mouse-y,9999px),rgba(0,0,0,0.5)_40%,transparent)] transition-opacity duration-500"

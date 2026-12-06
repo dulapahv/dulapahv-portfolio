@@ -1,15 +1,12 @@
 "use client";
 
-import {
-  ArrowUpRightIcon,
-  CameraIcon,
-  PauseIcon,
-  PlayIcon,
-} from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
 import { useState } from "react";
-
 import Zoom from "react-medium-image-zoom";
+import { ArrowUpRightIcon } from "@/components/icons/arrow-up-right";
+import { CameraIcon } from "@/components/icons/camera";
+import { PauseIcon } from "@/components/icons/pause";
+import { PlayIcon } from "@/components/icons/play";
 import { Link } from "@/components/link";
 import { cn } from "@/lib/utils";
 import { Card } from "../card";

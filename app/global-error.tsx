@@ -1,12 +1,12 @@
 "use client";
 
-import { ArrowsClockwiseIcon } from "@phosphor-icons/react/dist/ssr";
 import { Archivo, Geist_Mono, IBM_Plex_Sans } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { useEffect } from "react";
 import { BackgroundDecor } from "@/components/background-decor";
 import { ErrorDetails } from "@/components/error-details";
 import { Footer } from "@/components/footer";
+import { ArrowsClockwiseIcon } from "@/components/icons/arrows-clockwise";
 import { Link } from "@/components/link";
 import { TopBar } from "@/components/top-bar/top-bar";
 import { CONTACT_EMAIL } from "@/lib/constants";

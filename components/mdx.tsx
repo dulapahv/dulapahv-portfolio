@@ -1,8 +1,8 @@
 import { MDXContent } from "@content-collections/mdx/react";
-import { LinkIcon } from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
 import type { HTMLProps } from "react";
 import Zoom from "react-medium-image-zoom";
+import { LinkIcon } from "@/components/icons/link";
 
 import { cn } from "@/lib/utils";
 

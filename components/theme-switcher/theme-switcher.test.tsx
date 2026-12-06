@@ -1,6 +1,5 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import { useTheme } from "next-themes";
-import type { ComponentProps } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { useMediaQuery } from "@/hooks/use-media-query/use-media-query";
@@ -23,17 +22,6 @@ vi.mock("next-themes", () => ({
 
 vi.mock("@/hooks/use-media-query/use-media-query", () => ({
   useMediaQuery: vi.fn(),
-}));
-
-vi.mock("motion/react", () => ({
-  motion: {
-    div: ({ children, ...props }: ComponentProps<"div">) => (
-      <div {...props}>{children}</div>
-    ),
-    button: ({ children, ...props }: ComponentProps<"button">) => (
-      <button {...props}>{children}</button>
-    ),
-  },
 }));
 
 describe("ThemeSwitcher", () => {
@@ -231,11 +219,13 @@ describe("ThemeSwitcher", () => {
         return false;
       });
 
-      const { container } = render(<ThemeSwitcher />);
+      render(<ThemeSwitcher />);
 
       await waitFor(() => {
-        const group = container.querySelector('[role="group"]');
-        expect(group?.className).toContain("inline-flex");
+        const group = screen.getByRole("group", {
+          name: THEME_SELECTION_REGEX,
+        });
+        expect(group.className).toContain("inline-flex");
       });
     });
   });

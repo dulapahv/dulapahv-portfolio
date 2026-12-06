@@ -34,7 +34,6 @@ const nextConfig: NextConfig = {
     // weightDistribution only moves the split between the two shared CSS files.
     // Rule order stays the same and every page downloads ~0.5 KB less.
     cssChunking: { type: "graph", weightDistribution: 0 },
-    optimizePackageImports: ["@phosphor-icons/react", "motion"],
     turbopackRustReactCompiler: true,
     turbopackServerSideNestedAsyncChunking: true,
     turbopackCjsTreeShaking: true,

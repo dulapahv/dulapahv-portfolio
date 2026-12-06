@@ -1,10 +1,11 @@
-import { CaretRightIcon, DotsThreeIcon } from "@phosphor-icons/react/dist/ssr";
 import type {
   ComponentProps,
   ComponentPropsWithoutRef,
   ReactNode,
 } from "react";
 import { Fragment } from "react";
+import { CaretRightIcon } from "@/components/icons/caret-right";
+import { DotsThreeIcon } from "@/components/icons/dots-three";
 
 import { Link } from "@/components/link";
 import { cn } from "@/lib/utils";

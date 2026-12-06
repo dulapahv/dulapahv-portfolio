@@ -82,11 +82,37 @@ exports[`TableOfContents > Snapshot > should match snapshot - desktop view 1`] =
         </li>
         <span
           aria-hidden="true"
-          class="pointer-events-none absolute top-0 left-0 w-0.5 bg-mirai-red"
-          style="height: 0px; transform: none;"
+          class="pointer-events-none absolute top-0 left-0 w-0.5 bg-mirai-red transition-[transform,height] duration-450 ease-spring-toc-indicator"
+          style="transform: translateY(0px); height: 0px;"
         />
       </ul>
     </fieldset>
+    <div
+      class="mt-2 px-3 transition-[display,opacity,translate] transition-discrete duration-200 ease-[ease-out] starting:translate-y-2.5 starting:opacity-0"
+      style="display: none; opacity: 0; translate: 0px 10px;"
+    >
+      <button
+        aria-label="Scroll to top of page"
+        class="flex w-full cursor-pointer items-center gap-x-1.5 rounded-md text-sm text-foreground-muted hover:text-foreground"
+        type="button"
+      >
+        <span>
+          Scroll to top
+        </span>
+        <svg
+          class="size-4.5"
+          fill="currentColor"
+          height="1em"
+          viewBox="0 0 256 256"
+          width="1em"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm37.66-101.66a8,8,0,0,1-11.32,11.32L136,107.31V168a8,8,0,0,1-16,0V107.31l-18.34,18.35a8,8,0,0,1-11.32-11.32l32-32a8,8,0,0,1,11.32,0Z"
+          />
+        </svg>
+      </button>
+    </div>
   </nav>
 </div>
 `;
@@ -109,6 +135,7 @@ exports[`TableOfContents > Snapshot > should match snapshot - mobile view 1`] = 
       </span>
       <div
         aria-hidden="true"
+        class="transition-transform duration-200 ease-[ease-out]"
       >
         <svg
           class="size-4"
@@ -135,6 +162,76 @@ exports[`TableOfContents > Snapshot > should match snapshot - mobile view 1`] = 
       3
        sections. Use arrow keys to navigate when expanded.
     </span>
+    <div
+      class="grid transition-[grid-template-rows,opacity,visibility] duration-200 ease-[ease-in-out]"
+      id="toc-content"
+      inert=""
+      style="grid-template-rows: 0fr; opacity: 0; visibility: hidden;"
+    >
+      <div
+        class="min-h-0 overflow-hidden"
+      >
+        <fieldset
+          aria-label="Page sections - use arrow keys to navigate"
+          class="p-2"
+        >
+          <ul
+            class="my-0! list-none pl-0"
+          >
+            <li
+              class="my-0!"
+            >
+              <a
+                aria-current="location"
+                aria-describedby="current-section-mobile-0"
+                class="block rounded-md px-3 py-1.5 text-sm text-foreground-muted hover:text-foreground"
+                href="#heading-1"
+              >
+                <span
+                  class="line-clamp-2"
+                >
+                  Heading 1
+                </span>
+                <span
+                  class="sr-only"
+                  id="current-section-mobile-0"
+                >
+                  (current section)
+                </span>
+              </a>
+            </li>
+            <li
+              class="my-0!"
+            >
+              <a
+                class="block rounded-md px-3 py-1.5 text-sm text-foreground-muted hover:text-foreground pl-7"
+                href="#heading-2"
+              >
+                <span
+                  class="line-clamp-2"
+                >
+                  Heading 2
+                </span>
+              </a>
+            </li>
+            <li
+              class="my-0!"
+            >
+              <a
+                class="block rounded-md px-3 py-1.5 text-sm text-foreground-muted hover:text-foreground"
+                href="#heading-3"
+              >
+                <span
+                  class="line-clamp-2"
+                >
+                  Heading 3
+                </span>
+              </a>
+            </li>
+          </ul>
+        </fieldset>
+      </div>
+    </div>
   </nav>
 </div>
 `;

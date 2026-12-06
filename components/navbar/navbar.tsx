@@ -1,15 +1,12 @@
 "use client";
 
-import {
-  BookOpenTextIcon,
-  HouseIcon,
-  ShapesIcon,
-  UserIcon,
-} from "@phosphor-icons/react/dist/ssr";
-import * as m from "motion/react-m";
 import { usePathname } from "next/navigation";
 import type { KeyboardEvent } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { BookOpenTextIcon } from "@/components/icons/book-open-text";
+import { HouseIcon } from "@/components/icons/house";
+import { ShapesIcon } from "@/components/icons/shapes";
+import { UserIcon } from "@/components/icons/user";
 
 import { Link } from "@/components/link";
 import { cn } from "@/lib/utils";
@@ -119,51 +116,22 @@ export function Navbar() {
     links[newIndex]?.focus();
   };
 
-  const containerVariants = {
-    hidden: { y: 100, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        type: "spring" as const,
-        stiffness: 100,
-        damping: 15,
-        staggerChildren: 0.1,
-        delayChildren: 0.2,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        type: "spring" as const,
-        stiffness: 200,
-        damping: 20,
-      },
-    },
-  };
-
   return (
-    <m.nav
-      animate="visible"
+    <nav
       aria-label="Main navigation"
-      className="fixed right-1/2 bottom-4 z-50 flex translate-x-1/2 items-center gap-x-6 rounded-full border border-border bg-background-elevated/80 px-3 py-2 font-archivo text-foreground-subtle shadow-lg backdrop-blur-xl *:translate-y-0.5 sm:px-4"
+      className="fixed right-1/2 bottom-4 z-50 flex translate-x-1/2 animate-navbar-enter items-center gap-x-6 rounded-full border border-border bg-background-elevated/80 px-3 py-2 font-archivo text-foreground-subtle shadow-lg backdrop-blur-xl *:translate-y-0.5 sm:px-4"
       data-destructible
-      initial="hidden"
-      onKeyDown={handleKeyDown}
       ref={navRef}
-      role="navigation"
-      variants={containerVariants}
     >
-      {navbarItems.map((item) => {
+      {navbarItems.map((item, index) => {
         const active = isActive(item.link);
 
         return (
-          <m.div className="relative" key={item.link} variants={itemVariants}>
+          <div
+            className="relative animate-navbar-item-enter"
+            key={item.link}
+            style={{ animationDelay: `${200 + index * 100}ms` }}
+          >
             <Link
               aria-current={active ? "page" : undefined}
               aria-label={`${item.name}${active ? ", current page" : ""}`}
@@ -172,6 +140,7 @@ export function Navbar() {
                 active ? "text-mirai-red" : "hover:text-foreground-muted"
               )}
               href={item.link}
+              onKeyDown={handleKeyDown}
               ref={(el) => {
                 if (el) {
                   linkRefs.current.set(item.link, el);
@@ -185,23 +154,24 @@ export function Navbar() {
 
               {active ? <span className="sr-only">(current page)</span> : null}
             </Link>
-          </m.div>
+          </div>
         );
       })}
 
       {indicator ? (
-        <m.div
-          animate={{ left: indicator.left, width: indicator.width }}
-          className="pointer-events-none absolute h-0.5 rounded-full bg-mirai-red"
-          initial={false}
-          style={{ top: indicator.top }}
-          transition={{ type: "spring", duration: 0.5 }}
+        <div
+          className="pointer-events-none absolute h-0.5 rounded-full bg-mirai-red transition-[left,width] duration-500 ease-spring-indicator"
+          style={{
+            top: indicator.top,
+            left: indicator.left,
+            width: indicator.width,
+          }}
         />
       ) : null}
 
       <div aria-live="polite" className="sr-only">
         Use arrow keys to navigate between menu items
       </div>
-    </m.nav>
+    </nav>
   );
 }

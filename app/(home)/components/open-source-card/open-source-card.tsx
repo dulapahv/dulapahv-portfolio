@@ -1,16 +1,14 @@
-import type { Icon } from "@phosphor-icons/react/dist/lib/types";
-import {
-  CheckCircleIcon,
-  CircleIcon,
-  GitMergeIcon,
-  GitPullRequestIcon,
-  PencilSimpleIcon,
-  XIcon,
-} from "@phosphor-icons/react/dist/ssr";
 import {
   getContributionStats,
   getContributions,
 } from "@/app/actions/gh-oss-contributions";
+import { CheckCircleIcon } from "@/components/icons/check-circle";
+import { CircleIcon } from "@/components/icons/circle";
+import { GitMergeIcon } from "@/components/icons/git-merge";
+import { GitPullRequestIcon } from "@/components/icons/git-pull-request";
+import type { Icon } from "@/components/icons/icon";
+import { PencilSimpleIcon } from "@/components/icons/pencil-simple";
+import { XIcon } from "@/components/icons/x";
 import { Link } from "@/components/link";
 import { GITHUB_URL } from "@/lib/constants";
 import type { ContributionStatus } from "@/lib/contributions/contributions";

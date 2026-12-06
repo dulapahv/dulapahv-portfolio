@@ -308,6 +308,7 @@ exports[`Content Detail Page > should render blog post and match snapshot 1`] = 
           </span>
           <div
             aria-hidden="true"
+            class="transition-transform duration-200 ease-[ease-out]"
           >
             <svg
               class="size-4"
@@ -334,6 +335,244 @@ exports[`Content Detail Page > should render blog post and match snapshot 1`] = 
           15
            sections. Use arrow keys to navigate when expanded.
         </span>
+        <div
+          class="grid transition-[grid-template-rows,opacity,visibility] duration-200 ease-[ease-in-out]"
+          id="toc-content"
+          inert=""
+          style="grid-template-rows: 0fr; opacity: 0; visibility: hidden;"
+        >
+          <div
+            class="min-h-0 overflow-hidden"
+          >
+            <fieldset
+              aria-label="Page sections - use arrow keys to navigate"
+              class="p-2"
+            >
+              <ul
+                class="my-0! list-none pl-0"
+              >
+                <li
+                  class="my-0!"
+                >
+                  <a
+                    aria-current="location"
+                    aria-describedby="current-section-mobile-0"
+                    class="block rounded-md px-3 py-1.5 text-sm text-foreground-muted hover:text-foreground"
+                    href="#introduction"
+                  >
+                    <span
+                      class="line-clamp-2"
+                    >
+                      Introduction
+                    </span>
+                    <span
+                      class="sr-only"
+                      id="current-section-mobile-0"
+                    >
+                      (current section)
+                    </span>
+                  </a>
+                </li>
+                <li
+                  class="my-0!"
+                >
+                  <a
+                    class="block rounded-md px-3 py-1.5 text-sm text-foreground-muted hover:text-foreground"
+                    href="#the-problem-with-traditional-captcha"
+                  >
+                    <span
+                      class="line-clamp-2"
+                    >
+                      The Problem with Traditional CAPTCHA
+                    </span>
+                  </a>
+                </li>
+                <li
+                  class="my-0!"
+                >
+                  <a
+                    class="block rounded-md px-3 py-1.5 text-sm text-foreground-muted hover:text-foreground"
+                    href="#vercel-botid"
+                  >
+                    <span
+                      class="line-clamp-2"
+                    >
+                      Vercel BotID
+                    </span>
+                  </a>
+                </li>
+                <li
+                  class="my-0!"
+                >
+                  <a
+                    class="block rounded-md px-3 py-1.5 text-sm text-foreground-muted hover:text-foreground pl-7"
+                    href="#how-it-works"
+                  >
+                    <span
+                      class="line-clamp-2"
+                    >
+                      How It Works
+                    </span>
+                  </a>
+                </li>
+                <li
+                  class="my-0!"
+                >
+                  <a
+                    class="block rounded-md px-3 py-1.5 text-sm text-foreground-muted hover:text-foreground"
+                    href="#getting-started-with-botid"
+                  >
+                    <span
+                      class="line-clamp-2"
+                    >
+                      Getting Started with BotID
+                    </span>
+                  </a>
+                </li>
+                <li
+                  class="my-0!"
+                >
+                  <a
+                    class="block rounded-md px-3 py-1.5 text-sm text-foreground-muted hover:text-foreground pl-7"
+                    href="#step-1-installation"
+                  >
+                    <span
+                      class="line-clamp-2"
+                    >
+                      Step 1: Installation
+                    </span>
+                  </a>
+                </li>
+                <li
+                  class="my-0!"
+                >
+                  <a
+                    class="block rounded-md px-3 py-1.5 text-sm text-foreground-muted hover:text-foreground pl-7"
+                    href="#step-2-configure-nextjs"
+                  >
+                    <span
+                      class="line-clamp-2"
+                    >
+                      Step 2: Configure Next.js
+                    </span>
+                  </a>
+                </li>
+                <li
+                  class="my-0!"
+                >
+                  <a
+                    class="block rounded-md px-3 py-1.5 text-sm text-foreground-muted hover:text-foreground pl-7"
+                    href="#step-3-add-client-protection"
+                  >
+                    <span
+                      class="line-clamp-2"
+                    >
+                      Step 3: Add Client Protection
+                    </span>
+                  </a>
+                </li>
+                <li
+                  class="my-0!"
+                >
+                  <a
+                    class="block rounded-md px-3 py-1.5 text-sm text-foreground-muted hover:text-foreground pl-7"
+                    href="#step-4-verify-on-the-server"
+                  >
+                    <span
+                      class="line-clamp-2"
+                    >
+                      Step 4: Verify on the Server
+                    </span>
+                  </a>
+                </li>
+                <li
+                  class="my-0!"
+                >
+                  <a
+                    class="block rounded-md px-3 py-1.5 text-sm text-foreground-muted hover:text-foreground"
+                    href="#server-actions-support"
+                  >
+                    <span
+                      class="line-clamp-2"
+                    >
+                      Server Actions Support
+                    </span>
+                  </a>
+                </li>
+                <li
+                  class="my-0!"
+                >
+                  <a
+                    class="block rounded-md px-3 py-1.5 text-sm text-foreground-muted hover:text-foreground"
+                    href="#handling-verified-bots"
+                  >
+                    <span
+                      class="line-clamp-2"
+                    >
+                      Handling Verified Bots
+                    </span>
+                  </a>
+                </li>
+                <li
+                  class="my-0!"
+                >
+                  <a
+                    class="block rounded-md px-3 py-1.5 text-sm text-foreground-muted hover:text-foreground"
+                    href="#development-mode"
+                  >
+                    <span
+                      class="line-clamp-2"
+                    >
+                      Development Mode
+                    </span>
+                  </a>
+                </li>
+                <li
+                  class="my-0!"
+                >
+                  <a
+                    class="block rounded-md px-3 py-1.5 text-sm text-foreground-muted hover:text-foreground"
+                    href="#pricing"
+                  >
+                    <span
+                      class="line-clamp-2"
+                    >
+                      Pricing
+                    </span>
+                  </a>
+                </li>
+                <li
+                  class="my-0!"
+                >
+                  <a
+                    class="block rounded-md px-3 py-1.5 text-sm text-foreground-muted hover:text-foreground"
+                    href="#real-world-use-cases"
+                  >
+                    <span
+                      class="line-clamp-2"
+                    >
+                      Real-World Use Cases
+                    </span>
+                  </a>
+                </li>
+                <li
+                  class="my-0!"
+                >
+                  <a
+                    class="block rounded-md px-3 py-1.5 text-sm text-foreground-muted hover:text-foreground"
+                    href="#conclusion"
+                  >
+                    <span
+                      class="line-clamp-2"
+                    >
+                      Conclusion
+                    </span>
+                  </a>
+                </li>
+              </ul>
+            </fieldset>
+          </div>
+        </div>
       </nav>
       <figure
         aria-labelledby="cover-image-caption"
@@ -4502,6 +4741,7 @@ exports[`Content Detail Page > should render project page and match snapshot 1`]
           </span>
           <div
             aria-hidden="true"
+            class="transition-transform duration-200 ease-[ease-out]"
           >
             <svg
               class="size-4"
@@ -4528,6 +4768,118 @@ exports[`Content Detail Page > should render project page and match snapshot 1`]
           6
            sections. Use arrow keys to navigate when expanded.
         </span>
+        <div
+          class="grid transition-[grid-template-rows,opacity,visibility] duration-200 ease-[ease-in-out]"
+          id="toc-content"
+          inert=""
+          style="grid-template-rows: 0fr; opacity: 0; visibility: hidden;"
+        >
+          <div
+            class="min-h-0 overflow-hidden"
+          >
+            <fieldset
+              aria-label="Page sections - use arrow keys to navigate"
+              class="p-2"
+            >
+              <ul
+                class="my-0! list-none pl-0"
+              >
+                <li
+                  class="my-0!"
+                >
+                  <a
+                    aria-current="location"
+                    aria-describedby="current-section-mobile-0"
+                    class="block rounded-md px-3 py-1.5 text-sm text-foreground-muted hover:text-foreground"
+                    href="#the-problem"
+                  >
+                    <span
+                      class="line-clamp-2"
+                    >
+                      The Problem
+                    </span>
+                    <span
+                      class="sr-only"
+                      id="current-section-mobile-0"
+                    >
+                      (current section)
+                    </span>
+                  </a>
+                </li>
+                <li
+                  class="my-0!"
+                >
+                  <a
+                    class="block rounded-md px-3 py-1.5 text-sm text-foreground-muted hover:text-foreground"
+                    href="#the-solution"
+                  >
+                    <span
+                      class="line-clamp-2"
+                    >
+                      The Solution
+                    </span>
+                  </a>
+                </li>
+                <li
+                  class="my-0!"
+                >
+                  <a
+                    class="block rounded-md px-3 py-1.5 text-sm text-foreground-muted hover:text-foreground"
+                    href="#key-features"
+                  >
+                    <span
+                      class="line-clamp-2"
+                    >
+                      Key Features
+                    </span>
+                  </a>
+                </li>
+                <li
+                  class="my-0!"
+                >
+                  <a
+                    class="block rounded-md px-3 py-1.5 text-sm text-foreground-muted hover:text-foreground"
+                    href="#technical-highlights"
+                  >
+                    <span
+                      class="line-clamp-2"
+                    >
+                      Technical Highlights
+                    </span>
+                  </a>
+                </li>
+                <li
+                  class="my-0!"
+                >
+                  <a
+                    class="block rounded-md px-3 py-1.5 text-sm text-foreground-muted hover:text-foreground"
+                    href="#impact"
+                  >
+                    <span
+                      class="line-clamp-2"
+                    >
+                      Impact
+                    </span>
+                  </a>
+                </li>
+                <li
+                  class="my-0!"
+                >
+                  <a
+                    class="block rounded-md px-3 py-1.5 text-sm text-foreground-muted hover:text-foreground"
+                    href="#open-source"
+                  >
+                    <span
+                      class="line-clamp-2"
+                    >
+                      Open Source
+                    </span>
+                  </a>
+                </li>
+              </ul>
+            </fieldset>
+          </div>
+        </div>
       </nav>
       <figure
         aria-labelledby="cover-image-caption"

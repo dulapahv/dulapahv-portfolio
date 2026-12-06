@@ -88,6 +88,7 @@ exports[`Security Page > should match snapshot 1`] = `
           </span>
           <div
             aria-hidden="true"
+            class="transition-transform duration-200 ease-[ease-out]"
           >
             <svg
               class="size-4"
@@ -114,6 +115,90 @@ exports[`Security Page > should match snapshot 1`] = `
           4
            sections. Use arrow keys to navigate when expanded.
         </span>
+        <div
+          class="grid transition-[grid-template-rows,opacity,visibility] duration-200 ease-[ease-in-out]"
+          id="toc-content"
+          inert=""
+          style="grid-template-rows: 0fr; opacity: 0; visibility: hidden;"
+        >
+          <div
+            class="min-h-0 overflow-hidden"
+          >
+            <fieldset
+              aria-label="Page sections - use arrow keys to navigate"
+              class="p-2"
+            >
+              <ul
+                class="my-0! list-none pl-0"
+              >
+                <li
+                  class="my-0!"
+                >
+                  <a
+                    aria-current="location"
+                    aria-describedby="current-section-mobile-0"
+                    class="block rounded-md px-3 py-1.5 text-sm text-foreground-muted hover:text-foreground"
+                    href="#reporting-an-issue"
+                  >
+                    <span
+                      class="line-clamp-2"
+                    >
+                      Reporting an issue
+                    </span>
+                    <span
+                      class="sr-only"
+                      id="current-section-mobile-0"
+                    >
+                      (current section)
+                    </span>
+                  </a>
+                </li>
+                <li
+                  class="my-0!"
+                >
+                  <a
+                    class="block rounded-md px-3 py-1.5 text-sm text-foreground-muted hover:text-foreground"
+                    href="#scope"
+                  >
+                    <span
+                      class="line-clamp-2"
+                    >
+                      Scope
+                    </span>
+                  </a>
+                </li>
+                <li
+                  class="my-0!"
+                >
+                  <a
+                    class="block rounded-md px-3 py-1.5 text-sm text-foreground-muted hover:text-foreground"
+                    href="#ground-rules"
+                  >
+                    <span
+                      class="line-clamp-2"
+                    >
+                      Ground rules
+                    </span>
+                  </a>
+                </li>
+                <li
+                  class="my-0!"
+                >
+                  <a
+                    class="block rounded-md px-3 py-1.5 text-sm text-foreground-muted hover:text-foreground"
+                    href="#what-to-expect"
+                  >
+                    <span
+                      class="line-clamp-2"
+                    >
+                      What to expect
+                    </span>
+                  </a>
+                </li>
+              </ul>
+            </fieldset>
+          </div>
+        </div>
       </nav>
       <article
         aria-label="Article content"

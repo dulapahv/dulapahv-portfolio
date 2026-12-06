@@ -128,7 +128,6 @@ describe("Navbar", () => {
       vi.mocked(usePathname).mockReturnValue("/");
       render(<Navbar />);
 
-      const nav = screen.getByRole("navigation");
       const links = screen.getAllByRole("link");
 
       // Focus first link
@@ -136,7 +135,7 @@ describe("Navbar", () => {
       expect(document.activeElement).toBe(links[0]);
 
       // Press ArrowRight
-      nav.dispatchEvent(
+      document.activeElement?.dispatchEvent(
         new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true })
       );
       expect(document.activeElement).toBe(links[1]);
@@ -146,7 +145,6 @@ describe("Navbar", () => {
       vi.mocked(usePathname).mockReturnValue("/");
       render(<Navbar />);
 
-      const nav = screen.getByRole("navigation");
       const links = screen.getAllByRole("link");
 
       // Focus second link
@@ -154,7 +152,7 @@ describe("Navbar", () => {
       expect(document.activeElement).toBe(links[1]);
 
       // Press ArrowLeft
-      nav.dispatchEvent(
+      document.activeElement?.dispatchEvent(
         new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true })
       );
       expect(document.activeElement).toBe(links[0]);
@@ -164,14 +162,13 @@ describe("Navbar", () => {
       vi.mocked(usePathname).mockReturnValue("/");
       render(<Navbar />);
 
-      const nav = screen.getByRole("navigation");
       const links = screen.getAllByRole("link");
 
       // Focus first link
       links[0].focus();
 
       // Press ArrowLeft (should wrap to last)
-      nav.dispatchEvent(
+      document.activeElement?.dispatchEvent(
         new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true })
       );
       expect(document.activeElement).toBe(links.at(-1));
@@ -181,14 +178,13 @@ describe("Navbar", () => {
       vi.mocked(usePathname).mockReturnValue("/");
       render(<Navbar />);
 
-      const nav = screen.getByRole("navigation");
       const links = screen.getAllByRole("link");
 
       // Focus last link
       links.at(-1)?.focus();
 
       // Press ArrowRight (should wrap to first)
-      nav.dispatchEvent(
+      document.activeElement?.dispatchEvent(
         new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true })
       );
       expect(document.activeElement).toBe(links[0]);
@@ -198,14 +194,13 @@ describe("Navbar", () => {
       vi.mocked(usePathname).mockReturnValue("/");
       render(<Navbar />);
 
-      const nav = screen.getByRole("navigation");
       const links = screen.getAllByRole("link");
 
       // Focus last link
       links.at(-1)?.focus();
 
       // Press Home
-      nav.dispatchEvent(
+      document.activeElement?.dispatchEvent(
         new KeyboardEvent("keydown", { key: "Home", bubbles: true })
       );
       expect(document.activeElement).toBe(links[0]);
@@ -215,14 +210,13 @@ describe("Navbar", () => {
       vi.mocked(usePathname).mockReturnValue("/");
       render(<Navbar />);
 
-      const nav = screen.getByRole("navigation");
       const links = screen.getAllByRole("link");
 
       // Focus first link
       links[0].focus();
 
       // Press End
-      nav.dispatchEvent(
+      document.activeElement?.dispatchEvent(
         new KeyboardEvent("keydown", { key: "End", bubbles: true })
       );
       expect(document.activeElement).toBe(links.at(-1));
@@ -232,11 +226,10 @@ describe("Navbar", () => {
       vi.mocked(usePathname).mockReturnValue("/");
       render(<Navbar />);
 
-      const nav = screen.getByRole("navigation");
       const links = screen.getAllByRole("link");
 
       links[0].focus();
-      nav.dispatchEvent(
+      document.activeElement?.dispatchEvent(
         new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true })
       );
       expect(document.activeElement).toBe(links[1]);
@@ -246,11 +239,10 @@ describe("Navbar", () => {
       vi.mocked(usePathname).mockReturnValue("/");
       render(<Navbar />);
 
-      const nav = screen.getByRole("navigation");
       const links = screen.getAllByRole("link");
 
       links[1].focus();
-      nav.dispatchEvent(
+      document.activeElement?.dispatchEvent(
         new KeyboardEvent("keydown", { key: "ArrowUp", bubbles: true })
       );
       expect(document.activeElement).toBe(links[0]);

@@ -1,13 +1,11 @@
 "use client";
 
-import {
-  ArrowCounterClockwiseIcon,
-  FireIcon,
-  ShuffleIcon,
-  SparkleIcon,
-} from "@phosphor-icons/react/dist/ssr";
 import { useCallback, useState } from "react";
 import { createPortal } from "react-dom";
+import { ArrowCounterClockwiseIcon } from "@/components/icons/arrow-counter-clockwise";
+import { FireIcon } from "@/components/icons/fire";
+import { ShuffleIcon } from "@/components/icons/shuffle";
+import { SparkleIcon } from "@/components/icons/sparkle";
 
 import { Card } from "../card";
 import { CardHeader } from "../card-header";
@@ -79,7 +77,7 @@ export function StressReliefCard() {
 
   return (
     <>
-      <Card className="flex flex-col p-5" containerClassName="h-fit">
+      <Card className="p-5" height="fit">
         <CardHeader title="Stress Relief" />
         <p className="text-sm text-foreground-muted">
           {isActive

@@ -8,6 +8,8 @@ interface CardProps {
   children?: ReactNode;
   className?: string;
   containerClassName?: string;
+  /** `fit` sizes the card to its content instead of filling the grid cell. */
+  height?: "full" | "fit";
   id?: string;
   ref?: Ref<HTMLDivElement>;
 }
@@ -16,6 +18,7 @@ export function Card({
   children,
   className = "",
   containerClassName = "",
+  height = "full",
   as = "div",
   id,
   ref,
@@ -25,7 +28,8 @@ export function Card({
   return (
     <Component
       className={cn(
-        "relative h-full rounded-xl bg-border p-px",
+        "relative rounded-xl bg-border p-px",
+        height === "fit" ? "h-fit" : "h-full",
         containerClassName
       )}
       id={id}

@@ -6,7 +6,5 @@ interface CardSkeletonProps {
 }
 
 export function CardSkeleton({ minHeight = "min-h-48" }: CardSkeletonProps) {
-  return (
-    <Card className="relative overflow-hidden" containerClassName={minHeight} />
-  );
+  return <Card className="overflow-hidden" containerClassName={minHeight} />;
 }

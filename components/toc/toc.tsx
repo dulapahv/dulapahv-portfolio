@@ -1,8 +1,6 @@
 "use client";
 
-import { CaretDownIcon } from "@phosphor-icons/react/dist/ssr";
-import { AnimatePresence } from "motion/react";
-import * as m from "motion/react-m";
+import { CaretDownIcon } from "@/components/icons/caret-down";
 import { Link } from "@/components/link";
 import { useMediaQuery } from "@/hooks/use-media-query/use-media-query";
 import type { TocItem } from "@/lib/content-utils/content-utils";
@@ -62,73 +60,74 @@ export function TableOfContents({ tocItems }: TableOfContentsProps) {
         type="button"
       >
         <span>On this page</span>
-        <m.div
-          animate={{ rotate: isCollapsed ? 0 : 180 }}
+        <div
           aria-hidden="true"
-          transition={{ duration: 0.2 }}
+          className={cn(
+            "transition-transform duration-200 ease-[ease-out]",
+            !isCollapsed && "rotate-180"
+          )}
         >
           <CaretDownIcon className="size-4" />
-        </m.div>
+        </div>
       </button>
       <span className="sr-only" id="toc-description">
         Toggle to {isCollapsed ? "show" : "hide"} table of contents with{" "}
         {tocItems.length} sections. Use arrow keys to navigate when expanded.
       </span>
 
-      <AnimatePresence initial={false}>
-        {isCollapsed ? null : (
-          <m.div
-            animate={{ height: "auto", opacity: 1 }}
+      <div
+        className="grid transition-[grid-template-rows,opacity,visibility] duration-200 ease-[ease-in-out]"
+        id="toc-content"
+        inert={isCollapsed}
+        style={
+          isCollapsed
+            ? { gridTemplateRows: "0fr", opacity: 0, visibility: "hidden" }
+            : { gridTemplateRows: "1fr" }
+        }
+      >
+        <div className="min-h-0 overflow-hidden">
+          <fieldset
             aria-label="Page sections - use arrow keys to navigate"
-            className="overflow-hidden"
-            exit={{ height: 0, opacity: 0 }}
-            id="toc-content"
-            initial={{ height: 0, opacity: 0 }}
-            role="group"
-            transition={{ duration: 0.2, ease: "easeInOut" }}
+            className="p-2"
           >
-            <div className="p-2">
-              <ul className="my-0! list-none pl-0">
-                {tocItems.map((item, index) => (
-                  <li className="my-0!" key={item.id}>
-                    <Link
-                      aria-current={
-                        activeId === item.id ? "location" : undefined
-                      }
-                      aria-describedby={
-                        activeId === item.id
-                          ? `current-section-mobile-${index}`
-                          : undefined
-                      }
-                      className={cn(
-                        "block rounded-md px-3 py-1.5 text-sm text-foreground-muted",
-                        "hover:text-foreground",
-                        item.level === 3 ? "pl-7" : ""
-                      )}
-                      href={`#${item.id}`}
-                      onClick={(e) => handleClick(e, item.id)}
-                      onKeyDown={(e) => handleKeyDown(e, item.id, index)}
-                      ref={(el) => {
-                        linksRef.current[index] = el;
-                      }}
-                    >
-                      <span className="line-clamp-2">{item.text}</span>
-                      {activeId === item.id ? (
-                        <span
-                          className="sr-only"
-                          id={`current-section-mobile-${index}`}
-                        >
-                          (current section)
-                        </span>
-                      ) : null}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </m.div>
-        )}
-      </AnimatePresence>
+            <ul className="my-0! list-none pl-0">
+              {tocItems.map((item, index) => (
+                <li className="my-0!" key={item.id}>
+                  <Link
+                    aria-current={activeId === item.id ? "location" : undefined}
+                    aria-describedby={
+                      activeId === item.id
+                        ? `current-section-mobile-${index}`
+                        : undefined
+                    }
+                    className={cn(
+                      "block rounded-md px-3 py-1.5 text-sm text-foreground-muted",
+                      "hover:text-foreground",
+                      item.level === 3 ? "pl-7" : ""
+                    )}
+                    href={`#${item.id}`}
+                    onClick={(e) => handleClick(e, item.id)}
+                    onKeyDown={(e) => handleKeyDown(e, item.id, index)}
+                    ref={(el) => {
+                      linksRef.current[index] = el;
+                    }}
+                  >
+                    <span className="line-clamp-2">{item.text}</span>
+                    {activeId === item.id ? (
+                      <span
+                        className="sr-only"
+                        id={`current-section-mobile-${index}`}
+                      >
+                        (current section)
+                      </span>
+                    ) : null}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </fieldset>
+        </div>
+      </div>
     </nav>
   );
 }

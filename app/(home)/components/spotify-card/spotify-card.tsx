@@ -1,13 +1,11 @@
-import {
-  MicrophoneStageIcon,
-  MusicNotesIcon,
-} from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
 import {
   getCurrentlyPlaying,
   getTopArtists,
   getTopTracks,
 } from "@/app/actions/spotify";
+import { MicrophoneStageIcon } from "@/components/icons/microphone-stage";
+import { MusicNotesIcon } from "@/components/icons/music-notes";
 import { Link } from "@/components/link";
 import { SPOTIFY_URL } from "@/lib/constants";
 import { pickSpotifyImage } from "@/lib/spotify-image";
@@ -44,7 +42,7 @@ export async function SpotifyCard() {
   }));
 
   return (
-    <Card className="flex h-full flex-col p-5">
+    <Card className="p-5">
       <CardHeader
         action={
           <CardHeaderIconLink

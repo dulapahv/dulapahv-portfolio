@@ -1,9 +1,10 @@
 "use client";
 
-import { MonitorIcon, MoonIcon, SunIcon } from "@phosphor-icons/react/dist/ssr";
-import * as m from "motion/react-m";
 import { useTheme } from "next-themes";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { MonitorIcon } from "@/components/icons/monitor";
+import { MoonIcon } from "@/components/icons/moon";
+import { SunIcon } from "@/components/icons/sun";
 
 const themes = [
   { key: "system", icon: MonitorIcon, label: "System theme" },
@@ -59,27 +60,28 @@ export function ThemeSwitcher() {
   };
 
   return (
-    <m.div
+    <fieldset
       aria-label="Theme selection"
       className="relative inline-flex h-8 items-center rounded-full bg-background-elevated/90 ring-1 ring-border backdrop-blur-xl"
-      role="group"
     >
       {indicator ? (
-        <m.div
-          animate={{ left: indicator.left, width: indicator.width }}
-          className="pointer-events-none absolute rounded-full border border-border-subtle bg-background-muted shadow-sm"
-          initial={false}
-          style={{ top: indicator.top, height: indicator.height }}
-          transition={{ type: "spring", duration: 0.5 }}
+        <div
+          className="pointer-events-none absolute rounded-full border border-border-subtle bg-background-muted shadow-sm transition-[left,width] duration-500 ease-spring-indicator"
+          style={{
+            top: indicator.top,
+            left: indicator.left,
+            width: indicator.width,
+            height: indicator.height,
+          }}
         />
       ) : null}
       {themes.map(({ key, icon: Icon, label }) => {
         const isActive = theme === key;
         return (
-          <m.button
+          <button
             aria-label={`${label}${isActive ? ", currently selected" : ""}`}
             aria-pressed={isActive}
-            className="relative mx-0.5 flex size-7 items-center justify-center rounded-full"
+            className="relative mx-0.5 flex size-7 items-center justify-center rounded-full transition-transform duration-400 ease-spring-press hover:scale-115 active:scale-95"
             key={key}
             onClick={() => handleThemeChange(key)}
             ref={(el) => {
@@ -88,20 +90,18 @@ export function ThemeSwitcher() {
               }
             }}
             type="button"
-            whileHover={{ scale: 1.15 }}
-            whileTap={{ scale: 0.95 }}
           >
             <Icon
               aria-hidden="true"
               className="relative m-auto size-4 text-foreground-subtle"
             />
-          </m.button>
+          </button>
         );
       })}
 
       <div aria-atomic="true" aria-live="polite" className="sr-only">
         Theme changed to {themes.find((t) => t.key === theme)?.label}
       </div>
-    </m.div>
+    </fieldset>
   );
 }

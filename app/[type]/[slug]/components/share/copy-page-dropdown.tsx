@@ -1,12 +1,10 @@
 "use client";
 
-import {
-  CaretDownIcon,
-  MarkdownLogoIcon,
-  SparkleIcon,
-} from "@phosphor-icons/react/dist/ssr";
 import type { KeyboardEvent, ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
+import { CaretDownIcon } from "@/components/icons/caret-down";
+import { MarkdownLogoIcon } from "@/components/icons/markdown-logo";
+import { SparkleIcon } from "@/components/icons/sparkle";
 import { ThemeAwareImage } from "@/components/theme-aware-image";
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard/use-copy-to-clipboard";
 import { GITHUB_URL } from "@/lib/constants";

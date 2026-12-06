@@ -1,8 +1,9 @@
 "use client";
 
-import { PauseIcon, PlayIcon } from "@phosphor-icons/react/dist/ssr";
 import dynamic from "next/dynamic";
 import { useState } from "react";
+import { PauseIcon } from "@/components/icons/pause";
+import { PlayIcon } from "@/components/icons/play";
 import {
   EDUCATION_LOCATION,
   TRAVEL_LOCATIONS,

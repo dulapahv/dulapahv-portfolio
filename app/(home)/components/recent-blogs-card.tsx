@@ -1,5 +1,5 @@
-import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
+import { ArrowRightIcon } from "@/components/icons/arrow-right";
 import { Link } from "@/components/link";
 import { allBlogs } from "@/lib/content-utils/content-utils";
 import { formatShortDate, toISODate } from "@/lib/date";

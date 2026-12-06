@@ -1,8 +1,6 @@
-import { ArrowCircleUpIcon } from "@phosphor-icons/react/dist/ssr";
-import { AnimatePresence } from "motion/react";
-import * as m from "motion/react-m";
 import type { KeyboardEvent, MouseEvent, RefObject } from "react";
 import { useLayoutEffect, useRef, useState } from "react";
+import { ArrowCircleUpIcon } from "@/components/icons/arrow-circle-up";
 import { Link } from "@/components/link";
 import type { TocItem } from "@/lib/content-utils/content-utils";
 import { cn } from "@/lib/utils";
@@ -143,41 +141,39 @@ export function DesktopToc({
             );
           })}
           {indicator.visible ? (
-            <m.span
-              animate={{ y: indicator.y, height: indicator.height }}
+            <span
               aria-hidden="true"
-              className="pointer-events-none absolute top-0 left-0 w-0.5 bg-mirai-red"
-              initial={false}
-              transition={{ type: "spring", stiffness: 400, damping: 35 }}
+              className="pointer-events-none absolute top-0 left-0 w-0.5 bg-mirai-red transition-[transform,height] duration-450 ease-spring-toc-indicator"
+              style={{
+                transform: `translateY(${indicator.y}px)`,
+                height: indicator.height,
+              }}
             />
           ) : null}
         </ul>
       </fieldset>
 
-      <AnimatePresence>
-        {showScrollTop ? (
-          <m.div
-            animate={{ opacity: 1, y: 0 }}
-            className="mt-2 px-3"
-            exit={{ opacity: 0, y: 10 }}
-            initial={{ opacity: 0, y: 10 }}
-            transition={{ duration: 0.2 }}
-          >
-            <button
-              aria-label="Scroll to top of page"
-              className={cn(
-                "flex w-full cursor-pointer items-center gap-x-1.5 rounded-md text-sm text-foreground-muted",
-                "hover:text-foreground"
-              )}
-              onClick={onScrollToTop}
-              type="button"
-            >
-              <span>Scroll to top</span>
-              <ArrowCircleUpIcon className="size-4.5" />
-            </button>
-          </m.div>
-        ) : null}
-      </AnimatePresence>
+      <div
+        className="mt-2 px-3 transition-[display,opacity,translate] transition-discrete duration-200 ease-[ease-out] starting:translate-y-2.5 starting:opacity-0"
+        style={
+          showScrollTop
+            ? undefined
+            : { display: "none", opacity: 0, translate: "0 10px" }
+        }
+      >
+        <button
+          aria-label="Scroll to top of page"
+          className={cn(
+            "flex w-full cursor-pointer items-center gap-x-1.5 rounded-md text-sm text-foreground-muted",
+            "hover:text-foreground"
+          )}
+          onClick={onScrollToTop}
+          type="button"
+        >
+          <span>Scroll to top</span>
+          <ArrowCircleUpIcon className="size-4.5" />
+        </button>
+      </div>
     </nav>
   );
 }

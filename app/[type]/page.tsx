@@ -1,9 +1,10 @@
-import { CaretRightIcon, LinkIcon } from "@phosphor-icons/react/dist/ssr";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 import { Breadcrumb } from "@/components/breadcrumb";
+import { CaretRightIcon } from "@/components/icons/caret-right";
+import { LinkIcon } from "@/components/icons/link";
 import { JsonLd } from "@/components/json-ld";
 import { Link } from "@/components/link";
 import type {

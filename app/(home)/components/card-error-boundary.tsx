@@ -1,8 +1,8 @@
 "use client";
 
-import { ArrowsClockwiseIcon } from "@phosphor-icons/react/dist/ssr";
 import type { ErrorInfo } from "next/error";
 import { catchError } from "next/error";
+import { ArrowsClockwiseIcon } from "@/components/icons/arrows-clockwise";
 import { cn } from "@/lib/utils";
 import { Card } from "./card";
 import { CardHeader } from "./card-header";

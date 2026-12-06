@@ -617,7 +617,7 @@ exports[`Home Page > should match snapshot 1`] = `
       style="grid-area: 👔;"
     >
       <div
-        class="relative h-full rounded-xl bg-border p-px"
+        class="relative rounded-xl bg-border p-px h-full"
       >
         <div
           class="relative-mouse pointer-events-none absolute inset-0 rounded-xl bg-linear-to-br from-mirai-red via-mirai-blue to-mirai-yellow mask-[radial-gradient(50%_50%_at_var(--mouse-x,9999px)_var(--mouse-y,9999px),rgba(0,0,0,0.5)_40%,transparent)] transition-opacity duration-500"
@@ -821,7 +821,7 @@ exports[`Home Page > should match snapshot 1`] = `
             class="relative-mouse pointer-events-none absolute inset-0 rounded-xl bg-linear-to-br from-mirai-red via-mirai-blue to-mirai-yellow mask-[radial-gradient(50%_50%_at_var(--mouse-x,9999px)_var(--mouse-y,9999px),rgba(0,0,0,0.5)_40%,transparent)] transition-opacity duration-500"
           />
           <div
-            class="card relative z-1 rounded-xl bg-background-elevated flex h-full flex-col overflow-hidden p-5"
+            class="card relative z-1 flex h-full flex-col rounded-xl bg-background-elevated overflow-hidden p-5"
           >
             <div
               class="mb-4 flex items-start justify-between"
@@ -920,7 +920,7 @@ exports[`Home Page > should match snapshot 1`] = `
       style="grid-area: 📝;"
     >
       <div
-        class="relative h-full rounded-xl bg-border p-px"
+        class="relative rounded-xl bg-border p-px h-full"
       >
         <div
           class="relative-mouse pointer-events-none absolute inset-0 rounded-xl bg-linear-to-br from-mirai-red via-mirai-blue to-mirai-yellow mask-[radial-gradient(50%_50%_at_var(--mouse-x,9999px)_var(--mouse-y,9999px),rgba(0,0,0,0.5)_40%,transparent)] transition-opacity duration-500"
@@ -967,7 +967,7 @@ exports[`Home Page > should match snapshot 1`] = `
       style="grid-area: 🎨;"
     >
       <div
-        class="relative h-full rounded-xl bg-border p-px"
+        class="relative rounded-xl bg-border p-px h-full"
       >
         <div
           class="relative-mouse pointer-events-none absolute inset-0 rounded-xl bg-linear-to-br from-mirai-red via-mirai-blue to-mirai-yellow mask-[radial-gradient(50%_50%_at_var(--mouse-x,9999px)_var(--mouse-y,9999px),rgba(0,0,0,0.5)_40%,transparent)] transition-opacity duration-500"
@@ -1079,7 +1079,7 @@ exports[`Home Page > should match snapshot 1`] = `
       style="grid-area: 🌏;"
     >
       <div
-        class="relative h-full rounded-xl bg-border p-px"
+        class="relative rounded-xl bg-border p-px h-full"
       >
         <div
           class="relative-mouse pointer-events-none absolute inset-0 rounded-xl bg-linear-to-br from-mirai-red via-mirai-blue to-mirai-yellow mask-[radial-gradient(50%_50%_at_var(--mouse-x,9999px)_var(--mouse-y,9999px),rgba(0,0,0,0.5)_40%,transparent)] transition-opacity duration-500"
@@ -1131,7 +1131,7 @@ exports[`Home Page > should match snapshot 1`] = `
       style="grid-area: 📸;"
     >
       <div
-        class="relative h-full rounded-xl bg-border p-px"
+        class="relative rounded-xl bg-border p-px h-full"
       >
         <div
           class="relative-mouse pointer-events-none absolute inset-0 rounded-xl bg-linear-to-br from-mirai-red via-mirai-blue to-mirai-yellow mask-[radial-gradient(50%_50%_at_var(--mouse-x,9999px)_var(--mouse-y,9999px),rgba(0,0,0,0.5)_40%,transparent)] transition-opacity duration-500"
@@ -1479,7 +1479,7 @@ exports[`Home Page > should match snapshot 1`] = `
           class="relative-mouse pointer-events-none absolute inset-0 rounded-xl bg-linear-to-br from-mirai-red via-mirai-blue to-mirai-yellow mask-[radial-gradient(50%_50%_at_var(--mouse-x,9999px)_var(--mouse-y,9999px),rgba(0,0,0,0.5)_40%,transparent)] transition-opacity duration-500"
         />
         <div
-          class="card relative z-1 h-full rounded-xl bg-background-elevated flex flex-col p-5"
+          class="card relative z-1 flex h-full flex-col rounded-xl bg-background-elevated p-5"
         >
           <div
             class="mb-4 flex items-start justify-between"
