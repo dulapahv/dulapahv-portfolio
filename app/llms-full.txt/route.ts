@@ -129,11 +129,11 @@ export function GET() {
       content += `type: "${type}"\n`;
 
       if (item.kind === "blog") {
-        const year = item.date.getFullYear();
+        const year = item.date.getUTCFullYear();
         content += `citation: "${NAME} (${year}). ${title}. DulapahV Portfolio. ${url}"\n`;
         content += `published: "${toISODate(item.date)}"\n`;
       } else {
-        const year = item.startDate.getFullYear();
+        const year = item.startDate.getUTCFullYear();
         content += `citation: "${NAME} (${year}). ${title} [Software]. ${url}"\n`;
         content += `started: "${toISODate(item.startDate)}"\n`;
         if (item.endDate) {

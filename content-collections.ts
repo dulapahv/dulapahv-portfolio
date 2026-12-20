@@ -53,10 +53,11 @@ const extractTocFromMarkdown = (content: string): TocItem[] => {
 
 const DATE_FORMAT_REGEX = /^\d{2}-\d{2}-\d{4}$/u;
 
-// Helper function to parse DD-MM-YYYY format
+// Parses DD-MM-YYYY as UTC midnight, so the build machine's timezone can't
+// shift the date (production builds and renders in UTC).
 const parseDate = (dateStr: string): Date => {
   const [day, month, year] = dateStr.split("-").map(Number);
-  return new Date(year, month - 1, day);
+  return new Date(Date.UTC(year, month - 1, day));
 };
 
 // Helper function to format date to MMM YYYY (e.g., Feb 2024)
@@ -75,8 +76,8 @@ const formatDate = (date: Date): string => {
     "Nov",
     "Dec",
   ];
-  const month = monthNames[date.getMonth()];
-  const year = date.getFullYear();
+  const month = monthNames[date.getUTCMonth()];
+  const year = date.getUTCFullYear();
   return `${month} ${year}`;
 };
 

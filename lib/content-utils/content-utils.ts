@@ -129,7 +129,7 @@ export const getContentByYear = (
   return content
     .sort((a, b) => getRelevantDate(b).getTime() - getRelevantDate(a).getTime())
     .reduce<Record<number, ContentItem[]>>((acc, post) => {
-      const year = getRelevantDate(post).getFullYear();
+      const year = getRelevantDate(post).getUTCFullYear();
       if (!acc[year]) {
         acc[year] = [];
       }

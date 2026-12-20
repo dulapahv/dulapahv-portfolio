@@ -28,6 +28,8 @@
     "next-env.d.ts",
     "**/*.ts",
     "**/*.tsx",
+    // `**` skips dot-folders, and Vite only applies `paths` to included files
+    "app/.well-known/**/*.ts",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts"
   ],

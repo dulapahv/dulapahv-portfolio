@@ -59,6 +59,8 @@ export function Globe({
           : [0.3, 0.3, 0.3],
       markerColor: [0.984_31, 0.337_25, 0.541_18],
       markerElevation: 0,
+      // cobe 2.2 turns markers at elevation 0 into curved surface dots; keep the flat discs.
+      markerSurface: 0,
       glowColor:
         resolvedTheme === "light"
           ? [0.831_37, 0.831_37, 0.831_37]
