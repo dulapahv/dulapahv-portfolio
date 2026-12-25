@@ -65,7 +65,7 @@ describe("json-ld schemas", () => {
 
     it("should have known languages", () => {
       expect(person.knowsLanguage).toBeInstanceOf(Array);
-      expect(person.knowsLanguage).toHaveLength(2);
+      expect(person.knowsLanguage).toHaveLength(3);
     });
 
     it("should have knowsAbout with skills", () => {

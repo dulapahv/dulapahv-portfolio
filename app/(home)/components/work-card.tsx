@@ -37,7 +37,7 @@ const works: WorkExperience[] = [
     formattedEndDate: "Aug 2024",
   },
   {
-    position: "Frontend Developer",
+    position: "Frontend Software Engineer",
     company: "King Mongkut's Institute of Technology Ladkrabang (KMITL)",
     location: "Bangkok, Thailand",
     formattedStartDate: "Feb 2023",

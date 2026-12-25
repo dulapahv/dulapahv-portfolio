@@ -46,7 +46,8 @@ export function getPortfolioSummary(): string {
   content +=
     "- 💼 Currently working as Software Engineer at NatWest Group (UK Big Four bank)\n";
   content += "- 🌍 Based in London, England\n";
-  content += "- 🇹🇭 Native Thai speaker, fluent in English\n";
+  content +=
+    "- 🇹🇭 Native Thai speaker, fluent in English, elementary Japanese\n";
   content += `- 🔓 Open source contributor with ${contributionsData.filter((c) => c.status === "MERGED").length} merged contributions\n`;
   content +=
     "- 📝 Technical writer sharing knowledge about software engineering\n\n";

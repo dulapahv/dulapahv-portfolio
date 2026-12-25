@@ -162,6 +162,11 @@ export const personSchema: WithContext<Person> = {
       name: "English",
       alternateName: "en",
     },
+    {
+      "@type": "Language",
+      name: "Japanese",
+      alternateName: "ja",
+    },
   ],
   contactPoint: {
     "@type": "ContactPoint",

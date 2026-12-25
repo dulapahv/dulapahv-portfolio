@@ -12,6 +12,15 @@ export interface Contribution {
 
 export const contributionsData: Contribution[] = [
   {
+    title: "fix(docs): add missing warn type to Callout example",
+    repository: "fuma-nama/fumadocs",
+    number: 2987,
+    url: "https://github.com/fuma-nama/fumadocs/pull/2987",
+    date: new Date("2026-02-10"),
+    status: "MERGED",
+    type: "PR",
+  },
+  {
     title:
       "fix: include width param in Cloudflare image loader to resolve Next.js warnings",
     repository: "opennextjs/docs",

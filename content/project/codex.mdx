@@ -10,18 +10,20 @@ image: /project/codex/cover.png
 
 **✨ Try now at [codex.dulapahv.dev](https://codex.dulapahv.dev/)**
 
-> This project is part of the course "COMPSCI4025P Level 4 Individual Project" at the University of Glasgow.
+> This project began as my final-year project for the course "COMPSCI4025P Level 4 Individual Project" at the University of Glasgow.
 
-For detailed usage instructions and feature documentation, please see the **[User Manual](manual.md)**.
+I have since replaced its custom changeset-based sync protocol with [Yjs](https://yjs.dev) CRDTs, so simultaneous edits merge without conflicts. Each room now runs in its own Cloudflare Durable Object.
+
+For detailed usage instructions and feature documentation, please see the **[User Manual](https://github.com/dulapahv/CodeX/blob/main/manual.md)**.
 
 ## Features
 
 - **Real-time Collaboration** - Code together in real-time with cursor sharing, highlighting, and follow mode
 - **Shared Terminal** - Execute code and see results together with over 80 supported languages
-- **Live Preview** - Preview UI changes instantly with loaded libraries like Tailwind CSS, and more
+- **Live Preview** - Preview UI changes instantly with 20 pre-installed libraries like Tailwind CSS, Alpine.js, GSAP and React that load when your code uses them
 - **GitHub Integrated** - Save your work and open files from your repositories
 - **Shared Notepad** - Take notes together in real-time with rich text and markdown support
-- **Video & Voice** - Communicate with your team using video and voice chat
+- **Video, Voice & Screen Sharing** - Communicate with your team using video and voice chat, and share your screen
 
 ## Project Structure
 
@@ -38,9 +40,8 @@ CodeX
 │   │   │   ├── hooks/      # Custom React hooks
 │   │   │   └── lib/        # Utility functions and services
 │   │   └── tests/          # Frontend tests (Playwright)
-│   └── server/             # Backend Socket.IO server
+│   └── server/             # Realtime server (Cloudflare Worker with a Durable Object per room)
 │       ├── src/            # Source code
-│       │   ├── service/    # Backend services
 │       │   └── utils/      # Utility functions
 │       └── tests/          # Backend tests (Jest)
 ├── docs/                   # Documentation assets
@@ -87,19 +88,31 @@ After checking the [prerequisites](#prerequisites) above, follow these steps to 
 
 3. **Environment setup**
 
-   Create `apps/client/.env` using the template from `apps/client/.env.example`:
+    Create `apps/client/.env` using the template from `apps/client/.env.example`:
 
-   ```bash
-   BETTERSTACK_API_KEY=
-   SENTRY_AUTH_TOKEN=
-   GITHUB_CLIENT_SECRET_PROD=
-   GITHUB_CLIENT_SECRET_DEV=
-   SENTRY_SUPPRESS_TURBOPACK_WARNING="1"
-   TURBO_TEAM=
-   TURBO_TOKEN=
-   ```
+    ```bash
+    PISTON_API_KEY=
+    BETTERSTACK_API_KEY=
+    NEXT_PUBLIC_SENTRY_DSN=
+    SENTRY_AUTH_TOKEN=
+    GITHUB_CLIENT_SECRET_PROD=
+    GITHUB_CLIENT_SECRET_DEV=
+    TURBO_TEAM=
+    TURBO_TOKEN=
+    ```
 
-   > Note: This is a personal project and the required API keys and secrets are not publicly shared. For local development, you'll need to set up your own credentials for GitHub OAuth, Sentry, etc.
+    > Note: This is a personal project and the required API keys and secrets are not publicly shared. For local development, you'll need to set up your own credentials for GitHub OAuth, Sentry, etc.
+
+    The backend runs locally with `wrangler dev`, without a Cloudflare account. Video calls are the exception as they need a [Cloudflare Realtime](https://developers.cloudflare.com/realtime/) SFU app and TURN key. Create them in the Cloudflare dashboard, preferably separate from production, and put their values in `apps/server/.dev.vars`:
+
+    ```bash
+    SFU_APP_ID=
+    SFU_APP_TOKEN=
+    TURN_KEY_ID=
+    TURN_KEY_API_TOKEN=
+    ```
+
+    Without them, everything except video calls works.
 
 ## Development
 
@@ -134,24 +147,30 @@ Both the frontend server and the backend server will start automatically. To run
 
 ```bash
 # In root directory or client workspace
-pnpm test:client         # Run all frontend E2E tests
-pnpm test:client:ui      # Run frontend tests with UI mode
-pnpm test:client:debug   # Debug frontend tests
-pnpm test:client:report  # View frontend test report
+pnpm test:client            # Run all frontend E2E tests
+pnpm test:client:ui         # Run frontend tests with UI mode
+pnpm test:client:debug      # Debug frontend tests
+pnpm test:client:report     # View frontend test report
 
 # Run in client workspace only
 pnpm --filter client test:client
 ```
 
+The video call tests need the SFU credentials in `apps/server/.dev.vars` (see [Getting Started](#getting-started)), so they only run when asked for:
+
+```bash
+E2E_SFU=1 pnpm test:client
+```
+
 ### Backend Test
 
-The backend server will start automatically. To run the backend tests:
+The backend server will start automatically with `wrangler dev`. Stop `pnpm dev` first, as both use port 3001. To run the backend tests:
 
 ```bash
 # In root directory or server workspace
-pnpm test:server           # Run backend tests against local server
-pnpm test:server:remote    # Run backend tests against remote server
-pnpm test:server:watch     # Run backend tests in watch mode (local server)
+pnpm test:server            # Run backend tests against local server
+pnpm test:server:remote     # Run backend tests against remote server
+pnpm test:server:watch      # Run backend tests in watch mode (local server)
 
 # Run in server workspace only
 pnpm --filter server test:server
@@ -175,14 +194,26 @@ pnpm build:client
 pnpm build:server
 ```
 
-The build artifacts of the frontend will be available in the `apps/client/.next` directory, and the backend will be available in the `apps/server/dist` directory.
+The build artifacts of the frontend will be available in the `apps/client/.next` directory. The backend build is a dry run of `wrangler deploy` that writes the bundled Worker to `apps/server/dist` without uploading it.
 
 ## Deployment
 
-The project is configured for automatic deployment through Deploy Hooks which trigger after the GitHub Actions CI/CD pipeline completes successfully:
+Deployment runs from the GitHub Actions pipeline (`.github/workflows/ci.yml`) on every push to `main`, and only after both the server and client test jobs pass:
 
-- Frontend (client): Automatically deploys to [Vercel](https://vercel.com)
-- Backend (server): Automatically deploys to [Render](https://render.com)
+- Frontend (client): built with the [OpenNext](https://opennext.js.org/cloudflare) adapter and deployed straight to [Cloudflare Workers](https://cloudflare.com) by the workflow
+- Backend (server): deployed to [Cloudflare Workers](https://cloudflare.com) with `wrangler deploy` by the workflow. Each room runs in its own [Durable Object](https://developers.cloudflare.com/durable-objects/), which keeps the room's code, notes and recent terminal output until it has been empty for 5 minutes
+
+The deploy jobs need these repository secrets: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` (both deploys), and `SENTRY_AUTH_TOKEN` (source map upload).
+
+The server also needs its video secrets set once on the Worker, where they persist across deploys. `wrangler deploy` fails until all four are set:
+
+```bash
+cd apps/server
+pnpm exec wrangler secret put SFU_APP_ID
+pnpm exec wrangler secret put SFU_APP_TOKEN
+pnpm exec wrangler secret put TURN_KEY_ID
+pnpm exec wrangler secret put TURN_KEY_API_TOKEN
+```
 
 ## Scripts
 
@@ -190,26 +221,24 @@ These are the available scripts in the project:
 
 ```bash
 # Development
-pnpm dev              # Start all applications in development mode
-pnpm build            # Build all packages
-pnpm build:client     # Build frontend
-pnpm build:server     # Build backend
-pnpm clean            # Clean all builds, caches, test results, and node_modules
+pnpm dev                    # Start all applications in development mode
+pnpm build                  # Build all packages
+pnpm build:client           # Build frontend
+pnpm build:server           # Build backend
+pnpm clean                  # Clean all builds, caches, test results, and node_modules
 
 # Testing
-pnpm test:client          # Run frontend E2E tests (Playwright)
-pnpm test:client:ui       # Run frontend tests with UI mode
-pnpm test:client:debug    # Debug frontend tests
-pnpm test:client:report   # View frontend test report
-pnpm test:server          # Run backend tests against local server
-pnpm test:server:remote   # Run backend tests against remote server
-pnpm test:server:watch    # Run backend tests in watch mode (local server)
+pnpm test:client            # Run frontend E2E tests (Playwright)
+pnpm test:client:ui         # Run frontend tests with UI mode
+pnpm test:client:debug      # Debug frontend tests
+pnpm test:client:report     # View frontend test report
+pnpm test:server            # Run backend tests against local server
+pnpm test:server:remote     # Run backend tests against remote server
+pnpm test:server:watch      # Run backend tests in watch mode (local server)
 
 # Linting and Formatting
-pnpm lint:check       # Run ESLint checks (frontend only)
-pnpm lint:fix         # Fix ESLint issues (frontend only)
-pnpm format:check     # Check formatting
-pnpm format:fix       # Fix formatting issues
+pnpm check                  # Check for linting and formatting issues
+pnpm fix                    # Fix linting and formatting issues
 ```
 
 You can also run scripts in the specific workspaces
@@ -236,32 +265,32 @@ pnpm --filter server test:socket
   - [Tailwind CSS](https://tailwindcss.com)
   - [shadcn/ui](https://ui.shadcn.com/)
   - [Monaco Editor](https://microsoft.github.io/monaco-editor/) (code editor)
-  - [Socket.IO Client](https://socket.io)
-  - [Sandpack](https://sandpack.codesandbox.io/) (live preview)
-  - [MDXEditor](https://mdxeditor.dev/) (notepad)
-  - [simple-peer](https://github.com/feross/simple-peer) (WebRTC)
-  - [React Hook Form](https://react-hook-form.com) + [Zod](https://zod.dev/)
+  - [Yjs](https://yjs.dev) (CRDT for conflict-free code synchronization)
+  - [y-partyserver](https://github.com/cloudflare/partykit/tree/main/packages/y-partyserver) (Yjs provider for the realtime connection)
+  - [Lexical](https://lexical.dev/) (notepad)
+  - [PartyTracks](https://github.com/cloudflare/partykit/tree/main/packages/partytracks) (video, voice and screen sharing)
+  - [Radix Form](https://www.radix-ui.com/primitives/docs/components/form) (form validation)
 - **Backend:**
-  - [Node.js](https://nodejs.org)
+  - [Cloudflare Workers](https://workers.cloudflare.com) and [Durable Objects](https://developers.cloudflare.com/durable-objects/) (one Durable Object per room)
   - [TypeScript](https://www.typescriptlang.org)
-  - [Socket.IO](https://socket.io) (binded to [µWebSockets.js](https://github.com/uNetworking/uWebSockets.js) server)
+  - [PartyServer](https://github.com/cloudflare/partykit/tree/main/packages/partyserver) and [y-partyserver](https://github.com/cloudflare/partykit/tree/main/packages/y-partyserver) (WebSocket rooms and Yjs sync)
+  - [Cloudflare Realtime](https://developers.cloudflare.com/realtime/) SFU and TURN (video and voice relay)
+  - [Yjs](https://yjs.dev) (per-room CRDT document that merges, relays and stores edits)
 - **Testing:**
   - [Playwright](https://playwright.dev) (end-to-end testing for frontend)
-  - [Jest](https://jestjs.io) (unit testing for backend)
+  - [Jest](https://jestjs.io) (backend tests against a local Worker)
   - [CodeQL](https://codeql.github.com/) (security analysis)
 - **Code Quality:**
-  - [ESLint](https://eslint.org) (static code analysis)
-  - [Prettier](https://prettier.io) (code formatting)
+  - [Ultracite](https://ultracite.js.org/) + [Biome](https://biomejs.dev/) (linting and formatting)
   - [Husky](https://typicode.github.io/husky/) (git hooks)
   - [commitlint](https://commitlint.js.org/) (commit message linting)
 - **Build & DevOps:**
   - [Turborepo](https://turbo.build/repo/docs) (monorepo build system)
   - [GitHub Actions](https://github.com/features/actions) (CI/CD)
-  - [Vercel](https://vercel.com) (frontend deployment)
-  - [Render](https://render.com) (backend deployment)
+  - [Cloudflare](https://cloudflare.com) (frontend and backend deployment)
 - **Monitoring & Analytics:**
   - [Sentry](https://sentry.io) (error tracking)
-  - [Vercel Analytics](https://vercel.com/docs/analytics) (web analytics)
+  - [Cloudflare Workers Observability](https://developers.cloudflare.com/workers/observability/) (Worker logs, traces and error grouping)
   - [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/) (web analytics)
   - [Better Stack](https://betterstack.com/) (uptime monitoring and status page)
 - **External Services:**
@@ -272,11 +301,7 @@ pnpm --filter server test:socket
 
 We use several tools to maintain code quality:
 
-- [ESLint](https://eslint.org/) for static code analysis (frontend only)
-- [Prettier](https://prettier.io/) for code formatting
-- [prettier-plugin-sort-imports](https://github.com/trivago/prettier-plugin-sort-imports) for import statement organization
-- [prettier-plugin-tailwindcss](https://github.com/tailwindlabs/prettier-plugin-tailwindcss) for Tailwind CSS class sorting (frontend only)
-- [prettier-plugin-classnames](https://github.com/ony3000/prettier-plugin-classnames) for wrapping long Tailwind CSS class names (frontend only)
+- [Ultracite](https://ultracite.js.org/) + [Biome](https://biomejs.dev/) for linting and formatting
 - [Husky](https://typicode.github.io/husky/) for Git hooks
 - [lint-staged](https://github.com/okonet/lint-staged) for running checks on staged files
 - [commitlint](https://commitlint.js.org/) for commit message linting
@@ -284,10 +309,8 @@ We use several tools to maintain code quality:
 Check and fix code style:
 
 ```bash
-pnpm lint:check    # Check ESLint issues
-pnpm lint:fix      # Fix ESLint issues
-pnpm format:check  # Check formatting issues
-pnpm format:fix    # Fix formatting issues
+pnpm check                  # Check for linting and formatting issues
+pnpm fix                    # Fix linting and formatting issues
 ```
 
 ## Contributing
@@ -298,41 +321,50 @@ Contributions are welcome! To contribute to this project, follow these steps:
 
    ```bash
    git checkout -b feat/your-feature-name
-   ```
+    ```
 
 2. Commit your changes following **[Conventional Commits](https://conventionalcommits.org/)**:
 
-   ```bash
-   git commit -m "<type>(<optional-scope>): <description>"
-   ```
+    ```bash
+    git commit -m "<type>(<optional-scope>): <description>"
+    ```
 
-   - `<type>`: Must be one of:
+    - `<type>`: Must be one of:
 
-     - `feat`: New features (e.g., "feat: add user authentication")
-     - `fix`: Bug fixes (e.g., "fix: resolve memory leak")
-     - `docs`: Documentation changes (e.g., "docs: update API guide")
-     - `style`: Code style changes (e.g., "style: fix indentation")
-     - `refactor`: Code refactoring (e.g., "refactor: simplify auth logic")
-     - `perf`: Performance improvements (e.g., "perf: optimize database queries")
-     - `test`: Adding/updating tests (e.g., "test: add unit tests for auth")
-     - `chore`: Routine tasks/maintenance (e.g., "chore: update dependencies")
-     - `ci`: CI/CD changes (e.g., "ci: add GitHub Actions workflow")
-     - `revert`: Revert previous changes (e.g., "revert: remove broken feature")
+      - `feat`: New features (e.g., "feat: add user authentication")
+      - `fix`: Bug fixes (e.g., "fix: resolve memory leak")
+      - `docs`: Documentation changes (e.g., "docs: update API guide")
+      - `style`: Code style changes (e.g., "style: fix indentation")
+      - `refactor`: Code refactoring (e.g., "refactor: simplify auth logic")
+      - `perf`: Performance improvements (e.g., "perf: optimize database queries")
+      - `test`: Adding/updating tests (e.g., "test: add unit tests for auth")
+      - `chore`: Routine tasks/maintenance (e.g., "chore: update dependencies")
+      - `ci`: CI/CD changes (e.g., "ci: add GitHub Actions workflow")
+      - `revert`: Revert previous changes (e.g., "revert: remove broken feature")
 
-   <br />
+    <br />
 
-   > For a complete commit message guidelines, see **[Conventional Commits](https://conventionalcommits.org/)**.
+    > For a complete commit message guidelines, see **[Conventional Commits](https://conventionalcommits.org/)**.
 
 3. Push your changes and submit a Pull Request with a description of your changes:
 
-   ```bash
-   git push origin feat/your-feature-name
-   ```
+    ```bash
+    git push origin feat/your-feature-name
+    ```
 
 ## User Manual
 
-For detailed usage instructions and feature documentation, please refer to the **[User Manual](manual.md)**.
+For detailed usage instructions and feature documentation, please refer to the **[User Manual](https://github.com/dulapahv/CodeX/blob/main/manual.md)**.
 
 ## License
 
-MIT License - see the [LICENSE](LICENSE) file for details.
+Copyright (C) 2024-2026 Dulapah Vibulsanti.
+
+Licensed under the **GNU Affero General Public License v3.0** - see [LICENSE](https://github.com/dulapahv/CodeX/blob/main/LICENSE) for the full text.
+
+You are free to use, study, modify and share this project. In return, the AGPL asks two things:
+
+- **If you deploy a modified version as a network service**, you must offer its complete source to everyone who uses it (AGPL section 13). Running it on a server counts as distribution - this is the difference between the AGPL and the GPL.
+- **You must preserve attribution.** Under an [additional term](https://github.com/dulapahv/CodeX/blob/main/NOTICE) permitted by AGPL section 7(b), the per-file authorship headers must stay intact, and a network-deployed derivative must visibly credit `Based on CodeX by Dulapah Vibulsanti` in its interface.
+
+The name **CodeX**, the logo, and the author's name are **not** covered by the AGPL and may not be used to identify, endorse or promote derived works. See [NOTICE](https://github.com/dulapahv/CodeX/blob/main/NOTICE) for the attribution and trademark terms in full.

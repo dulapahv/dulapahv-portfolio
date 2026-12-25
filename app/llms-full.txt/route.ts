@@ -50,7 +50,8 @@ export function GET() {
   content += "**Current Role:** Software Engineer at NatWest Group\n";
   content += "**Location:** London, England, United Kingdom\n";
   content += "**Nationality:** Thai\n";
-  content += "**Languages:** Thai (Native), English (Fluent)\n";
+  content +=
+    "**Languages:** Thai (Native), English (Professional), Japanese (Elementary, preparing for JLPT N4)\n";
   content +=
     "**Education:** BSc (Hons) Software Engineering, University of Glasgow (First Class Honours with Specialization in Parallel and Distributed Systems), Sep 2023 - Jun 2025\n";
   content += `**Double Degree:** BEng Software Engineering, King Mongkut's Institute of Technology Ladkrabang (KMITL), Aug 2021 - Jun 2025\n`;

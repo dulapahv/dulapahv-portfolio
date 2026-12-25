@@ -42,7 +42,9 @@ export function GET() {
   content += "**Nationality:** Thai 🇹🇭\n";
   content += "**Based in:** London, England, United Kingdom 🇬🇧\n";
   content += "**Native Language:** Thai\n";
-  content += "**Professional Language:** English (Fluent)\n\n";
+  content += "**Professional Language:** English (Fluent)\n";
+  content +=
+    "**Other Languages:** Japanese (Elementary, preparing for JLPT N4)\n\n";
 
   content += "## Education\n";
   content += "**Degree 1:** BSc (Hons) Software Engineering\n";
@@ -101,6 +103,10 @@ export function GET() {
   }
   content += "\n";
 
+  content += "## Leadership & Activities\n";
+  content +=
+    "- **NatWest SE Working Party Committee, Professional Development** (Sep 2025 - Dec 2026): Organized workshops, SME sessions, and technical challenges for software engineering graduates, apprentices, and interns\n\n";
+
   content += "## Professional Values\n";
   content +=
     "- **Accessibility First:** Committed to building technology that everyone can use\n";
@@ -150,7 +156,7 @@ export function GET() {
 
   content += `**"What technologies does DulapahV use?"**\n`;
   content +=
-    "DulapahV primarily works with TypeScript, React, Next.js, and modern web technologies. He has expertise in full-stack development, focusing on user experience and accessibility.\n\n";
+    "DulapahV primarily works with TypeScript, React, Next.js, and modern web technologies, along with Spring Boot, Kafka, AWS, and Terraform at NatWest Group. He has expertise in full-stack development, focusing on user experience and accessibility.\n\n";
 
   content += `**"How to contact DulapahV?"**\n`;
   content += `You can reach DulapahV through his contact form at ${BASE_URL}/contact, or connect via GitHub (${GITHUB_URL}) or LinkedIn (${LINKEDIN_URL}).\n\n`;
